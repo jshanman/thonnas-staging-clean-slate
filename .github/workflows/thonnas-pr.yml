@@ -75,20 +75,6 @@ jobs:
         run: "bash scripts/test-init-wait.sh"
         working-directory: components/dbt-postgres
 
-  test-components-infra-cdk:
-    name: "test components/infra-cdk"
-    runs-on: ubuntu-latest
-    env:
-      THONNAS_MODE: workspace
-    steps:
-      - uses: actions/checkout@v4
-      - name: unit
-        run: "npm ci && npx jest src/release/release-beta-script.test.ts"
-        working-directory: components/infra-cdk
-      - name: guide-verify
-        run: "npx jest src/config/__tests__/verify-scripts.test.ts"
-        working-directory: components/infra-cdk
-
   test-components-infra-docker:
     name: "test components/infra-docker"
     runs-on: ubuntu-latest
@@ -97,6 +83,15 @@ jobs:
       - name: unit
         run: "npm ci && npm test"
         working-directory: components/infra-docker
+
+  test-components-infra-localstack:
+    name: "test components/infra-localstack"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unit
+        run: "node --test src/config/localstackSecrets.provider.test.js"
+        working-directory: components/infra-localstack
 
   test-components-metrics-otel-signoz:
     name: "test components/metrics-otel-signoz"
@@ -145,7 +140,7 @@ jobs:
 
   build-components-api-medusa:
     name: "build components/api-medusa"
-    needs: [test-components-api-go, test-components-api-medusa, test-components-api-nest, test-components-cache-redis, test-components-dashboard-temporal, test-components-dba-clickhouse, test-components-dbt-mongo, test-components-dbt-postgres, test-components-infra-cdk, test-components-infra-docker, test-components-metrics-otel-signoz, test-components-queue-mqtt, test-components-queue-sns, test-components-web-angular, test-components-worker-manager-temporal]
+    needs: [test-components-api-go, test-components-api-medusa, test-components-api-nest, test-components-cache-redis, test-components-dashboard-temporal, test-components-dba-clickhouse, test-components-dbt-mongo, test-components-dbt-postgres, test-components-infra-docker, test-components-infra-localstack, test-components-metrics-otel-signoz, test-components-queue-mqtt, test-components-queue-sns, test-components-web-angular, test-components-worker-manager-temporal]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -156,42 +151,3 @@ jobs:
       - name: compile
         run: "npm ci && npm run build"
         working-directory: components/api-medusa
-
-  build-components-infra-cdk:
-    name: "build components/infra-cdk"
-    needs: [test-components-api-go, test-components-api-medusa, test-components-api-nest, test-components-cache-redis, test-components-dashboard-temporal, test-components-dba-clickhouse, test-components-dbt-mongo, test-components-dbt-postgres, test-components-infra-cdk, test-components-infra-docker, test-components-metrics-otel-signoz, test-components-queue-mqtt, test-components-queue-sns, test-components-web-angular, test-components-worker-manager-temporal]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      THONNAS_MODE: workspace
-      THONNAS_REGISTRY_AUTH_TOKEN: "${{ secrets.THONNAS_REGISTRY_AUTH_TOKEN }}"
-      THONNAS_THONNASRC: "${{ secrets.THONNAS_THONNASRC }}"
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Ensure thonnas CLI
-        run: |
-          curl -fsSL --max-time 120 'https://thonnas.parfiamlabs.com/install-beta?agree-to-terms=yes&v=latest' | bash
-          PATH="$(npm prefix -g)/bin:$HOME/.local/bin:$PATH"
-          export PATH
-          if ! command -v thonnas >/dev/null 2>&1; then
-            echo "thonnas CLI not found on PATH after public latest install" >&2
-            exit 1
-          fi
-      - name: version
-        run: "bash scripts/ci-bump-tag-beta.sh"
-        working-directory: components/infra-cdk
-      - name: compile
-        run: "thonnas component build . --yes --no-module-removal --skip-validation"
-        working-directory: components/infra-cdk
-      - name: package
-        run: "thonnas component pack . --yes --skip-validation"
-        working-directory: components/infra-cdk
-      - name: publish
-        run: "TARBALL=$(ls -1t dist/*.tgz dist/@thonnas/*.tgz 2>/dev/null | head -1) && test -n \"$TARBALL\" && thonnas publish \"$TARBALL\" --yes --registry \"${THONNAS_REGISTRY_URL:-https://beta.marketplace.thonnas-mvp.parfiamlabs.com}\""
-        working-directory: components/infra-cdk
