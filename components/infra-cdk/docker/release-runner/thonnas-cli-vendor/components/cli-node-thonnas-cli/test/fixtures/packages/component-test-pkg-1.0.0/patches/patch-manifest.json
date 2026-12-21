@@ -1,0 +1,30 @@
+{
+  "package": "@thonnas/component-test-pkg",
+  "version": "1.0.0",
+  "package_type": "component",
+  "patches": [
+    {
+      "id": "initial",
+      "type": "initial",
+      "description": "Initial installation patch",
+      "intent_file": "patches/intent.md",
+      "files": [
+        {
+          "patch_file": "patches/001-create-index.patch",
+          "target_path": "src/index.ts",
+          "operation": "create",
+          "ai_hints": ["new file", "no conflicts expected"]
+        },
+        {
+          "patch_file": "patches/002-create-config.patch",
+          "target_path": "src/config.ts",
+          "operation": "create",
+          "ai_hints": ["configuration file", "safe to create"]
+        }
+      ],
+      "external_files": []
+    }
+  ]
+}
+
+

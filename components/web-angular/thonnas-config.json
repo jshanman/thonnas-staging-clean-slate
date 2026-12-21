@@ -1,0 +1,72 @@
+{
+  "config": {
+    "default": {
+      "build": {
+        "outputPath": "dist/web"
+      },
+      "dev": {
+        "liveReload": true,
+        "hmr": true
+      },
+      "features": {
+        "debugTools": true,
+        "mockData": false,
+        "pwa": false,
+        "serviceWorker": false
+      },
+      "logging": {
+        "enableConsoleLogs": true
+      },
+      "i18n": {
+        "defaultLanguage": "en",
+        "supportedLanguages": "en,es,fr"
+      },
+      "theme": {
+        "defaultTheme": "light",
+        "persistence": true
+      }
+    }
+  },
+  "imports": [],
+  "exports": [
+    {
+      "name": "WEB_ANGULAR_INTERNAL_HOST",
+      "description": "Internal host for web-angular within the cluster.",
+      "selfImportPath": "connection.internal.host",
+      "provider": "infra",
+      "default": "web-angular"
+    },
+    {
+      "name": "WEB_ANGULAR_INTERNAL_PORT",
+      "description": "Internal port for web-angular within the cluster.",
+      "selfImportPath": "connection.internal.port",
+      "provider": "infra",
+      "default": 4200
+    },
+    {
+      "name": "WEB_ANGULAR_EXTERNAL_HOST",
+      "description": "External host for web-angular (env-dependent).",
+      "selfImportPath": "connection.external.host",
+      "provider": "infra"
+    },
+    {
+      "name": "WEB_ANGULAR_PUBLIC_ORIGIN",
+      "description": "Primary public origin for the Angular web application (env-dependent).",
+      "selfImportPath": "runtime.publicOrigin",
+      "provider": "infra"
+    },
+    {
+      "name": "WEB_ANGULAR_BUILD_TARGET",
+      "description": "Angular build target (env-dependent: development/production).",
+      "default": "development",
+      "selfImportPath": "build.target"
+    },
+    {
+      "name": "WEB_ANGULAR_LOG_LEVEL",
+      "description": "Log verbosity level (env-dependent).",
+      "default": "debug",
+      "selfImportPath": "logging.level"
+    }
+  ]
+}
+

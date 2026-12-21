@@ -1,0 +1,12 @@
+# Development override - discovered docker-compose.override.yml from components. Run npm run e2e-build first.
+#
+# @intent No top-level `networks:` block here on purpose -- docker-compose.yml (always passed
+# alongside this file via `-f`) already declares `thonnas-network` through its own include of
+# generated/docker-compose.generated.yml. Redeclaring the same external network here too, with a
+# different attribute set (this block had no `name:` override; the generated one does), made
+# Compose refuse to merge the two definitions with "networks.thonnas-network conflicts with
+# imported resource" on every `thonnas start`/`thonnas stop`.
+
+include:
+  - path: generated/docker-compose.override.generated.yml
+

@@ -1,0 +1,7 @@
+{
+  "description": "Go module dependency slice for tm-user-count (merged into api-go root go.mod by scripts/aggregate-go-deps.go)",
+  "require": {
+    "github.com/patrickmn/go-cache": "v2.1.0+incompatible"
+  }
+}
+

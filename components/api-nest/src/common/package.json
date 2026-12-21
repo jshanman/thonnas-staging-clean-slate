@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "@thonnas/api-nest-fragment-common",
+  "version": "0.0.0",
+  "description": "NPM dependency slice for src/common (merged into api-nest root by npm run deps:aggregate)",
+  "dependencies": {
+    "@thonnas/contracts": "file:../../../../.thonnas/libs/arch-thonnas/dist/node/0.2.2"
+  }
+}
+

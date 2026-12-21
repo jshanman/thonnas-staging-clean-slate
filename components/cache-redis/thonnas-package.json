@@ -1,0 +1,30 @@
+{
+  "name": "@thonnas/cache-redis",
+  "version": "0.3.0-beta.5",
+  "description": "Redis cache and session store for low-latency data access.",
+  "dependencies": {
+    "@thonnas/infra-docker": "latest",
+    "@thonnas/sdk-thonnas": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "cache-redis",
+    "component_type": "cache",
+    "classification": "open-source",
+    "framework": "redis",
+    "language": "config",
+    "implements_strategies": [
+      "storage.key-value",
+      "cache.redis",
+      "cache.distributed",
+      "storage.key-value"
+    ],
+    "compatible_modules": [],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

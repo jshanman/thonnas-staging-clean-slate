@@ -1,0 +1,41 @@
+services:
+  worker-manager-temporal:
+    image: temporalio/auto-setup:latest
+    restart: unless-stopped
+    ports:
+      - "7233:7233"  # Temporal server
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    environment:
+      - DB=postgres12
+      - DB_PORT=${DBT_POSTGRES_INTERNAL_PORT:-5432}
+      - POSTGRES_SEEDS=${DBT_POSTGRES_INTERNAL_HOST:-dbt-postgres}
+      - SKIP_DB_CREATE=false
+      - SKIP_DB_SETUP=false
+      - SKIP_DEFAULT_NAMESPACE_CREATE=false
+    networks:
+      - thonnas-network
+    # @intent Depend on init container completing to ensure DB is ready with migrations applied
+    depends_on:
+      dbt-postgres-init:
+        condition: service_completed_successfully
+    # @intent Read credentials from env_file and pass to Temporal's auto-setup
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        export POSTGRES_USER="$$SECRET__DBT_POSTGRES_USERNAME"
+        export POSTGRES_PWD="$$SECRET__DBT_POSTGRES_PASSWORD"
+        exec /etc/temporal/entrypoint.sh autosetup
+    labels:
+      - "com.thonnas.component=worker-manager-temporal"
+      - "com.thonnas.component-type=worker-manager"
+      - "com.thonnas.classification=open-source"
+      - "com.thonnas.version=1.0.0"
+    healthcheck:
+      test: ["CMD-SHELL", "tctl --address $(hostname):7233 workflow list || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+

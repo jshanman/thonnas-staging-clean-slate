@@ -1,0 +1,39 @@
+services:
+  web-angular:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ${THONNAS_ENV:-development}
+      args:
+        BUILD_ENV: ${THONNAS_ENV:-development}
+    restart: unless-stopped
+    # @intent Allow dev (ng serve) and prod (nginx) to share one service by toggling ports
+    ports:
+      - "${WEB_ANGULAR_HOST_PORT:-4200}:${WEB_ANGULAR_CONTAINER_PORT:-4200}"
+    # @intent Keep Angular NODE_ENV consistent with shared THONNAS_ENV
+    environment:
+      NODE_ENV: ${THONNAS_ENV:-development}
+    # @intent Make Angular container honor NODE_ENV-specific env files
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    # @intent Hot-reload mounts are only used by the development target; harmless for nginx
+    volumes:
+      - ./package.json:/app/package.json:ro
+      - ./package-lock.json:/app/package-lock.json:ro
+      - ./src:/app/src:cached
+      - ./e2e:/app/e2e:cached
+      - ./scripts:/app/scripts:cached
+      - ./angular.json:/app/angular.json:ro
+      - ./karma.conf.js:/app/karma.conf.js:ro
+      - ./playwright.config.ts:/app/playwright.config.ts:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./tsconfig.app.json:/app/tsconfig.app.json:ro
+      - ./tsconfig.spec.json:/app/tsconfig.spec.json:ro
+    networks:
+      - thonnas-network
+    labels:
+      - "com.thonnas.component=web-angular"
+      - "com.thonnas.component-type=web"
+      - "com.thonnas.classification=core-thonnas"
+      - "com.thonnas.version=1.0.0"
+

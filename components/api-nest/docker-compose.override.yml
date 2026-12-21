@@ -1,0 +1,20 @@
+# Development-only: hot-reload bind mounts overlaying the built dev image tree.
+# Not merged for beta/release/prod (see components/infra-docker/scripts/start.beta.sh,
+# which runs the base docker-compose.yml only).
+services:
+  api-nest:
+    volumes:
+      - ./src:/work/components/api-nest/src
+      - ./test:/work/components/api-nest/test
+      - ./config:/work/components/api-nest/config
+      - ./scripts:/work/components/api-nest/scripts
+      - ./package.json:/work/components/api-nest/package.json:ro
+      - ./package-lock.json:/work/components/api-nest/package-lock.json:ro
+      - ./tsconfig.json:/work/components/api-nest/tsconfig.json
+      - ./tsconfig.build.json:/work/components/api-nest/tsconfig.build.json
+      - ./nest-cli.json:/work/components/api-nest/nest-cli.json
+      # @intent config:aggregate reads root thonnas-config / secrets; dev image does not COPY them
+      - ./thonnas-config.json:/work/components/api-nest/thonnas-config.json:ro
+      - ./thonnas-secrets.json:/work/components/api-nest/thonnas-secrets.json:ro
+
+

@@ -1,0 +1,51 @@
+# compiled output
+/dist
+/node_modules
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# Tests
+/coverage
+/.nyc_output
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Environment
+.env
+.env.*
+!.env.example
+ENV.local
+
+# Config - Generated files (regenerated via: npm run config:aggregate; also runs on prebuild/prestart/pretest)
+config/local.json
+config/local-*.json
+config/default.json
+config/custom-environment-variables.json
+
+# I18n - Generated translations (do not commit)
+# Regenerated automatically via: npm run i18n:generate
+src/common/i18n/generated-translations.ts

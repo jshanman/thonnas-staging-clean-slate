@@ -1,0 +1,30 @@
+{
+  "passwordReset": {
+    "subject": "Password Reset Request",
+    "title": "Password Reset",
+    "body": "You requested a password reset. Click the button below to reset your password.",
+    "button": "Reset Password",
+    "expiry": "This link expires in 1 hour.",
+    "ignore": "If you didn't request this, please ignore this email."
+  },
+  "verifyEmail": {
+    "subject": "Verify your email address",
+    "title": "Verify your email",
+    "body": "Thanks for signing up. Confirm your email address to finish setting up your account.",
+    "button": "Verify email",
+    "expiry": "This link expires in 24 hours.",
+    "ignore": "If you didn't create an account, please ignore this email."
+  },
+  "passwordChanged": {
+    "subject": "Password Changed Successfully",
+    "title": "Password Changed",
+    "body": "Your password has been changed successfully.",
+    "warning": "If you didn't make this change, please contact support immediately."
+  },
+  "welcome": {
+    "subject": "Welcome to Thonnas!",
+    "title": "Welcome, {username}!",
+    "body": "Thank you for creating an account."
+  }
+}
+

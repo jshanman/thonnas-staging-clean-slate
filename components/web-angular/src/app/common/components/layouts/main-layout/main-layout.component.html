@@ -1,0 +1,31 @@
+<div class="main-layout">
+  <header class="header">
+    <div class="header-content">
+      <button type="button" class="sidebar-toggle" (click)="toggleSidebar()">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+      <h1 class="logo">Thonnas</h1>
+      <div class="header-actions">
+        <button type="button" class="logout-btn" (click)="logout()">Home</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-body">
+    <aside class="sidebar" [class.open]="(uiState$ | async)?.sidebarOpen">
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+          <li><a routerLink="/welcome" routerLinkActive="active">Welcome</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+

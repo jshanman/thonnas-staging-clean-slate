@@ -1,0 +1,41 @@
+{
+  "config": {
+    "default": {
+      "cors": {
+        "origin": "http://localhost:8088"
+      }
+    },
+    "environments": {
+      "development": {
+        "cors": {
+          "origin": "http://localhost:8088"
+        }
+      },
+      "local": {
+        "cors": {
+          "origin": "http://localhost:8088"
+        }
+      }
+    }
+  },
+  "imports": [
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_ENDPOINT",
+      "provider": "worker-manager-temporal",
+      "path": "temporal.address",
+      "description": "Temporal server endpoint (host:port).",
+      "cloneTo": "TEMPORAL_ADDRESS"
+    }
+  ],
+  "exports": [],
+  "internal": [
+    {
+      "name": "TEMPORAL_CORS_ORIGIN",
+      "description": "CORS origin for Temporal UI.",
+      "default": "http://localhost:8088",
+      "path": "cors.origin"
+    }
+  ]
+}
+
+

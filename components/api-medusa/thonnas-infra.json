@@ -1,0 +1,112 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "domain": "{env}-{component}.{rootDomain}",
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.managed-host",
+        "ports": [9000],
+        "exposed": true,
+        "extras": {
+          "health.path": "/health",
+          "health.graceSeconds": 600,
+          "release.env": "apply",
+          "docker.buildContext.contracts-lib": ".thonnas/libs/arch-thonnas"
+        }
+      }
+    }
+  },
+  "production": {
+    "domain": "{env}-{component}.{rootDomain}",
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.managed-host",
+        "ports": [9000],
+        "exposed": true,
+        "extras": {
+          "health.path": "/health",
+          "health.graceSeconds": 600,
+          "release.env": "apply",
+          "docker.buildContext.contracts-lib": ".thonnas/libs/arch-thonnas"
+        }
+      }
+    }
+  },
+  "environments": {
+    "development": {
+      "endpoints": {
+        "external": {
+          "primary": {
+            "host": "localhost",
+            "port": 9000,
+            "protocol": "http"
+          }
+        }
+      }
+    }
+  },
+  "default": {
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.compose-host",
+        "ports": [9000],
+        "exposed": true,
+        "healthcheck": {
+          "path": "/health",
+          "port": 9000
+        }
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "api-medusa",
+          "port": 9000,
+          "protocol": "http"
+        }
+      },
+      "external": {
+        "primary": {
+          "host": "{env}.api.{rootDomain}",
+          "port": 80,
+          "protocol": "http"
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "API_MEDUSA_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.api-medusa",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "API_MEDUSA_INTERNAL_HOST",
+        "type": "config",
+        "path": "runtime.host",
+        "source": "{{endpoints.internal.primary.host}}"
+      },
+      {
+        "name": "API_MEDUSA_INTERNAL_PORT",
+        "type": "config",
+        "path": "runtime.port",
+        "source": "{{endpoints.internal.primary.port}}"
+      },
+      {
+        "name": "API_MEDUSA_INTERNAL_URL",
+        "type": "config",
+        "path": "runtime.internalUrl",
+        "source": "http://{{endpoints.internal.primary.host}}:{{endpoints.internal.primary.port}}"
+      },
+      {
+        "name": "API_MEDUSA_DATABASE_URL",
+        "type": "config",
+        "path": "database.url",
+        "description": "Medusa DSN: dbt-postgres host/port + dedicated database thonnas_ecommerce. Credentials from dbt-postgres secrets at resolve time.",
+        "source": "postgres://{{database.username}}:{{database.password}}@{{database.host}}:{{database.port}}/thonnas_ecommerce"
+      }
+    ]
+  }
+}
+

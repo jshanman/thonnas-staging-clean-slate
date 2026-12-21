@@ -1,0 +1,307 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "strategies": {
+      "relational": {
+        "key": "infra.db.relational",
+        "engine": "postgres",
+        "extras": {
+          "engine": "postgres",
+          "releaseCommand": "thonnas db-migrate up --db dbt-postgres --env \"$THONNAS_ENV\"",
+          "seedCommand": "thonnas db-migrate seed --db dbt-postgres --env \"$THONNAS_ENV\"",
+          "rollbackCommand": "thonnas db-migrate down --db dbt-postgres --env \"$THONNAS_ENV\""
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "DBT_POSTGRES_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.dbt-postgres",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_HOST",
+        "type": "config",
+        "path": "connection.internal.host",
+        "description": "Real RDS endpoint when infra.db.relational has been applied; falls back to the compose-default hostname otherwise.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "host" }
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_PORT",
+        "type": "config",
+        "path": "connection.internal.port",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "port" }
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_URL",
+        "type": "config",
+        "path": "connection.internal.url",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "url" }
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_DSN",
+        "type": "config",
+        "path": "connection.internal.dsn",
+        "description": "Internal Postgres DSN (credentials provided separately).",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "dsn" }
+      },
+      {
+        "name": "DBT_POSTGRES_USERNAME",
+        "type": "secret",
+        "path": "connection.credentials.username",
+        "description": "The real RDS master username once applied -- dbt-postgres's own self-generated username (thonnas-secrets.json) has no corresponding user on the managed instance.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "username" }
+      },
+      {
+        "name": "DBT_POSTGRES_PASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.password",
+        "description": "The real RDS master password once applied -- overrides dbt-postgres's own self-generated password (thonnas-secrets.json), which has no corresponding user on the managed instance.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "password" }
+      },
+      {
+        "name": "PGHOST",
+        "type": "config",
+        "path": "connection.internal.pghost",
+        "description": "Duplicate of DBT_POSTGRES_INTERNAL_HOST under the literal libpq env var name dbmigrate-thonnas's registry entry (thonnas-db.json required_env) asks for -- same value, same resolver.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "host" }
+      },
+      {
+        "name": "PGDATABASE",
+        "type": "config",
+        "path": "connection.internal.pgdatabase",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "dbname" }
+      },
+      {
+        "name": "POSTGRES_DB",
+        "type": "config",
+        "path": "connection.internal.postgresdb",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "dbname" }
+      },
+      {
+        "name": "PGUSER",
+        "type": "secret",
+        "path": "connection.credentials.pguser",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "username" }
+      },
+      {
+        "name": "POSTGRES_USER",
+        "type": "secret",
+        "path": "connection.credentials.postgresuser",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "username" }
+      },
+      {
+        "name": "PGPASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.pgpassword",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "password" }
+      },
+      {
+        "name": "POSTGRES_PASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.postgrespassword",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "password" }
+      }
+    ]
+  },
+  "production": {
+    "strategies": {
+      "relational": {
+        "key": "infra.db.relational",
+        "engine": "postgres",
+        "extras": {
+          "engine": "postgres",
+          "releaseCommand": "thonnas db-migrate up --db dbt-postgres --env \"$THONNAS_ENV\"",
+          "seedCommand": "thonnas db-migrate seed --db dbt-postgres --env \"$THONNAS_ENV\"",
+          "rollbackCommand": "thonnas db-migrate down --db dbt-postgres --env \"$THONNAS_ENV\""
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "DBT_POSTGRES_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.dbt-postgres",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_HOST",
+        "type": "config",
+        "path": "connection.internal.host",
+        "description": "Real RDS endpoint when infra.db.relational has been applied; falls back to the compose-default hostname otherwise.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "host" }
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_PORT",
+        "type": "config",
+        "path": "connection.internal.port",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "port" }
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_URL",
+        "type": "config",
+        "path": "connection.internal.url",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "url" }
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_DSN",
+        "type": "config",
+        "path": "connection.internal.dsn",
+        "description": "Internal Postgres DSN (credentials provided separately).",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "dsn" }
+      },
+      {
+        "name": "DBT_POSTGRES_USERNAME",
+        "type": "secret",
+        "path": "connection.credentials.username",
+        "description": "The real RDS master username once applied -- dbt-postgres's own self-generated username (thonnas-secrets.json) has no corresponding user on the managed instance.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "username" }
+      },
+      {
+        "name": "DBT_POSTGRES_PASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.password",
+        "description": "The real RDS master password once applied -- overrides dbt-postgres's own self-generated password (thonnas-secrets.json), which has no corresponding user on the managed instance.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "password" }
+      },
+      {
+        "name": "PGHOST",
+        "type": "config",
+        "path": "connection.internal.pghost",
+        "description": "Duplicate of DBT_POSTGRES_INTERNAL_HOST under the literal libpq env var name dbmigrate-thonnas's registry entry (thonnas-db.json required_env) asks for -- same value, same resolver.",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "host" }
+      },
+      {
+        "name": "PGDATABASE",
+        "type": "config",
+        "path": "connection.internal.pgdatabase",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "dbname" }
+      },
+      {
+        "name": "POSTGRES_DB",
+        "type": "config",
+        "path": "connection.internal.postgresdb",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "dbname" }
+      },
+      {
+        "name": "PGUSER",
+        "type": "secret",
+        "path": "connection.credentials.pguser",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "username" }
+      },
+      {
+        "name": "POSTGRES_USER",
+        "type": "secret",
+        "path": "connection.credentials.postgresuser",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "username" }
+      },
+      {
+        "name": "PGPASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.pgpassword",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "password" }
+      },
+      {
+        "name": "POSTGRES_PASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.postgrespassword",
+        "resolverModule": "./scripts/derive-managed-connection.ts",
+        "options": { "field": "password" }
+      }
+    ]
+  },
+  "default": {
+    "strategies": {
+      "relational": {
+        "key": "infra.container.compose-host",
+        "extras": { "services": [] }
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "dbt-postgres",
+          "port": 5432,
+          "protocol": "postgres"
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "DBT_POSTGRES_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.dbt-postgres",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_HOST",
+        "type": "config",
+        "path": "connection.internal.host",
+        "source": "{{endpoints.internal.default.host}}"
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_PORT",
+        "type": "config",
+        "path": "connection.internal.port",
+        "source": "{{endpoints.internal.default.port}}"
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_URL",
+        "type": "config",
+        "path": "connection.internal.url",
+        "source": "postgres://{{endpoints.internal.default.host}}:{{endpoints.internal.default.port}}/thonnas_analytics"
+      },
+      {
+        "name": "DBT_POSTGRES_INTERNAL_DSN",
+        "type": "config",
+        "path": "connection.internal.dsn",
+        "description": "Internal Postgres DSN derived from infra endpoints (credentials provided separately).",
+        "source": "postgres://{{endpoints.internal.default.host}}:{{endpoints.internal.default.port}}/thonnas_analytics"
+      },
+      {
+        "name": "DBT_POSTGRES_USERNAME",
+        "type": "secret",
+        "path": "connection.credentials.username",
+        "description": "Postgres username for dbt-postgres.",
+        "source": "postgres"
+      },
+      {
+        "name": "DBT_POSTGRES_PASSWORD",
+        "type": "secret",
+        "path": "connection.credentials.password",
+        "description": "Postgres password for dbt-postgres.",
+        "source": "password"
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,45 @@
+{
+  "name": "@thonnas/web-angular",
+  "version": "0.3.0-beta.13",
+  "description": "Angular frontend application with authentication, feature flags, error reporting, and real-time updates.",
+  "dependencies": {
+    "@thonnas/infra-docker": "latest"
+  },
+  "dependencies-one-of": {
+    "api-backend": [
+      "@thonnas/api-nest",
+      "@thonnas/api-go"
+    ]
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "web-angular",
+    "component_type": "web",
+    "classification": "core-thonnas",
+    "framework": "angular",
+    "language": "typescript",
+    "lock_files": [
+      "package-lock.json"
+    ],
+    "module_path": "src/app/modules/",
+    "wiring_file": "src/app/app.config.ts",
+    "implements_strategies": [
+      "client-message-push",
+      "client-message-two-way",
+      "ui.angular",
+      "ui.notifications",
+      "ui.reactive",
+      "ui.components",
+      "ui.state-management.rxjs",
+      "comms.http.rest",
+      "observe.error-reporting.client"
+    ],
+    "compatible_modules": [],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

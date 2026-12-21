@@ -1,0 +1,55 @@
+{
+  "journeys": [
+    {
+      "id": "tm-user.sign-up-and-log-in",
+      "actor": {
+        "type": "person",
+        "role": "end user"
+      },
+      "scope": "module",
+      "steps": [
+        {
+          "id": "register",
+          "description": "Create a new account with an email, username, and password"
+        },
+        {
+          "id": "login",
+          "description": "Authenticate with username and password, receive an access/refresh token pair"
+        }
+      ],
+      "use_case_ids": ["Registration", "Authentication"],
+      "owned_paths": [
+        "components/api-nest/src/modules/tm-user/auth/auth.controller.ts",
+        "components/api-nest/src/modules/tm-user/auth/auth.service.ts",
+        "components/api-nest/src/modules/tm-user/dto/register.dto.ts",
+        "components/api-nest/src/modules/tm-user/dto/login.dto.ts"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "tm-user-count.view-live-presence",
+      "actor": {
+        "type": "person",
+        "role": "page visitor"
+      },
+      "scope": "module",
+      "steps": [
+        {
+          "id": "track-user-presence",
+          "description": "A visitor's connect/disconnect is registered online/offline via MQTT LWT"
+        },
+        {
+          "id": "view-live-user-count",
+          "description": "The visitor sees the live online-user count update in the UI"
+        }
+      ],
+      "use_case_ids": ["PresenceTracking", "LivePresenceDisplay"],
+      "owned_paths": [
+        "components/api-go/internal/modules/tm-user-count/presence/registry.go",
+        "components/web-angular/src/app/modules/tm-user-count/entities/user-count/api/user-count.service.ts"
+      ],
+      "status": "active"
+    }
+  ]
+}
+

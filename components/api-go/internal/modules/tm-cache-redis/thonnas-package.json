@@ -1,0 +1,20 @@
+{
+  "name": "@thonnas/tm-cache-redis",
+  "version": "0.1.0",
+  "description": "Redis-backed ThonnasCache adapter for distributed set operations.",
+  "optionalDependencies": {
+    "@thonnas/api-go": "0.1.0",
+    "@thonnas/cache-redis": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "cache.redis",
+      "cache.distributed"
+    ],
+    "supported_components": [
+      "api-go"
+    ]
+  }
+}
+

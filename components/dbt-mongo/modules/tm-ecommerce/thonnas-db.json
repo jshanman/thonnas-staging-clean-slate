@@ -1,0 +1,13 @@
+{
+  "dbt-mongo": [
+    {
+      "component_key": "dbt-mongo",
+      "module_path": "modules/tm-ecommerce",
+      "migration_root": "db-migrate",
+      "init_command": "mongosh --host ${PRIMARY_HOST:-dbt-mongo} --username ${DBT_MONGO_USERNAME:-admin} --password ${DBT_MONGO_PASSWORD:-local-dev-password} --authenticationDatabase ${DBT_MONGO_AUTH_SOURCE:-admin} 0001_commerce_bag_to_source_keys.js",
+      "migration_command": "mongosh --host ${PRIMARY_HOST:-dbt-mongo} --username ${DBT_MONGO_USERNAME:-admin} --password ${DBT_MONGO_PASSWORD:-local-dev-password} --authenticationDatabase ${DBT_MONGO_AUTH_SOURCE:-admin} --file ${MIGRATION_PATH}",
+      "required_env": []
+    }
+  ]
+}
+

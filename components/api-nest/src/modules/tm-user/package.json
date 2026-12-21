@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "@thonnas/api-nest-fragment-tm-user",
+  "version": "0.0.0",
+  "description": "NPM dependency slice for tm-user (merged into api-nest root by npm run deps:aggregate)",
+  "dependencies": {
+    "@thonnas/contracts": "file:../../../../../.thonnas/libs/arch-thonnas/modules/contracts"
+  }
+}
+

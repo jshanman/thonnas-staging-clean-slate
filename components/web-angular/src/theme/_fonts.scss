@@ -1,0 +1,10 @@
+// Montserrat Font Family from Google Fonts
+// Import Montserrat from Google Fonts CDN with weights 300-700
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+// Primary font stack with Montserrat as the primary font
+// Montserrat is a geometric sans-serif similar to Sofia Pro, free and open-source
+$font-family-primary: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+$font-family-monospace: 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+
+

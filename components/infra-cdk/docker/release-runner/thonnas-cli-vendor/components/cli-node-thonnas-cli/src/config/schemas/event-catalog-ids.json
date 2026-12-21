@@ -1,0 +1,26 @@
+[
+  "user.registered",
+  "user.updated",
+  "user.deleted",
+  "user.email_verified",
+  "user.password_changed",
+  "user.login",
+  "user.logout",
+  "user.attribute.created",
+  "user.attribute.updated",
+  "user.attribute.deleted",
+  "user.role.granted",
+  "user.role.updated",
+  "user.role.revoked",
+  "commerce.checkout.started",
+  "commerce.checkout.succeeded",
+  "commerce.checkout.failed",
+  "commerce.subscription.activated",
+  "commerce.subscription.canceled",
+  "commerce.subscription.past_due",
+  "commerce.entitlement.granted",
+  "commerce.entitlement.revoked",
+  "commerce.iap.verify.succeeded",
+  "commerce.iap.verify.failed"
+]
+

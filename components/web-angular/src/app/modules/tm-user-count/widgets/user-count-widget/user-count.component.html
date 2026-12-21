@@ -1,0 +1,40 @@
+<div class="user-count-container" [title]="getTooltipText()">
+  <!-- Loading skeleton (shown while connecting) -->
+  <div *ngIf="isLoading" class="user-count loading">
+    <div class="status-indicator skeleton"></div>
+    <div class="icon skeleton">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+    <div class="text skeleton-text"></div>
+  </div>
+
+  <!-- Connected/Reconnecting/Disconnected state -->
+  <div *ngIf="!isLoading" class="user-count" [ngClass]="getStatusClass()">
+    <!-- Connection status indicator (colored dot) -->
+    <div class="status-indicator" [ngClass]="getStatusClass()">
+      <div class="status-dot"></div>
+    </div>
+
+    <!-- User icon -->
+    <div class="icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+
+    <!-- User count text (responsive) -->
+    <div class="text">
+      <!-- Mobile: Icon + count only -->
+      <span class="mobile-text">{{ getCompactText() }}</span>
+      
+      <!-- Tablet: Icon + "X online" -->
+      <span class="tablet-text">{{ getMediumText() }}</span>
+      
+      <!-- Desktop: Icon + "X users online" -->
+      <span class="desktop-text">{{ getUserCountText() }}</span>
+    </div>
+  </div>
+</div>
+

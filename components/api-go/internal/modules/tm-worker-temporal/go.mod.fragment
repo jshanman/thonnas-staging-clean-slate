@@ -1,0 +1,7 @@
+{
+  "description": "Go module dependency slice for tm-worker-temporal (merged into api-go root go.mod by scripts/aggregate-go-deps.go)",
+  "require": {
+    "go.temporal.io/sdk": "v1.45.0"
+  }
+}
+

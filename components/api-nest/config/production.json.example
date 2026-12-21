@@ -1,0 +1,28 @@
+{
+  "app": {
+    "environment": "production"
+  },
+  "logging": {
+    "level": "info",
+    "transports": {
+      "console": {
+        "enabled": false
+      },
+      "file": {
+        "enabled": true,
+        "directory": "/var/log/app",
+        "maxSize": 52428800,
+        "maxFiles": 30
+      },
+      "cloudwatch": {
+        "enabled": true,
+        "logGroupName": "/production/api",
+        "region": "us-east-1",
+        "uploadRate": 2000,
+        "clientErrorsOnly": false
+      }
+    }
+  }
+}
+
+

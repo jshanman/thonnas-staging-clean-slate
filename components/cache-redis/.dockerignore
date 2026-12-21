@@ -1,0 +1,39 @@
+# Redis cache component - minimal dockerignore for configuration files
+
+# Git
+.git
+.gitignore
+
+# Documentation  
+README.md
+*.md
+docs/
+
+# Docker files (don't need in build context)
+docker-compose.yml
+.dockerignore
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Thonnas
+prd/
+thonnas-package.json
+
+

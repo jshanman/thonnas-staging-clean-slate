@@ -1,0 +1,58 @@
+{
+  "config": {
+    "default": {
+      "namespace": "default",
+      "taskQueue": "job-queue"
+    }
+  },
+  "imports": [
+    {
+      "name": "DBT_POSTGRES_INTERNAL_HOST",
+      "provider": { "key": "dbt-postgres" },
+      "path": "database.host",
+      "description": "Internal Postgres host provided by dbt-postgres."
+    },
+    {
+      "name": "DBT_POSTGRES_INTERNAL_PORT",
+      "provider": { "key": "dbt-postgres" },
+      "path": "database.port",
+      "description": "Internal Postgres port provided by dbt-postgres."
+    }
+  ],
+  "exports": [
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_INTERNAL_HOST",
+      "description": "Internal Temporal service host.",
+      "default": "worker-manager-temporal",
+      "selfImportPath": "runtime.host",
+      "provider": "infra"
+    },
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_INTERNAL_PORT",
+      "description": "Internal Temporal service port.",
+      "default": 7233,
+      "selfImportPath": "runtime.port",
+      "provider": "infra"
+    },
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_ENDPOINT",
+      "description": "Internal Temporal service endpoint (host:port).",
+      "default": "worker-manager-temporal:7233",
+      "selfImportPath": "runtime.endpoint",
+      "provider": "infra"
+    },
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_NAMESPACE",
+      "description": "Temporal namespace (env-dependent).",
+      "default": "default",
+      "selfImportPath": "runtime.namespace"
+    },
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_TASK_QUEUE",
+      "description": "Default task queue (env-dependent).",
+      "default": "job-queue",
+      "selfImportPath": "runtime.taskQueue"
+    }
+  ]
+}
+

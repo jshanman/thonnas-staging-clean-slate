@@ -1,0 +1,33 @@
+{
+  "name": "@thonnas/tm-user",
+  "version": "0.1.0",
+  "description": "User management module for NestJS. Handles CRUD operations, profile updates, role management, and user events. Includes JWT authentication, local strategy, password reset, and token refresh.",
+  "dependencies": {},
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/api-nest": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "data.entity",
+      "events.domain",
+      "auth.jwt",
+      "auth.local",
+      "identity.attributes.namespaced",
+      "identity.user.lifecycle"
+    ],
+    "requires_strategies": [
+      "architecture.contracts.portable",
+      "comms.events.pub-sub",
+      "observe.logging.structured",
+      "observe.metrics.portable"
+    ],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

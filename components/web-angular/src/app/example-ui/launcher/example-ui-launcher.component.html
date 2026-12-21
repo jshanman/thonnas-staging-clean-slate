@@ -1,0 +1,31 @@
+<section class="launcher">
+  <header class="launcher-header">
+    <p class="eyebrow">Starter showcase</p>
+    <h1>Thonnas Example UI</h1>
+    <p>Each card below is provided by an installed module. Click to explore.</p>
+  </header>
+
+  <ng-container *ngIf="entries$ | async as entries">
+    <div *ngIf="entries.length > 0; else emptyState" class="launcher-grid">
+      <a
+        *ngFor="let entry of entries"
+        class="launcher-card"
+        [routerLink]="entry.landingPath"
+        [attr.data-entry-id]="entry.id"
+      >
+        <span class="launcher-icon" aria-hidden="true">{{ entry.icon || '•' }}</span>
+        <span class="launcher-label">{{ entry.label }}</span>
+        <span class="launcher-description">{{ entry.description }}</span>
+      </a>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <article class="empty-state">
+      <h2>No modules installed.</h2>
+      <p>Install a module to see it here.</p>
+      <a href="/docs/module-wiring-guide.md">Read the module wiring guide</a>
+    </article>
+  </ng-template>
+</section>
+

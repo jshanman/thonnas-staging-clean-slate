@@ -1,0 +1,35 @@
+{
+  "_id": "@thonnas/contract-test-with-deps",
+  "name": "@thonnas/contract-test-with-deps",
+  "description": "Package with dependencies for contract testing",
+  "dist-tags": {
+    "latest": "1.0.0"
+  },
+  "versions": {
+    "1.0.0": {
+      "name": "@thonnas/contract-test-with-deps",
+      "version": "1.0.0",
+      "description": "Package with dependencies for contract testing",
+      "main": "index.js",
+      "dist": {
+        "tarball": "http://localhost:4873/@thonnas/contract-test-with-deps/-/contract-test-with-deps-1.0.0.tgz",
+        "shasum": "abc123",
+        "size": 1024
+      },
+      "dependencies": {
+        "@thonnas/contract-test-simple": "1.0.0"
+      },
+      "thonnas": {
+        "package_type": "module",
+        "use_cases": [],
+        "implements_strategies": []
+      }
+    }
+  },
+  "time": {
+    "created": "2025-11-17T00:49:04.035Z",
+    "modified": "2025-11-17T00:49:04.035Z",
+    "1.0.0": "2025-11-17T00:49:04.035Z"
+  }
+}
+

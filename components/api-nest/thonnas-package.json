@@ -1,0 +1,49 @@
+{
+  "name": "@thonnas/api-nest",
+  "version": "0.3.0-beta.30",
+  "description": "NodeJS using NestJS Framework for backend API ",
+  "dependencies": {
+    "@thonnas/arch-thonnas": "latest",
+    "@thonnas/infra-docker": "latest",
+    "@thonnas/dbt-mongo": "latest"
+  },
+  "dependencies-one-of": {
+    "metrics": {
+      "@thonnas/metrics-otel-signoz": "latest",
+      "@thonnas/metrics-otel-datadog": "latest"
+    }
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "api-nest",
+    "component_type": "api",
+    "classification": "core-thonnas",
+    "engine": "nodejs",
+    "language": "typescript",
+    "framework": "nestjs",
+    "lock_files": [
+      "package-lock.json"
+    ],
+    "module_path": "src/modules/",
+    "wiring_file": "src/app.module.ts",
+    "implements_strategies": [
+      "comms.http.rest",
+      "config.env"
+    ],
+    "requires_strategies": [
+      "architecture.contracts.portable",
+      "comms.events.pub-sub",
+      "storage.document",
+      "observe.metrics.portable",
+      "observe.metrics.otel",
+      "observe.tracing.otel",
+      "observe.logging.structured"
+    ],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

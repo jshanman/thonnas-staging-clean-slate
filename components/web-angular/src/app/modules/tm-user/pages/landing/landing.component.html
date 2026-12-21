@@ -1,0 +1,23 @@
+<section class="tm-user-landing">
+  <app-module-list-link></app-module-list-link>
+
+  <p class="eyebrow">tm-user</p>
+  <h1>Users & Auth</h1>
+  <p class="description">
+    User profile, login, registration, password reset, and authenticated account pages.
+  </p>
+
+  <div *ngIf="isLoadingUser" class="landing-actions">
+    <span>Checking session...</span>
+  </div>
+
+  <div *ngIf="!isLoadingUser && !currentUser" class="landing-actions anonymous-actions">
+    <a routerLink="/auth/login" class="primary-link">Sign in</a>
+    <a routerLink="/auth/register" class="secondary-link">Register</a>
+  </div>
+
+  <div *ngIf="!isLoadingUser && currentUser" class="landing-actions authenticated-actions">
+    <a routerLink="/tm-user/profile" class="primary-link">Edit profile</a>
+  </div>
+</section>
+

@@ -1,0 +1,98 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="card-header-actions">
+      <app-module-list-link></app-module-list-link>
+      <a routerLink="/tm-user" class="back-link">Back to Users & Auth</a>
+    </div>
+
+    <div class="profile-header">
+      <h1>My Profile</h1>
+      <p class="subtitle">Manage your account information</p>
+    </div>
+
+    <div *ngIf="isLoadingUser" class="loading">
+      <p>Loading profile...</p>
+    </div>
+
+    <div *ngIf="!isLoadingUser && currentUser" class="profile-content">
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+        <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input id="firstName" type="text" formControlName="firstName" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" class="form-control" readonly />
+          <small class="help-text">Email cannot be changed</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="onCancel()" class="btn btn-secondary" [disabled]="isSaving || !profileForm.dirty">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="profileForm.invalid || isSaving || !profileForm.dirty">
+            {{ isSaving ? 'Saving...' : 'Save Changes' }}
+          </button>
+        </div>
+
+        <div *ngIf="hasUnsavedChanges" class="unsaved-warning">
+          <p>You have unsaved changes</p>
+        </div>
+      </form>
+
+      <div class="password-section">
+        <button type="button" (click)="togglePasswordSection()" class="btn btn-link password-toggle">
+          {{ showPasswordSection ? 'Hide' : 'Show' }} password form
+        </button>
+
+        <div *ngIf="passwordSuccessMessage" class="alert alert-success">{{ passwordSuccessMessage }}</div>
+
+        <form *ngIf="showPasswordSection" [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="password-form">
+          <div *ngIf="passwordErrorMessage" class="alert alert-error">{{ passwordErrorMessage }}</div>
+
+          <label for="currentPassword">Current Password *</label>
+          <input id="currentPassword" [type]="showCurrentPassword ? 'text' : 'password'" formControlName="currentPassword" />
+          <button type="button" (click)="togglePasswordVisibility('current')">Toggle current</button>
+
+          <label for="newPassword">New Password *</label>
+          <input id="newPassword" [type]="showNewPassword ? 'text' : 'password'" formControlName="newPassword" />
+          <button type="button" (click)="togglePasswordVisibility('new')">Toggle new</button>
+
+          <label for="confirmPassword">Confirm New Password *</label>
+          <input id="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" />
+          <button type="button" (click)="togglePasswordVisibility('confirm')">Toggle confirm</button>
+
+          <div class="form-actions">
+            <button type="button" (click)="onCancelPasswordChange()" class="btn btn-secondary" [disabled]="isChangingPassword">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="passwordForm.invalid || isChangingPassword">
+              {{ isChangingPassword ? 'Changing...' : 'Change Password' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="session-section">
+        <h2 class="session-heading">Session</h2>
+        <p class="help-text">Sign out of your account on this device.</p>
+        <button
+          type="button"
+          class="btn btn-secondary logout-button"
+          (click)="onLogout()"
+          [disabled]="isLoggingOut || isSaving || isChangingPassword">
+          {{ isLoggingOut ? 'Logging out...' : 'Logout' }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoadingUser && !currentUser" class="no-user">
+      <p>Unable to load profile. Please try logging in again.</p>
+    </div>
+  </div>
+</div>
+

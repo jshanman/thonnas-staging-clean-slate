@@ -1,0 +1,29 @@
+# @intent Build Node.js SEA with glibc so linux-x64 runs on GitHub ubuntu-latest
+# From repo root:
+#   docker build -f components/cli-node-thonnas-cli/docker/Dockerfile.sea -t thonnas-cli-sea .
+#   docker run --rm -v "%cd%":/out thonnas-cli-sea   (Windows) or  docker run --rm -v "$(pwd)":/out thonnas-cli-sea   (Linux/macOS)
+FROM node:25-bookworm-slim
+
+# curl + unzip needed for cross-compile (download Windows Node for THONNAS_SEA_TARGET=win32-x64)
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends curl unzip ca-certificates \
+  && rm -rf /var/lib/apt/lists/* \
+  && node -v && npm -v
+
+WORKDIR /app
+
+# Build context must be repo root. Copies only the CLI component.
+COPY components/cli-node-thonnas-cli/ ./
+
+ARG THONNAS_ENV=beta
+ENV THONNAS_ENV=$THONNAS_ENV
+
+RUN npm ci && npm run build
+
+# At run time, mount a host dir as /out to receive the binary (thonnas-cli-{version}-linux-x64)
+ENV THONNAS_SEA_OUTPUT=/out
+RUN mkdir -p /out
+
+# Run SEA build(s) at container start: Linux + Windows .exe + macOS Intel + macOS ARM (cross-compile via Node's executable config)
+CMD ["sh", "-c", "npm run build:sea && THONNAS_SEA_TARGET=win32-x64 npm run build:sea && THONNAS_SEA_TARGET=darwin-x64 npm run build:sea && THONNAS_SEA_TARGET=darwin-arm64 npm run build:sea && ls -la /out/thonnas-cli-* 2>/dev/null || true"]
+

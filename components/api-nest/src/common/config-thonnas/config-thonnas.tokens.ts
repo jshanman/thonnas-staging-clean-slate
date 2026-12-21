@@ -1,0 +1,4 @@
+export const CONFIG_THONNAS_PACKAGE = Symbol('CONFIG_THONNAS_PACKAGE');
+
+
+

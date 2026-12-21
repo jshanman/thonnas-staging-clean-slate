@@ -1,0 +1,294 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "strategies": {
+      "document-store": {
+        "key": "infra.db.document",
+        "engine": "mongodb-compatible",
+        "extras": {
+          "engine": "mongodb-compatible",
+          "releaseCommand": "thonnas db-migrate up --db dbt-mongo --env \"$THONNAS_ENV\"",
+          "seedCommand": "thonnas db-migrate seed --db dbt-mongo --env \"$THONNAS_ENV\"",
+          "rollbackCommand": "thonnas db-migrate down --db dbt-mongo --env \"$THONNAS_ENV\""
+        }
+      }
+    }
+  },
+  "production": {
+    "strategies": {
+      "document-store": {
+        "key": "infra.db.document",
+        "engine": "mongodb-compatible",
+        "extras": {
+          "engine": "mongodb-compatible",
+          "releaseCommand": "thonnas db-migrate up --db dbt-mongo --env \"$THONNAS_ENV\"",
+          "seedCommand": "thonnas db-migrate seed --db dbt-mongo --env \"$THONNAS_ENV\"",
+          "rollbackCommand": "thonnas db-migrate down --db dbt-mongo --env \"$THONNAS_ENV\""
+        }
+      }
+    }
+  },
+  "default": {
+    "strategies": {
+      "document-store": {
+        "key": "infra.container.compose-host",
+        "extras": { "services": [] }
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "dbt-mongo",
+          "port": 27017,
+          "protocol": "mongo",
+          "tags": ["replica-set"]
+        },
+        "replica": {
+          "host": "dbt-mongo-secondary",
+          "serviceName": "{componentHost}-secondary",
+          "port": 27017,
+          "protocol": "mongo",
+          "tags": ["replica-set"]
+        },
+        "arbiter": {
+          "host": "dbt-mongo-arbiter",
+          "serviceName": "{componentHost}-arbiter",
+          "port": 27017,
+          "protocol": "mongo",
+          "tags": ["replica-set"]
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "DBT_MONGO_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.dbt-mongo",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "DBT_MONGO_INTERNAL_HOST",
+        "type": "config",
+        "path": "connection.internal.host",
+        "source": "{{endpoints.internal.default.host}}"
+      },
+      {
+        "name": "DBT_MONGO_INTERNAL_PORT",
+        "type": "config",
+        "path": "connection.internal.port",
+        "source": "{{endpoints.internal.default.port}}"
+      },
+      {
+        "name": "DBT_MONGO_INTERNAL_DSN",
+        "type": "config",
+        "path": "connection.internal.dsn",
+        "description": "MongoDB connection string. Replica set for production.",
+        "resolverModule": "./scripts/derive-mongo-dsn.ts",
+        "options": { "replicaSet": "rs0" }
+      }
+    ]
+  },
+  "environments": {
+    "development": {
+      "derivations": [
+        {
+          "name": "DBT_MONGO_ENDPOINTS",
+          "type": "config",
+          "path": "infra.endpoints.dbt-mongo",
+          "templateType": "json",
+          "sourcePath": "endpoints"
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_HOST",
+          "type": "config",
+          "path": "connection.internal.host",
+          "source": "{{endpoints.internal.default.host}}"
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_PORT",
+          "type": "config",
+          "path": "connection.internal.port",
+          "source": "{{endpoints.internal.default.port}}"
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_DSN",
+          "type": "config",
+          "path": "connection.internal.dsn",
+          "description": "Standalone MongoDB DSN for development",
+          "resolverModule": "./scripts/derive-mongo-dsn.ts",
+          "options": { "replicaSet": "rs0", "standalone": true }
+        }
+      ]
+    },
+    "beta": {
+      "derivations": [
+        {
+          "name": "DBT_MONGO_ENDPOINTS",
+          "type": "config",
+          "path": "infra.endpoints.dbt-mongo",
+          "templateType": "json",
+          "sourcePath": "endpoints"
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_HOST",
+          "type": "config",
+          "path": "connection.internal.host",
+          "source": "{{endpoints.internal.default.host}}"
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_PORT",
+          "type": "config",
+          "path": "connection.internal.port",
+          "source": "{{endpoints.internal.default.port}}"
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_DSN",
+          "type": "config",
+          "path": "connection.internal.dsn",
+          "description": "Standalone MongoDB DSN for beta (single-node compose)",
+          "resolverModule": "./scripts/derive-mongo-dsn.ts",
+          "options": { "replicaSet": "rs0", "standalone": true }
+        }
+      ]
+    },
+    "staging": {
+      "endpoints": {
+        "internal": {
+          "primary": {
+            "host": "",
+            "port": 27017,
+            "protocol": "mongo",
+            "tags": ["managed-document"]
+          }
+        }
+      },
+      "derivations": [
+        {
+          "name": "DBT_MONGO_ENDPOINTS",
+          "type": "config",
+          "path": "infra.endpoints.dbt-mongo",
+          "templateType": "json",
+          "sourcePath": "endpoints",
+          "description": "Endpoint templates only — host is not a compose service. Runtime: DocumentToEcs THONNAS_DOCUMENT_* or config resolve from DocDB Secrets Manager."
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_HOST",
+          "type": "config",
+          "path": "connection.internal.host",
+          "description": "Real DocumentDB cluster endpoint once infra.db.document has been applied; resolved from the managed connection, not the compose hostname dbt-mongo.",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "host" }
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_PORT",
+          "type": "config",
+          "path": "connection.internal.port",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "port" }
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_DSN",
+          "type": "config",
+          "path": "connection.internal.dsn",
+          "description": "Internal MongoDB DSN (credentials provided separately).",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "dsn" }
+        },
+        {
+          "name": "DBT_MONGO_USERNAME",
+          "type": "secret",
+          "path": "connection.dbtMongo.username",
+          "description": "The real DocumentDB master username once applied -- dbt-mongo's own self-generated username (thonnas-secrets.json) has no corresponding user on the managed cluster.",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "username" }
+        },
+        {
+          "name": "DBT_MONGO_PASSWORD",
+          "type": "secret",
+          "path": "connection.dbtMongo.password",
+          "description": "The real DocumentDB master password once applied -- overrides dbt-mongo's own self-generated password (thonnas-secrets.json), which has no corresponding user on the managed cluster.",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "password" }
+        },
+        {
+          "name": "DBT_MONGO_TLS_ARGS",
+          "type": "config",
+          "path": "connection.tlsArgs",
+          "description": "DocumentDB enforces TLS by default -- mongosh needs these flags plus the real AWS CA bundle (baked into the release-runner image) or the connection times out silently instead of failing loudly. Also forces SCRAM-SHA-1: DocumentDB does not support SCRAM-SHA-256, and modern mongosh/drivers default to attempting SHA-256 first, which surfaces as a misleading MongoServerError: Authentication failed despite correct credentials.",
+          "source": "&tls=true&tlsCAFile=/etc/ssl/certs/rds-combined-ca-bundle.pem&authMechanism=SCRAM-SHA-1&retryWrites=false"
+        }
+      ]
+    },
+    "production": {
+      "endpoints": {
+        "internal": {
+          "primary": {
+            "host": "",
+            "port": 27017,
+            "protocol": "mongo",
+            "tags": ["managed-document"]
+          }
+        }
+      },
+      "derivations": [
+        {
+          "name": "DBT_MONGO_ENDPOINTS",
+          "type": "config",
+          "path": "infra.endpoints.dbt-mongo",
+          "templateType": "json",
+          "sourcePath": "endpoints",
+          "description": "Endpoint templates only — host is not a compose service. Runtime: DocumentToEcs THONNAS_DOCUMENT_* or config resolve from DocDB Secrets Manager."
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_HOST",
+          "type": "config",
+          "path": "connection.internal.host",
+          "description": "Real DocumentDB cluster endpoint once infra.db.document has been applied; resolved from the managed connection, not the compose hostname dbt-mongo.",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "host" }
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_PORT",
+          "type": "config",
+          "path": "connection.internal.port",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "port" }
+        },
+        {
+          "name": "DBT_MONGO_INTERNAL_DSN",
+          "type": "config",
+          "path": "connection.internal.dsn",
+          "description": "Internal MongoDB DSN (credentials provided separately).",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "dsn" }
+        },
+        {
+          "name": "DBT_MONGO_USERNAME",
+          "type": "secret",
+          "path": "connection.dbtMongo.username",
+          "description": "The real DocumentDB master username once applied -- dbt-mongo's own self-generated username (thonnas-secrets.json) has no corresponding user on the managed cluster.",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "username" }
+        },
+        {
+          "name": "DBT_MONGO_PASSWORD",
+          "type": "secret",
+          "path": "connection.dbtMongo.password",
+          "description": "The real DocumentDB master password once applied -- overrides dbt-mongo's own self-generated password (thonnas-secrets.json), which has no corresponding user on the managed cluster.",
+          "resolverModule": "./scripts/derive-managed-connection.ts",
+          "options": { "field": "password" }
+        },
+        {
+          "name": "DBT_MONGO_TLS_ARGS",
+          "type": "config",
+          "path": "connection.tlsArgs",
+          "description": "DocumentDB enforces TLS by default -- mongosh needs these flags plus the real AWS CA bundle (baked into the release-runner image) or the connection times out silently instead of failing loudly. Also forces SCRAM-SHA-1: DocumentDB does not support SCRAM-SHA-256, and modern mongosh/drivers default to attempting SHA-256 first, which surfaces as a misleading MongoServerError: Authentication failed despite correct credentials.",
+          "source": "&tls=true&tlsCAFile=/etc/ssl/certs/rds-combined-ca-bundle.pem&authMechanism=SCRAM-SHA-1&retryWrites=false"
+        }
+      ]
+    }
+  }
+}
+
+

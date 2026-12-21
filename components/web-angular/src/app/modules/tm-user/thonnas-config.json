@@ -1,0 +1,32 @@
+{
+  "config": {
+    "default": {
+      "clientId": "thonnas-web-client",
+      "apiTimeout": 30
+    }
+  },
+  "imports": [
+    {
+      "name": "TM_USER_API_HOST",
+      "provider": { "type": "api", "module": "tm-user" },
+      "path": "apiBaseUrl",
+      "description": "Base URL for user/auth API routes."
+    }
+  ],
+  "exports": [
+    {
+      "name": "TM_USER_WEB_EXTERNAL_URL",
+      "description": "OAuth redirect base URL (env-dependent).",
+      "default": "http://localhost:4200",
+      "provider": "infra"
+    },
+    {
+      "name": "TM_AUTH_WEB_EXTERNAL_REDIRECT_URI",
+      "description": "OAuth redirect URI (env-dependent).",
+      "default": "http://localhost:4200/auth/callback",
+      "selfImportPath": "redirectUri",
+      "provider": "infra"
+    }
+  ]
+}
+

@@ -1,0 +1,43 @@
+{
+  "config": {
+    "default": {
+      "jwt": {
+        "expiresIn": "15m",
+        "refreshExpiresIn": "7d",
+        "secret": "change-me",
+        "refreshSecret": "change-me-refresh"
+      },
+      "passwordReset": {
+        "tokenExpirationMinutes": 60,
+        "urlPath": "/auth/reset-password"
+      },
+      "emailVerification": {
+        "tokenExpirationHours": 24,
+        "urlPath": "/auth/verify-email"
+      },
+      "bcrypt": {
+        "saltRounds": 10
+      }
+    }
+  },
+  "imports": [
+    {
+      "name": "TM_USER_WEB_EXTERNAL_URL",
+      "provider": "web",
+      "required": false,
+      "default": "http://localhost:4200",
+      "path": "passwordReset.webHost",
+      "description": "External url for web, used for the links in password reset and email verification mails. Optional when no web component is installed."
+    }
+  ],
+  "exports": [
+    {
+      "name": "TM_USER_API_HOST",
+      "description": "Public base URL for tm-user API routes.",
+      "default": "http://localhost:3000/api/v1",
+      "selfImportPath": "users.baseUrl",
+      "provider": "infra"
+    }
+  ]
+}
+

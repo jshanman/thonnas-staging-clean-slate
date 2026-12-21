@@ -1,0 +1,24 @@
+{
+  "app": {
+    "environment": "development"
+  },
+  "logging": {
+    "level": "debug",
+    "transports": {
+      "console": {
+        "enabled": true
+      },
+      "file": {
+        "enabled": true,
+        "directory": "logs",
+        "maxSize": 10485760,
+        "maxFiles": 5
+      },
+      "cloudwatch": {
+        "enabled": false
+      }
+    }
+  }
+}
+
+

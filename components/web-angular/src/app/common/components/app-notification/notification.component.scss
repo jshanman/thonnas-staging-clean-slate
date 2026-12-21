@@ -1,0 +1,73 @@
+@import 'theme/variables';
+@import 'theme/colors';
+
+.notification-container {
+  position: fixed;
+  top: $spacing-lg;
+  right: $spacing-lg;
+  z-index: $z-index-tooltip;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.notification {
+  background: var(--color-background-light);
+  border-radius: $border-radius-sm;
+  box-shadow: var(--elevation-3);
+  min-width: 300px;
+  max-width: 400px;
+  cursor: pointer;
+  transition: var(--transition-base);
+
+  &:hover {
+    transform: translateX(-5px);
+  }
+
+  &.notification-success {
+    border-left: 4px solid var(--color-success);
+  }
+
+  &.notification-error {
+    border-left: 4px solid var(--color-error);
+  }
+
+  &.notification-warning {
+    border-left: 4px solid var(--color-warning);
+  }
+
+  &.notification-info {
+    border-left: 4px solid var(--color-info);
+  }
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-sm $spacing-md;
+}
+
+.notification-message {
+  flex: 1;
+  color: var(--color-text-primary);
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: $gray-500;
+  font-size: $font-size-lg;
+  cursor: pointer;
+  padding: 0;
+  margin-left: $spacing-sm;
+  line-height: 1;
+  transition: var(--transition-fast);
+
+  &:hover {
+    color: var(--color-text-secondary);
+  }
+}
+

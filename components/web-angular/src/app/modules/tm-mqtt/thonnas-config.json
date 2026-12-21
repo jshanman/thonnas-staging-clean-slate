@@ -1,0 +1,49 @@
+{
+  "config": {
+    "default": {
+      "clientIdPrefix": "user-web",
+      "username": "",
+      "keepAlive": 60,
+      "connectionTimeout": 4,
+      "reconnectInterval": 4000,
+      "maxReconnectAttempts": 10,
+      "cleanSession": true,
+      "useSSL": false
+    },
+    "staging": {
+      "useSSL": true
+    },
+    "production": {
+      "useSSL": true
+    }
+  },
+  "imports": [
+    {
+      "name": "QUEUE_MQTT_EXTERNAL_HOST",
+      "provider": { "key": "queue-mqtt" },
+      "path": "broker",
+      "description": "External MQTT host for browser WebSocket connections."
+    },
+    {
+      "name": "QUEUE_MQTT_EXTERNAL_WS_PORT",
+      "provider": { "key": "queue-mqtt" },
+      "path": "port",
+      "description": "External WSS port for browser (443 when behind reverse proxy)."
+    },
+    {
+      "name": "QUEUE_MQTT_FRONTEND_USERNAME",
+      "provider": { "key": "queue-mqtt" },
+      "path": "username",
+      "description": "Scoped, browser-safe MQTT identity used only for ACL matching (subscribe users/count, publish own status) on an otherwise-anonymous connection. Never paired with a password: any credential baked into browser JS is readable by anyone, so it protects nothing -- see TODO.md for the planned short-lived-token auth replacement."
+    }
+  ],
+  "exports": [
+    {
+      "name": "WEB_ANGULAR_MQTT_USE_SSL",
+      "description": "Use SSL for MQTT WebSocket connection (env-dependent).",
+      "default": false,
+      "selfImportPath": "useSsl"
+    }
+  ]
+}
+

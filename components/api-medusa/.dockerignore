@@ -1,0 +1,10 @@
+node_modules
+.medusa
+dist
+coverage
+.env
+.git
+*.tsbuildinfo
+**/e2e
+**/*.e2e.ts
+

@@ -1,0 +1,15 @@
+{
+  "name": "@thonnas/lib-ai-provider-mock-runtime",
+  "version": "0.1.0",
+  "thonnas": {
+    "package_type": "lib",
+    "lib_type": "ai-provider",
+    "ai_provider": {
+      "display_name": "Mock Runtime Provider",
+      "default_model": "mock-default",
+      "rules_format": "agentsmd",
+      "runtime_entry": "runtime.js"
+    }
+  }
+}
+

@@ -1,0 +1,50 @@
+# Development-only: provision SNS topic + SQS queues/DLQs on the one LocalStack after it is healthy.
+# With the AWS Emulator selected, infra-cdk's apply created them and this service only checks that they exist.
+# @intent Service name must be "queue-sns" (the component key), not "queue-sns-provision" --
+# infra-docker's e2e-build auto-generates every dependent's depends_on entry from the dependency
+# graph's componentKey, assuming it equals the compose service name (true for every other
+# component). A mismatched name here breaks compose validation for anything that depends on
+# queue-sns ("service ... depends on undefined service queue-sns").
+services:
+  queue-sns:
+    image: node:22-bookworm-slim
+    restart: "no"
+    working_dir: /workspace/components/queue-sns
+    volumes:
+      - ../..:/workspace
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: ${INFRA_LOCALSTACK_REGION:-us-east-1}
+      AWS_ENDPOINT_URL: ${INFRA_LOCALSTACK_ENDPOINT:-http://infra-localstack:4566}
+      INFRA_LOCALSTACK_ENDPOINT: ${INFRA_LOCALSTACK_ENDPOINT:-http://infra-localstack:4566}
+      INFRA_LOCALSTACK_REGION: ${INFRA_LOCALSTACK_REGION:-us-east-1}
+      # AWS Emulator selected: infra-docker writes these into generated/.env.emulator (the repository is mounted at /workspace).
+      # Empty with LocalStack, which keeps test/test and plain http.
+      AWS_SHARED_CREDENTIALS_FILE: ${INFRA_AWS_EMULATOR_WORKSPACE_CREDENTIALS_FILE:-}
+      QUEUE_SNS_CA_FILE: ${INFRA_AWS_EMULATOR_WORKSPACE_PROXY_CA:-}
+      # verify-only (infra-cdk's apply created the resources) exactly when the emulator's credentials file is provided
+      QUEUE_SNS_MODE: ${INFRA_AWS_EMULATOR_WORKSPACE_CREDENTIALS_FILE:+verify}
+      THONNAS_ENV: ${THONNAS_ENV:-development}
+      THONNAS_PROJECT_ROOT: /workspace
+    depends_on:
+      infra-localstack:
+        condition: service_healthy
+    networks:
+      - thonnas-network
+    command:
+      - bash
+      - -lc
+      - |
+        set -euo pipefail
+        # @intent AWS Emulator: use its generated credentials file (env keys would win over it) and trust the proxy CA.
+        # Neither is set with LocalStack, so that path is unchanged.
+        # $$ keeps compose from interpolating these on the host; the container shell expands them.
+        if [ -n "$${AWS_SHARED_CREDENTIALS_FILE:-}" ]; then unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; fi
+        if [ -n "$${QUEUE_SNS_CA_FILE:-}" ]; then export NODE_EXTRA_CA_CERTS="$$QUEUE_SNS_CA_FILE"; fi
+        cd /workspace/components/queue-sns
+        if [ ! -d node_modules/@aws-sdk/client-sns ] || [ ! -d node_modules/tsx ]; then
+          npm install --no-audit --no-fund
+        fi
+        npx tsx scripts/provision-bus.ts
+

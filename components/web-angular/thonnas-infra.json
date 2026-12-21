@@ -1,0 +1,115 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "strategies": {
+      "staticSite": {
+        "key": "infra.website.static",
+        "extras": {
+          "outputPath": "dist/web-app/browser",
+          "buildCommand": "build:prod",
+          "website_domain": "{env}-{component}.{rootDomain}",
+          "hosted_zone_domain": "{rootDomain}"
+        }
+      }
+    }
+  },
+  "production": {
+    "strategies": {
+      "staticSite": {
+        "key": "infra.website.static",
+        "extras": {
+          "outputPath": "dist/web-app/browser",
+          "buildCommand": "build:prod",
+          "website_domain": "{env}-{component}.{rootDomain}",
+          "hosted_zone_domain": "{rootDomain}"
+        }
+      }
+    }
+  },
+  "environments": {
+    "development": {
+      "endpoints": {
+        "external": {
+          "primary": {
+            "host": "localhost",
+            "port": 4200,
+            "protocol": "http",
+            "tags": ["cors"]
+          }
+        }
+      }
+    }
+  },
+  "beta": {
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.compose-host",
+        "ports": [4200],
+        "exposed": true,
+        "extras": { "services": [] }
+      }
+    }
+  },
+  "default": {
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "web-angular",
+          "port": 4200,
+          "protocol": "http",
+          "tags": ["cors"]
+        }
+      },
+      "external": {
+        "primary": {
+          "host": "{env}.web.{rootDomain}",
+          "port": 80,
+          "protocol": "http",
+          "tags": ["cors"]
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "WEB_ANGULAR_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.web-angular",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "WEB_ANGULAR_PUBLIC_ORIGIN",
+        "type": "config",
+        "description": "Primary public origin for the Angular web application (omits default ports).",
+        "path": "runtime.publicOrigin",
+        "source": "{{url endpoints.external.primary}}"
+      },
+      {
+        "name": "WEB_ANGULAR_INTERNAL_HOST",
+        "type": "config",
+        "path": "connection.internal.host",
+        "source": "{{endpoints.internal.primary.host}}"
+      },
+      {
+        "name": "WEB_ANGULAR_INTERNAL_PORT",
+        "type": "config",
+        "path": "connection.internal.port",
+        "source": "{{endpoints.internal.primary.port}}"
+      },
+      {
+        "name": "WEB_ANGULAR_EXTERNAL_HOST",
+        "type": "config",
+        "path": "connection.external.host",
+        "source": "{{endpoints.external.primary.host}}"
+      },
+      {
+        "name": "WEB_ANGULAR_EXTERNAL_PORT",
+        "type": "config",
+        "path": "connection.external.port",
+        "source": "{{endpoints.external.primary.port}}"
+      }
+    ]
+  }
+}
+
+

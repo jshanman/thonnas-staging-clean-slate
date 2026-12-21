@@ -1,0 +1,45 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+
+  <header>
+    <p class="eyebrow">Presence</p>
+    <h1>Live User Count</h1>
+    <p>
+      Display the user count widget, current MQTT-backed state, and the latest
+      processed user count events.
+    </p>
+  </header>
+
+  <article class="widget-card">
+    <app-user-count></app-user-count>
+  </article>
+
+  <div class="demo-grid">
+    <article class="demo-card">
+      <span class="label">Current count</span>
+      <strong data-testid="count">{{ userCount$ | async }}</strong>
+    </article>
+    <article class="demo-card">
+      <span class="label">Connection</span>
+      <strong data-testid="connection">{{ connectionState$ | async }}</strong>
+    </article>
+    <article class="demo-card">
+      <span class="label">Processed events</span>
+      <strong>{{ stats.processed }} / {{ stats.total }}</strong>
+    </article>
+  </div>
+
+  <button type="button" (click)="refresh()" data-testid="refresh">Refresh user count</button>
+
+  <article class="demo-card">
+    <h2>Raw event log</h2>
+    <p *ngIf="eventLog.length === 0">No user count events have been processed yet.</p>
+    <ol>
+      <li *ngFor="let entry of eventLog" data-testid="event-log-entry">
+        <strong>{{ entry.topic }}</strong>
+        <code>{{ entry.payload | json }}</code>
+      </li>
+    </ol>
+  </article>
+</section>
+

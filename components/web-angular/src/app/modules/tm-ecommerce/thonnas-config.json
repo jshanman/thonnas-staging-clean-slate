@@ -1,0 +1,38 @@
+{
+  "config": {
+    "default": {
+      "host": "localhost",
+      "port": 9000,
+      "apiBaseUrl": "http://localhost:9000",
+      "channel": "web"
+    }
+  },
+  "imports": [
+    {
+      "name": "API_MEDUSA_EXTERNAL_HOST",
+      "provider": { "key": "api-medusa" },
+      "path": "host",
+      "required": false,
+      "default": "localhost",
+      "description": "Browser-reachable Medusa host when api-medusa is installed; localhost otherwise."
+    },
+    {
+      "name": "API_MEDUSA_EXTERNAL_PORT",
+      "provider": { "key": "api-medusa" },
+      "path": "port",
+      "required": false,
+      "default": 9000,
+      "description": "Browser-reachable Medusa port when api-medusa is installed; 9000 otherwise."
+    },
+    {
+      "name": "API_MEDUSA_EXTERNAL_URL",
+      "provider": { "key": "api-medusa" },
+      "path": "apiBaseUrl",
+      "required": false,
+      "default": "http://localhost:9000",
+      "description": "Browser-reachable Medusa origin when api-medusa is installed; local default otherwise."
+    }
+  ],
+  "exports": []
+}
+

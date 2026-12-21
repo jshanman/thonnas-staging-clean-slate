@@ -1,0 +1,18 @@
+# Thonnas CLI
+.thonnas/packages/
+.thonnas/workspace/
+.thonnas/cache/
+.thonnas/libs/
+.thonnas/tmp/
+.thonnas/.thonnasrc
+.thonnas/.lock
+.thonnas/transactions/
+.thonnas/backups/
+.thonnas/cli-workspaces/
+
+.env.*
+dist/*
+.cursor/*
+.agents/*
+.thonnas/installed-packages.json
+

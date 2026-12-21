@@ -1,0 +1,30 @@
+{
+  "name": "@thonnas/tm-ecommerce",
+  "version": "0.1.0",
+  "description": "Ecommerce catalog, cart, Stripe fixture checkout, and entitlements UI for Angular.",
+  "dependencies": {},
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/web-angular": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "ui.angular"
+    ],
+    "ui": {
+      "framework": "angular",
+      "routes": "tm-ecommerce.routes.ts"
+    },
+    "example_ui": {
+      "id": "tm-ecommerce",
+      "label": "Ecommerce Storefront",
+      "description": "Browse digital products, cart, Stripe fixture checkout, and entitlements.",
+      "landingPath": "/tm-ecommerce",
+      "priority": 60,
+      "icon": "🛒",
+      "removable": true
+    }
+  }
+}
+

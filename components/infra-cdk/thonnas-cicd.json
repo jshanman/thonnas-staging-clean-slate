@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1",
+  "kind": "package",
+  "contributes": {
+    "test": {
+      "unit": {
+        "run": "npm ci && npx jest src/release/release-beta-script.test.ts"
+      },
+      "guide-verify": {
+        "run": "npx jest src/config/__tests__/verify-scripts.test.ts"
+      }
+    },
+    "build": {
+      "version": {
+        "run": "bash scripts/ci-bump-tag-beta.sh"
+      },
+      "compile": {
+        "run": "thonnas component build . --yes --no-module-removal --skip-validation"
+      },
+      "package": {
+        "run": "thonnas component pack . --yes --skip-validation"
+      },
+      "publish": {
+        "run": "TARBALL=$(ls -1t dist/*.tgz dist/@thonnas/*.tgz 2>/dev/null | head -1) && test -n \"$TARBALL\" && thonnas publish \"$TARBALL\" --yes --registry \"${THONNAS_REGISTRY_URL:-https://beta.marketplace.thonnas-mvp.parfiamlabs.com}\""
+      }
+    },
+    "validate": {
+      "identity.assume": {
+        "run": "npm ci && INFRA_CDK_ASSUME_PURPOSE=validate thonnas infra identity assume --env \"$THONNAS_ENV\"",
+        "scope": "project"
+      }
+    },
+    "deploy": {
+      "identity.assume": {
+        "run": "npm ci && thonnas infra identity assume --env \"$THONNAS_ENV\"",
+        "scope": "project"
+      },
+      "config.resolve": {
+        "run": "npm ci --prefix components/infra-docker && thonnas config resolve --env \"$THONNAS_ENV\"",
+        "scope": "project",
+        "workingDirectory": "."
+      },
+      "infra.plan": {
+        "run": "thonnas infra plan --env \"$THONNAS_ENV\"",
+        "scope": "project"
+      },
+      "infra.apply": {
+        "run": "thonnas infra apply --env \"$THONNAS_ENV\"",
+        "scope": "project"
+      },
+      "release": {
+        "run": "npm ci && thonnas release --env \"$THONNAS_ENV\"",
+        "scope": "project"
+      }
+    }
+  },
+  "imports": {
+    "secrets": [
+      "THONNAS_THONNASRC",
+      "THONNAS_REGISTRY_AUTH_TOKEN"
+    ]
+  }
+}
+

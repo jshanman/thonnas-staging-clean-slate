@@ -1,0 +1,18 @@
+{
+  "publishes": [
+    "user.registered",
+    "user.updated",
+    "user.deleted",
+    "user.email_verified",
+    "user.password_changed",
+    "user.login",
+    "user.logout",
+    "user.attribute.created",
+    "user.attribute.updated",
+    "user.attribute.deleted",
+    "user.role.granted",
+    "user.role.updated",
+    "user.role.revoked"
+  ]
+}
+

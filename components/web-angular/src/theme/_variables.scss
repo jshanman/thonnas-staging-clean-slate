@@ -1,0 +1,99 @@
+@import 'colors';
+
+// Spacing system (8px base unit)
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// Border radius
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-radius-full: 9999px;
+
+// Font sizes
+$font-size-xs: 0.75rem;   // 12px
+$font-size-sm: 0.875rem;  // 14px
+$font-size-base: 1rem;     // 16px
+$font-size-lg: 1.125rem;   // 18px
+$font-size-xl: 1.25rem;    // 20px
+$font-size-2xl: 1.5rem;    // 24px
+$font-size-3xl: 1.875rem;  // 30px
+$font-size-4xl: 2.25rem;   // 36px
+
+// Font weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Line heights
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// Transitions
+$transition-fast: 150ms ease-in-out;
+$transition-base: 200ms ease-in-out;
+$transition-slow: 300ms ease-in-out;
+
+// Elevation (box-shadow)
+$elevation-0: none;
+$elevation-1: 0 2px 4px rgba(0, 0, 0, 0.1);
+$elevation-2: 0 4px 8px rgba(0, 0, 0, 0.12);
+$elevation-3: 0 8px 16px rgba(0, 0, 0, 0.15);
+$elevation-4: 0 12px 24px rgba(0, 0, 0, 0.18);
+$elevation-5: 0 16px 32px rgba(0, 0, 0, 0.20);
+
+// Z-index layers
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+
+// Breakpoints
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// Container max widths
+$container-sm: 540px;
+$container-md: 720px;
+$container-lg: 960px;
+$container-xl: 1140px;
+$container-xxl: 1320px;
+
+// Input/Form variables
+$input-height: 48px;
+$input-padding-x: 16px;
+$input-padding-y: 12px;
+$input-border-width: 1px;
+$input-border-color: $gray-300;
+$input-border-radius: $border-radius-md;
+$input-focus-border-color: $primary-500;
+$input-error-border-color: $error-500;
+
+// Button variables
+$button-height: 48px;
+$button-padding-x: 24px;
+$button-padding-y: 12px;
+$button-border-radius: $border-radius-md;
+$button-font-weight: $font-weight-medium;
+
+// Card variables
+$card-border-radius: $border-radius-lg;
+$card-padding: $spacing-lg;
+$card-shadow: $elevation-2;
+
+

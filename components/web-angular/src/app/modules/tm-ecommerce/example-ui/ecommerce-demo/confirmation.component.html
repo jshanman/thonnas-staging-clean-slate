@@ -1,0 +1,39 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+  <nav class="nav-row">
+    <a routerLink="/tm-ecommerce">Catalog</a>
+    <a routerLink="/tm-ecommerce/cart">Cart</a>
+  </nav>
+
+  <h1>Confirmation</h1>
+  <div class="status-card" aria-live="polite" role="status">
+    @if (loading()) {
+      <p>Loading status…</p>
+    }
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+      <button type="button" (click)="refresh()">Retry</button>
+    }
+  </div>
+
+  <article class="demo-card">
+    <p>Email: {{ email() || '(none)' }}</p>
+    <p>confirmationSecret: {{ confirmationSecret() || '(missing)' }}</p>
+    @if (declined()) {
+      <p>Payment declined. Entitlements are not granted.</p>
+    }
+    @if (statusBody(); as body) {
+      <p>Orders: {{ orderSummary(body) }}</p>
+      <p>Subscriptions: {{ subscriptionSummary(body) }}</p>
+    }
+  </article>
+
+  <form class="demo-card" (submit)="loadEntitlements($event)">
+    <button type="submit">Load entitlements</button>
+  </form>
+
+  <p data-testid="entitlement-status" class="demo-card" [attr.aria-live]="'polite'">
+    {{ entitlementCopy() }}
+  </p>
+</section>
+

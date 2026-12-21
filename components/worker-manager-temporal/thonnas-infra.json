@@ -1,0 +1,75 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "domain": "{env}.{component}.{rootDomain}",
+    "strategies": {
+      "worker": {
+        "key": "infra.worker.temporal",
+        "ports": [7233]
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "worker-manager-temporal.thonnas.staging.internal",
+          "port": 7233,
+          "protocol": "tcp"
+        }
+      }
+    }
+  },
+  "production": {
+    "domain": "{env}.{component}.{rootDomain}",
+    "strategies": {
+      "worker": {
+        "key": "infra.worker.temporal",
+        "ports": [7233]
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "worker-manager-temporal.thonnas.production.internal",
+          "port": 7233,
+          "protocol": "tcp"
+        }
+      }
+    }
+  },
+  "default": {
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "worker-manager-temporal",
+          "port": 7233,
+          "protocol": "tcp"
+        }
+      },
+      "external": {
+        "primary": {
+          "host": "{env}.temporal.{rootDomain}",
+          "port": 7233,
+          "protocol": "tcp"
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "WORKER_MANAGER_TEMPORAL_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.worker-manager-temporal",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "TEMPORAL_ENDPOINT",
+        "type": "config",
+        "path": "runtime.endpoint",
+        "description": "Internal Temporal service endpoint (host:port).",
+        "source": "{{endpoints.internal.default.host}}:{{endpoints.internal.default.port}}"
+      }
+    ]
+  }
+}
+
+

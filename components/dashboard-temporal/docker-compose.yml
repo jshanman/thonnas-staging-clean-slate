@@ -1,0 +1,21 @@
+services:
+  dashboard-temporal:
+    image: temporalio/ui:2.51.0
+    restart: unless-stopped
+    ports:
+      - "${DASHBOARD_TEMPORAL_HOST_PORT:-8088}:8080"  # Temporal Web UI
+    # @intent Load environment-specific settings based on THONNAS_ENV
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    networks:
+      - thonnas-network
+    depends_on:
+      worker-manager-temporal:
+        condition: service_healthy
+    labels:
+      - "com.thonnas.component=dashboard-temporal"
+      - "com.thonnas.component-type=dashboard"
+      - "com.thonnas.classification=open-source"
+      - "com.thonnas.version=0.1.0"
+
+

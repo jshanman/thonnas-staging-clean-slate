@@ -1,0 +1,6 @@
+# @intent Init image: Node 22 + psql + curl for runtime Thonnas CLI install.
+# Build context is repo root (docker-compose uses context: ../..). No CLI source copy — init container installs CLI on startup via install URL.
+FROM node:22-alpine
+RUN apk add --no-cache postgresql-client bash curl
+WORKDIR /workspace
+

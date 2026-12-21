@@ -1,0 +1,33 @@
+{
+  "name": "@thonnas/worker-manager-temporal",
+  "version": "0.3.0-beta.6",
+  "description": "Temporal workflow orchestration for durable, stateful workflow execution.",
+  "dependencies": {
+    "@thonnas/infra-docker": "latest",
+    "@thonnas/dbt-postgres": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "worker-manager-temporal",
+    "component_type": "worker-manager",
+    "classification": "open-source",
+    "framework": "temporal",
+    "language": "typescript",
+    "implements_strategies": [
+      "workflow-orchestration",
+      "scheduled-job",
+      "worker.temporal",
+      "workflow.orchestration",
+      "workflow.state-management",
+      "observe.metrics.portable",
+      "observe.metrics.otel"
+    ],
+    "compatible_modules": [],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

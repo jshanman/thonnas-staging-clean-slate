@@ -1,0 +1,80 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "strategies": {
+      "cache": {
+        "key": "infra.cache.keyvalue",
+        "engine": "redis"
+      }
+    }
+  },
+  "production": {
+    "strategies": {
+      "cache": {
+        "key": "infra.cache.keyvalue",
+        "engine": "redis"
+      }
+    }
+  },
+  "default": {
+    "domain": "{env}.{component}.{rootDomain}",
+    "strategies": {
+      "cache": {
+        "key": "infra.container.compose-host",
+        "extras": { "services": [] },
+        "secrets": [
+          {
+            "name": "redis-password",
+            "description": "Password applied via --requirepass for Redis",
+            "generator": "random32"
+          }
+        ]
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "cache-redis",
+          "port": 6379,
+          "protocol": "redis"
+        },
+        "events": {
+          "host": "cache-redis",
+          "port": 6380,
+          "protocol": "redis",
+          "tags": ["events"]
+        }
+      },
+      "external": {}
+    },
+    "derivations": [
+      {
+        "name": "CACHE_REDIS_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.cache-redis",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "CACHE_REDIS_INTERNAL_HOST",
+        "type": "config",
+        "path": "connection.internal.host",
+        "source": "{{endpoints.internal.default.host}}"
+      },
+      {
+        "name": "CACHE_REDIS_INTERNAL_PORT",
+        "type": "config",
+        "path": "connection.internal.port",
+        "source": "{{endpoints.internal.default.port}}"
+      },
+      {
+        "name": "CACHE_REDIS_INTERNAL_URL",
+        "type": "config",
+        "path": "connection.internal.url",
+        "source": "redis://{{endpoints.internal.default.host}}:{{endpoints.internal.default.port}}"
+      }
+    ]
+  }
+}
+
+

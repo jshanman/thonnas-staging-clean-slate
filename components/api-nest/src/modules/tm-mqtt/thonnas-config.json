@@ -1,0 +1,25 @@
+{
+  "config": {
+    "default": {
+      "reconnectPeriod": 4000,
+      "connectTimeout": 4000,
+      "clientIdPrefix": "sys-api"
+    }
+  },
+  "imports": [
+    {
+      "name": "QUEUE_MQTT_INTERNAL_HOST",
+      "provider": { "key": "queue-mqtt" },
+      "path": "broker.host",
+      "description": "MQTT broker host provided by queue-mqtt."
+    },
+    {
+      "name": "QUEUE_MQTT_INTERNAL_PORT",
+      "provider": { "key": "queue-mqtt" },
+      "path": "broker.port",
+      "description": "MQTT broker port provided by queue-mqtt."
+    }
+  ],
+  "exports": []
+}
+

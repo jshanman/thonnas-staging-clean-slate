@@ -1,0 +1,33 @@
+{
+  "name": "@thonnas/tm-mqtt",
+  "version": "0.1.0",
+  "description": "Connect, subscribe, and publish realtime MQTT messages.",
+  "dependencies": {
+    "@thonnas/queue-mqtt": "latest"
+  },
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/web-angular": "latest"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "ui.angular",
+      "comms.mqtt"
+    ],
+    "ui": {
+      "framework": "angular",
+      "routes": "tm-mqtt.routes.ts"
+    },
+    "example_ui": {
+      "id": "tm-mqtt",
+      "label": "MQTT Realtime",
+      "description": "Connect, subscribe to topics, and publish messages over MQTT.",
+      "landingPath": "/tm-mqtt",
+      "priority": 70,
+      "icon": "📡",
+      "removable": true
+    }
+  }
+}
+

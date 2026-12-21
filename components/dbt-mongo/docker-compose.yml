@@ -1,0 +1,124 @@
+# @intent Single-node MongoDB replica set for development. A one-node replica set (not a
+# standalone instance) is required for MikroORM/driver transactions ("Transaction numbers are
+# only allowed on a replica set member or mongos"); see docs/replica-set-setup.md for the
+# multi-node production topology this can graduate to later.
+
+services:
+  dbt-mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -euo pipefail
+        export MONGO_INITDB_ROOT_USERNAME="$$SECRET__DBT_MONGO_USERNAME"
+        export MONGO_INITDB_ROOT_PASSWORD="$$SECRET__DBT_MONGO_PASSWORD"
+        export MONGO_INITDB_DATABASE="$${DBT_MONGO_DATABASE:-thonnas}"
+        # @intent auth + --replSet requires --keyFile even for a single node (Mongo enforces this
+        # regardless of member count); generate one on first boot and persist it in the data
+        # volume so restarts reuse the same key instead of regenerating every boot.
+        if [ ! -f /data/db/keyfile ]; then
+          openssl rand -base64 756 > /data/db/keyfile
+          chmod 400 /data/db/keyfile
+        fi
+        exec /usr/local/bin/docker-entrypoint.sh mongod --bind_ip_all --replSet "$${DBT_MONGO_REPLICA_SET:-rs0}" --keyFile /data/db/keyfile
+    ports:
+      - "${DBT_MONGO_HOST_PORT:-27017}:27017"
+    environment:
+      DBT_MONGO_DATABASE: ${DBT_MONGO_DATABASE:-thonnas}
+      DBT_MONGO_REPLICA_SET: ${DBT_MONGO_REPLICA_SET:-rs0}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - thonnas-network
+    labels:
+      - "com.thonnas.component=dbt-mongo"
+      - "com.thonnas.component-type=dbt"
+      - "com.thonnas.classification=open-source"
+
+  # @intent One-shot init+migrate+seed; mirrors dbt-postgres-init pattern
+  dbt-mongo-init:
+    build:
+      context: .
+      dockerfile: Dockerfile.init
+    image: dbt-mongo-init:local
+    depends_on:
+      dbt-mongo:
+        condition: service_started
+    volumes:
+      - ../..:/workspace
+    working_dir: /workspace
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    environment:
+      THONNAS_ENV: ${THONNAS_ENV:-development}
+      SEED_ON_INIT: ${SEED_ON_INIT:-true}
+      THONNAS_SKIP_UPDATE_NOTIFIER: "true"
+      QUIET: "1"
+      MONGO_HOST: dbt-mongo
+    entrypoint:
+      - /bin/bash
+      - -lc
+      - |
+        set -euxo pipefail
+        on_fail() {
+          ec=$$?; if [ "$$ec" -ne 0 ]; then
+          echo ""
+          echo "ERROR: dbt-mongo-init failed (exit code $$ec)."
+          echo "Common fixes: reset mongo volume and retry:"
+          echo "  docker compose down -v"
+          echo "  rm -f components/dbmigrate-thonnas/.state/*.json.lock"
+          echo "Then run thonnas start again."
+          fi
+        }
+        trap on_fail EXIT
+        export DBT_MONGO_USERNAME="$$SECRET__DBT_MONGO_USERNAME"
+        export DBT_MONGO_PASSWORD="$$SECRET__DBT_MONGO_PASSWORD"
+        bash /workspace/components/dbt-mongo/db-migrate/init/00-init-single.sh
+        # Always install latest CLI. A leftover binary in this image (e.g. 0.3.0) would
+        # skip install and then fail db-migrate. install-beta returns 403 without agree-to-terms.
+        echo "Installing Thonnas CLI (latest)..."
+        THONNAS_INSTALL_URL="$${THONNAS_INSTALL_URL:-https://thonnas.parfiamlabs.com/install-beta}"
+        _INSTALL_SCRIPT_URL="$$THONNAS_INSTALL_URL"
+        if [[ "$$_INSTALL_SCRIPT_URL" != *"agree-to-terms=yes"* ]]; then
+          if [[ "$$_INSTALL_SCRIPT_URL" == *"?"* ]]; then
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}&agree-to-terms=yes"
+          else
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}?agree-to-terms=yes"
+          fi
+        fi
+        if [[ "$$_INSTALL_SCRIPT_URL" != *"v="* ]]; then
+          if [[ "$$_INSTALL_SCRIPT_URL" == *"?"* ]]; then
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}&v=latest"
+          else
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}?v=latest"
+          fi
+        fi
+        curl -fsSL "$$_INSTALL_SCRIPT_URL" | bash
+        export PATH="/usr/bin:/usr/local/bin:$${HOME}/.local/bin:$$PATH"
+        hash -r
+        command -v thonnas
+        thonnas --version || true
+        thonnas db-migrate init --db dbt-mongo
+        thonnas db-migrate up --db dbt-mongo
+        if [ "$${THONNAS_ENV:-development}" != "production" ] && [ "$${SEED_ON_INIT:-true}" != "false" ]; then
+          thonnas db-migrate seed --db dbt-mongo
+        fi
+        exit 0
+    restart: "no"
+    networks:
+      - thonnas-network
+      - default
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  thonnas-network:
+    external: true
+
+

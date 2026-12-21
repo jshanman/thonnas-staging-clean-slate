@@ -1,0 +1,32 @@
+{
+  "imports": [
+    {
+      "name": "THONNAS_INSTALL_URL",
+      "provider": { "key": "config-thonnas" },
+      "description": "Install URL for Thonnas CLI (curl | sh). Init always appends agree-to-terms=yes and v=latest when missing so the container gets the current CLI."
+    }
+  ],
+  "exports": [
+    {
+      "name": "DBT_POSTGRES_INTERNAL_HOST",
+      "description": "Internal Postgres host exposed by dbt-postgres.",
+      "default": "dbt-postgres",
+      "selfImportPath": "connection.internal.host",
+      "provider": "infra"
+    },
+    {
+      "name": "DBT_POSTGRES_INTERNAL_PORT",
+      "description": "Internal Postgres port exposed by dbt-postgres.",
+      "default": 5432,
+      "selfImportPath": "connection.internal.port",
+      "provider": "infra"
+    },
+    {
+      "name": "DBT_POSTGRES_DATABASE",
+      "description": "Default Postgres database name.",
+      "default": "thonnas_analytics",
+      "selfImportPath": "connection.database"
+    }
+  ]
+}
+

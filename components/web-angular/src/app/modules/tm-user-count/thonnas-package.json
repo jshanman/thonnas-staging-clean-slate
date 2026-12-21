@@ -1,0 +1,40 @@
+{
+  "name": "@thonnas/tm-user-count",
+  "version": "0.1.0",
+  "description": "Live broadcast count of online users via MQTT.",
+  "dependencies": {
+    "@thonnas/api-go": "latest",
+    "@thonnas/queue-mqtt": "latest",
+    "@thonnas/cache-redis": "latest",
+    "@thonnas/worker-manager-temporal": "latest",
+    "@thonnas/tm-worker-temporal": "latest",
+    "@thonnas/tm-mqtt": "latest",
+    "@thonnas/tm-cache-redis": "latest",
+    "@thonnas/dashboard-temporal": "latest"
+  },
+  "optionalDependencies": {
+    "@thonnas/web-angular": "latest",
+    "@thonnas/mobile-flutter": "latest"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "ui.angular",
+      "realtime.presence"
+    ],
+    "ui": {
+      "framework": "angular",
+      "routes": "tm-user-count.routes.ts"
+    },
+    "example_ui": {
+      "id": "tm-user-count",
+      "label": "Live User Count",
+      "description": "Live broadcast count of online users via MQTT.",
+      "landingPath": "/tm-user-count",
+      "priority": 70,
+      "icon": "👥",
+      "removable": true
+    }
+  }
+}
+

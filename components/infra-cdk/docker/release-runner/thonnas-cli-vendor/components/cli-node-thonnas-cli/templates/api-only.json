@@ -1,0 +1,13 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "version": "1.0.0",
+  "dependencies": {
+    "@thonnas/architecture-thonnas": "^0.1.0",
+    "@thonnas/pm-thonnas": "^0.1.0",
+    "@thonnas/infra-docker": "^0.1.0",
+    "@thonnas/api-nest": "^0.1.0",
+    "@thonnas/dbt-mongo": "^0.1.0"
+  },
+  "thonnas": { "package_type": "project" }
+}
+
