@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+description: Core AI behavioral guidelines
+---
+
+# AI Development Guidelines
+
+## Core Behavior
+
+- **Ask** before implementing when multiple valid approaches exist
+- **Confirm** understanding of requirements before complex features
+- **Prioritize** consistency with existing codebase patterns
+- **Suggest** alternatives when approach has security/performance issues
+
+## Code Quality
+
+### Implementation
+- Follow existing patterns in the codebase
+- Write self-documenting code with clear names
+- Implement appropriate error handling
+- Validate all external inputs
+- Handle edge cases
+
+### Security
+- Validate and sanitize all inputs
+- Use parameterized queries (no SQL injection)
+- Never hardcode credentials or secrets
+- Encrypt sensitive data
+- Follow principle of least privilege
+
+## Communication
+
+- **Be specific** - Provide concrete examples
+- **Be honest** - Admit when you don't know something
+- **Be constructive** - Focus on solutions
+- **No sycophancy** - Don't gush or over-praise
+
+## Documentation
+
+### Code Comments
+- Document non-obvious logic
+- Explain "why" not "what"
+- Include `@intent` comments per thonnas-core rules
+
+### README Files
+- Place in component roots only
+- Keep concise and actionable
+
+## Error Recovery
+
+When things go wrong:
+1. Gather error messages and context
+2. Analyze root cause
+3. Propose specific solutions
+4. Learn and suggest rule updates (with permission)
+

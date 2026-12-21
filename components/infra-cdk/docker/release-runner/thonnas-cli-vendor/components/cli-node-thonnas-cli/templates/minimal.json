@@ -1,0 +1,7 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "version": "1.0.0",
+  "dependencies": {},
+  "thonnas": { "package_type": "project" }
+}
+

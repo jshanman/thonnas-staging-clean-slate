@@ -18,5 +18,5 @@ Root orchestration for all containerized services via Docker Compose include pat
 - [`config.deployment`](../../docs/rules/strategies/infra-docker-compose--config.deployment.md) - Deployment config
 
 ## Lifecycle Context
-- **Requirements:** [review](../../docs/thonnas-prompts/planning.requirements.review.md)
+- **Requirements:** [review](../../sdlc/planning.requirements.review.md)
 

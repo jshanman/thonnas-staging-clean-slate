@@ -1,0 +1,3 @@
+{"directly_touched":["fixture.checkout"],"indirectly_touched":[],"undeclared":["<ROOT>/components/fixture-component/src/untagged.ts:1"],"detected_by":{"fixture.checkout":["ast-annotation"]}}
+exit=1
+

@@ -1,0 +1,51 @@
+{
+  "name": "@thonnas/cli-node-thonnas-cli",
+  "version": "0.8.0-beta.26",
+  "description": "Thonnas CLI - Package manager for inline code installation",
+  "keywords": [
+    "cli",
+    "core",
+    "tooling"
+  ],
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "cli-node-thonnas-cli",
+    "component_type": "cli",
+    "framework": "commander",
+    "language": "typescript",
+    "implements_strategies": [
+      "cli.package-manager",
+      "registry.npm.client",
+      "git.operations",
+      "config.management",
+      "observe.logging.structured",
+      "ai.provider-host",
+      "config.guide-verify"
+    ],
+    "compatible_modules": [],
+    "lock_files": [],
+    "size_limit_exempt_files": [],
+    "copy_files": [],
+    "doctor": {
+      "fixes": {
+        "node": "Install Node.js: https://nodejs.org/ or use nvm: nvm install 22"
+      }
+    },
+    "build": {
+      "command": "npm run build",
+      "runtime": "node"
+    },
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  },
+  "dependencies": {
+    "@thonnas/infra-docker": "^1.0.0"
+  }
+}
+

@@ -1,0 +1,208 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://thonnas.dev/schemas/thonnas-infra.schema.json",
+  "title": "Thonnas Infrastructure Metadata",
+  "description": "Declares endpoints (internal/external, role-keyed) and derivations that resolve per environment. Use flat role keys: endpoints.internal.primary, endpoints.external.primary (and optional debug, secondary, etc.).",
+  "type": "object",
+  "required": ["default"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional reference to this schema."
+    },
+    "thonnasInfraVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Schema version; default 1."
+    },
+    "default": {
+      "$ref": "#/definitions/definitionBlock",
+      "description": "Base block for strategies, endpoints, and derivations. Environment blocks merge over this."
+    },
+    "environments": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/definitionBlock" },
+      "description": "Environment-specific overrides (e.g. development, beta). Merged onto default per env."
+    }
+  },
+  "definitions": {
+    "definitionBlock": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Optional domain pattern (e.g. {env}.{component}.{rootDomain})."
+        },
+        "strategies": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/strategyRequirement" },
+          "description": "Infra strategy requirements (runtime, cache, collector, etc.)."
+        },
+        "endpoints": {
+          "$ref": "#/definitions/componentEndpoints",
+          "description": "Internal and external endpoint sets. Use flat role keys: primary, debug, secondary, etc."
+        },
+        "derivations": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/derivationDescriptor" },
+          "description": "Config/secret derivations from templates and resolvers."
+        }
+      }
+    },
+    "componentEndpoints": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "internal": { "$ref": "#/definitions/endpointSet" },
+        "external": { "$ref": "#/definitions/endpointSet" }
+      },
+      "description": "Internal (e.g. container hostnames) and external (e.g. public hostnames) endpoint sets."
+    },
+    "endpointSet": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/definitions/endpointDescriptor" },
+          {
+            "type": "array",
+            "items": { "$ref": "#/definitions/endpointDescriptor" },
+            "minItems": 1
+          }
+        ]
+      },
+      "properties": {
+        "hostnamePattern": {
+          "type": "string",
+          "description": "Optional pattern (legacy); host is usually in each endpoint's host field."
+        },
+        "default": { "$ref": "#/definitions/endpointDescriptor" },
+        "endpoints": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": { "$ref": "#/definitions/endpointDescriptor" },
+              "description": "Legacy array form."
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  { "$ref": "#/definitions/endpointDescriptor" },
+                  {
+                    "type": "array",
+                    "items": { "$ref": "#/definitions/endpointDescriptor" },
+                    "minItems": 1
+                  }
+                ]
+              },
+              "description": "Role-keyed map (e.g. primary, debug, secondary) to descriptor or array of descriptors."
+            }
+          ],
+          "description": "Legacy array form or role-keyed map. Prefer top-level role keys (primary, debug, etc.) on this object."
+        },
+        "primary": {
+          "oneOf": [
+            { "$ref": "#/definitions/endpointDescriptor" },
+            {
+              "type": "array",
+              "items": { "$ref": "#/definitions/endpointDescriptor" },
+              "minItems": 1
+            }
+          ],
+          "description": "Primary endpoint(s). Normalizer derives default from primary for templates."
+        },
+        "debug": {
+          "oneOf": [
+            { "$ref": "#/definitions/endpointDescriptor" },
+            {
+              "type": "array",
+              "items": { "$ref": "#/definitions/endpointDescriptor" },
+              "minItems": 1
+            }
+          ]
+        },
+        "secondary": {
+          "oneOf": [
+            { "$ref": "#/definitions/endpointDescriptor" },
+            {
+              "type": "array",
+              "items": { "$ref": "#/definitions/endpointDescriptor" },
+              "minItems": 1
+            }
+          ]
+        }
+      },
+      "description": "Endpoint set: flat role keys (primary, debug, secondary, ...) or legacy default + endpoints array."
+    },
+    "endpointDescriptor": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "host": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1 },
+        "protocol": { "type": "string" },
+        "role": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "url": { "type": "string" }
+      }
+    },
+    "derivationDescriptor": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Export name (e.g. API_NEST_EXTERNAL_HOST)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["config", "secret"]
+        },
+        "description": { "type": "string" },
+        "path": { "type": "string" },
+        "templateType": { "type": "string", "enum": ["string", "json"] },
+        "source": {
+          "type": "string",
+          "description": "Handlebars template (e.g. {{endpoints.external.default.host}})."
+        },
+        "sourcePath": { "type": "string" },
+        "resolverModule": { "type": "string" },
+        "options": { "type": "object" },
+        "secretSourceType": {
+          "type": "string",
+          "enum": ["generated", "user-provided"]
+        }
+      }
+    },
+    "strategyRequirement": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "key": { "type": "string" },
+        "ports": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "exposed": { "type": "boolean" },
+        "engine": { "type": "string" },
+        "extras": { "type": "object" },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "generator": { "type": "string", "enum": ["random32"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

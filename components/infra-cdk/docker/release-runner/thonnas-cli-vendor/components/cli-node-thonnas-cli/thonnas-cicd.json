@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1",
+  "kind": "package",
+  "contributes": {
+    "test": {
+      "unit": {
+        "run": "npm ci && npm run build && (cd ../.. && node components/cli-node-thonnas-cli/bin/thonnas lib install --yes) && npm run test:unit"
+      },
+      "integration": {
+        "run": "npm run test:integration"
+      }
+    },
+    "build": {
+      "version": {
+        "run": "bash scripts/ci-bump-tag-beta.sh"
+      },
+      "compile": {
+        "run": "npm ci && npm run build:beta"
+      },
+      "package": {
+        "run": "npm run build:dist:beta"
+      }
+    },
+    "deploy": {
+      "config.resolve": {
+        "run": "bash scripts/ci-thonnas.sh infra graph --env \"$THONNAS_ENV\" && bash scripts/ci-thonnas.sh config resolve --env \"$THONNAS_ENV\"",
+        "scope": "project"
+      }
+    }
+  },
+  "hooks": [
+    {
+      "id": "sea",
+      "after": "build.package",
+      "run": "docker build --build-arg THONNAS_ENV=\"${THONNAS_ENV:-beta}\" -f docker/Dockerfile.sea -t thonnas-cli-sea ../.. && mkdir -p artifacts && docker run --rm -e THONNAS_ENV=\"${THONNAS_ENV:-beta}\" -v \"$(pwd)/artifacts:/out\" thonnas-cli-sea && bash scripts/smoke-sea-journeys.sh"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cli-artifacts",
+      "paths": [
+        "artifacts/thonnas-cli-*"
+      ]
+    }
+  ]
+}
+

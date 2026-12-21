@@ -1,0 +1,39 @@
+# Docker tests for scripts/install-beta.sh
+# Run from component root: ./test/install-beta/run-docker-tests.sh
+# Build context is component root so COPY scripts/... and test/... work in Dockerfiles.
+services:
+  mock:
+    build:
+      context: ../..
+      dockerfile: test/install-beta/mock-server/Dockerfile
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/install-beta')"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+      start_period: 2s
+
+  linux-test:
+    build:
+      context: ../..
+      dockerfile: test/install-beta/linux-test/Dockerfile
+    depends_on:
+      mock:
+        condition: service_healthy
+    environment:
+      MOCK_URL: http://mock:8000
+    restart: "no"
+
+  windows-test:
+    build:
+      context: ../..
+      dockerfile: test/install-beta/windows-test/Dockerfile
+    depends_on:
+      mock:
+        condition: service_healthy
+    environment:
+      MOCK_URL: http://mock:8000
+    restart: "no"
+

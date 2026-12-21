@@ -1,0 +1,395 @@
+{
+  "journeys": [
+    {
+      "id": "cli.journeys.declare-and-validate",
+      "actor": {
+        "type": "person",
+        "role": "component-author"
+      },
+      "scope": "component",
+      "steps": [
+        {
+          "id": "declare",
+          "description": "Author a thonnas-journeys.json at the correct (lowest-owning) level",
+          "use_case_ids": [
+            "JourneyDeclaration"
+          ]
+        },
+        {
+          "id": "validate",
+          "description": "Run thonnas journeys validate and fix reported violations",
+          "use_case_ids": [
+            "JourneyValidation"
+          ]
+        }
+      ],
+      "use_case_ids": [
+        "JourneyDeclaration",
+        "JourneyValidation"
+      ],
+      "owned_paths": [
+        "src/lib/journeys/**",
+        "src/commands/journeys/**",
+        "src/lib/package-validator.ts",
+        "test/e2e/journeys/cli.journeys.declare-and-validate.e2e.sh"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cli.module-build.update-set-baseline",
+      "actor": {
+        "type": "person",
+        "role": "module-author"
+      },
+      "scope": "component",
+      "feature_ref": "FEAT-014",
+      "steps": [
+        {
+          "id": "build",
+          "description": "Run thonnas module build; the CLI resolves the previous release tag and snapshots it under .thonnas/tmp"
+        },
+        {
+          "id": "diff",
+          "description": "The update set (patches/update/) is built against that baseline"
+        },
+        {
+          "id": "cleanup",
+          "description": "The snapshot is removed after a successful build; on failure it is kept for inspection"
+        }
+      ],
+      "use_case_ids": [
+        "ModuleBuild"
+      ],
+      "owned_paths": [
+        "src/commands/module/build.ts",
+        "src/commands/module/__tests__/build.test.ts",
+        "src/lib/prev-baseline/**",
+        "src/lib/safe-tar-extract.ts",
+        "src/lib/__tests__/safe-tar-extract.test.ts",
+        "src/lib/errors.ts",
+        "src/lib/__tests__/errors.test.ts",
+        "src/bin/thonnas.ts",
+        "thonnas-journeys.json",
+        "test/e2e/journeys/cli.module-build.update-set-baseline.e2e.sh",
+        "src/lib/process-alive.ts",
+        "src/lib/__tests__/process-alive.test.ts",
+        "src/lib/lock-manager.ts",
+        "README.md",
+        "src/lib/install-patch-set.ts",
+        "src/lib/__tests__/install-patch-set.test.ts"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cli.component-build.update-set-baseline",
+      "actor": {
+        "type": "person",
+        "role": "component-publisher"
+      },
+      "scope": "component",
+      "feature_ref": "FEAT-014",
+      "steps": [
+        {
+          "id": "build",
+          "description": "Run thonnas component build; the CLI resolves the previous release tag and snapshots it under .thonnas/tmp"
+        },
+        {
+          "id": "diff",
+          "description": "The update set is built against that baseline"
+        },
+        {
+          "id": "cleanup",
+          "description": "The snapshot is removed after a successful build; on failure it is kept for inspection"
+        }
+      ],
+      "use_case_ids": [
+        "ComponentBuild"
+      ],
+      "owned_paths": [
+        "src/commands/component/build.ts",
+        "src/commands/component/__tests__/build.test.ts",
+        "src/commands/component/__tests__/build.baseline.test.ts",
+        "test/e2e/journeys/cli.component-build.update-set-baseline.e2e.sh"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cli.lib-build.update-set-baseline",
+      "actor": {
+        "type": "person",
+        "role": "lib-publisher"
+      },
+      "scope": "component",
+      "feature_ref": "FEAT-014",
+      "steps": [
+        {
+          "id": "build",
+          "description": "Run thonnas lib build; the CLI resolves the previous release tag and snapshots it under .thonnas/tmp"
+        },
+        {
+          "id": "diff",
+          "description": "The update set is built against that baseline"
+        },
+        {
+          "id": "cleanup",
+          "description": "The snapshot is removed after a successful build; on failure it is kept for inspection"
+        }
+      ],
+      "use_case_ids": [
+        "LibBuild"
+      ],
+      "owned_paths": [
+        "src/commands/lib/build.ts",
+        "src/commands/lib/__tests__/lib-build.test.ts",
+        "src/lib/lib-package-generator.ts",
+        "src/lib/__tests__/lib-package-generator.test.ts",
+        "test/e2e/journeys/cli.lib-build.update-set-baseline.e2e.sh"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cli.journeys.coverage",
+      "actor": {
+        "type": "person",
+        "role": "component-author"
+      },
+      "scope": "component",
+      "steps": [
+        {
+          "id": "measure",
+          "description": "Run thonnas journeys coverage to see use-case and journey coverage per unit",
+          "use_case_ids": [
+            "JourneyCoverage"
+          ]
+        },
+        {
+          "id": "gate",
+          "description": "Set thresholds or a baseline so CI fails on a coverage drop",
+          "use_case_ids": [
+            "JourneyCoverage"
+          ]
+        }
+      ],
+      "use_case_ids": [
+        "JourneyCoverage"
+      ],
+      "owned_paths": [
+        "src/lib/journeys/journeys-coverage.ts",
+        "src/lib/journeys/coverage-config.ts",
+        "src/lib/journeys/source-files.ts",
+        "src/commands/journeys/coverage.ts"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cli.global-lib.install-list-remove",
+      "actor": {
+        "type": "person",
+        "role": "marketplace-developer"
+      },
+      "scope": "component",
+      "feature_ref": "FEAT-017",
+      "steps": [
+        {
+          "id": "install",
+          "description": "Run thonnas install <lib> -g; the lib and its lib dependencies land under ~/.thonnas/libs with no project files written"
+        },
+        {
+          "id": "list",
+          "description": "Run thonnas lib list -g to see machine-wide libs"
+        },
+        {
+          "id": "apply",
+          "description": "Run thonnas ai sync; after the project pass, the machine-wide libs are applied to Claude Code and Cursor user-level locations (~/.claude, ~/.cursor); --no-global skips it, and outside a project only that pass runs"
+        },
+        {
+          "id": "remove",
+          "description": "Run thonnas lib remove <key> -g; the lib and dependencies only it needed are removed"
+        },
+        {
+          "id": "diagnose",
+          "description": "Run thonnas doctor; its Global section lists machine-wide libs and warns (exit 0) about global outputs that are missing, edited, out of date or not yet applied, with the backups available"
+        },
+        {
+          "id": "sync-and-clean",
+          "description": "The safe global sync records a manifest, backs up files it replaces and, after lib remove -g, cleans only unchanged outputs of the removed lib"
+        }
+      ],
+      "use_case_ids": [
+        "GlobalLibInstall",
+        "GlobalLibRemove",
+        "GlobalLibSync"
+      ],
+      "owned_paths": [
+        "src/lib/thonnas-paths.ts",
+        "src/lib/__tests__/thonnas-paths.test.ts",
+        "src/lib/thonnas-project-root.ts",
+        "src/lib/__tests__/thonnas-project-root.test.ts",
+        "src/lib/lib-installer.ts",
+        "src/lib/__tests__/lib-installer.test.ts",
+        "src/lib/__tests__/lib-remover.test.ts",
+        "src/lib/installation-tracker.ts",
+        "src/lib/thonnas-package-lock.ts",
+        "src/lib/command-base.ts",
+        "src/lib/__tests__/command-base.test.ts",
+        "src/lib/__tests__/lock-manager-explicit-root.test.ts",
+        "src/commands/lib/install.ts",
+        "src/commands/lib/list.ts",
+        "src/commands/lib/remove.ts",
+        "src/commands/lib/__tests__/lib-install-global.test.ts",
+        "src/commands/lib/__tests__/lib-list-global.test.ts",
+        "src/commands/lib/__tests__/lib-remove.test.ts",
+        "test/integration/global-lib-install.test.ts",
+        "test/fixtures/global-lib/**",
+        "test/scripts/global-lib-smoke.sh",
+        "test/scripts/build-global-lib-fixtures.js",
+        "test/e2e/journeys/cli.global-lib.install-list-remove.e2e.sh",
+        "src/lib/ai-sync/rulesync-aggregator.ts",
+        "src/lib/ai-sync/rulesync-runner.ts",
+        "src/lib/ai-sync/strategy-rules.ts",
+        "src/lib/ai-sync/__tests__/rulesync-aggregator-global.test.ts",
+        "src/lib/ai-sync/__tests__/rulesync-aggregator-golden.test.ts",
+        "src/lib/ai-sync/__tests__/fixtures/**",
+        "src/lib/ai-sync/__tests__/rulesync-runner-global.test.ts",
+        "test/integration/global-rulesync.test.ts",
+        "test/scripts/global-rulesync-smoke.sh",
+        "test/scripts/run-global-rulesync.js",
+        "src/lib/ai-sync/global-sync.ts",
+        "src/lib/file-operations.ts",
+        "src/lib/__tests__/file-operations.test.ts",
+        "src/lib/ai-sync/__tests__/global-sync.test.ts",
+        "src/lib/ai-sync/__tests__/global-sync-manifest.test.ts",
+        "src/lib/ai-sync/__tests__/global-sync-consent.test.ts",
+        "src/lib/ai-sync/__tests__/helpers/**",
+        "src/commands/lib/__tests__/lib-remove-sync.test.ts",
+        "test/helpers/real-home-snapshot.ts",
+        "test/helpers/global-rulesync-runner.ts",
+        "test/integration/global-sync.test.ts",
+        "test/scripts/global-sync-smoke.sh",
+        "test/scripts/run-global-sync.js",
+        "src/lib/ai-sync/ai-sync-passes.ts",
+        "src/lib/ai-sync/global-ai-prefs.ts",
+        "src/lib/ai-sync/__tests__/ai-sync-passes.test.ts",
+        "src/lib/ai-sync/__tests__/global-ai-prefs.test.ts",
+        "src/commands/ai/sync.ts",
+        "src/commands/ai/__tests__/sync-global.test.ts",
+        "src/commands/pref/pref-command.ts",
+        "src/commands/pref/__tests__/pref-global.test.ts",
+        "src/lib/preference-file-helper.ts",
+        "src/lib/__tests__/preference-file-helper.test.ts",
+        "src/commands/rulesync/generate.ts",
+        "src/commands/rulesync/__tests__/generate-project-only.test.ts",
+        "test/integration/ai-sync-global.test.ts",
+        "test/integration/ai-sync-global-scope.test.ts",
+        "test/integration/ai-sync-global-golden.test.ts",
+        "test/integration/fixtures/ai-sync-project-golden.json",
+        "test/scripts/ai-sync-global-smoke.sh",
+        "src/lib/ai-sync/global-doctor.ts",
+        "src/lib/ai-sync/__tests__/global-doctor.test.ts",
+        "src/doctor/coordinator.ts",
+        "src/doctor/types.ts",
+        "src/doctor/formatters/terminal.ts",
+        "src/doctor/formatters/json.ts",
+        "src/doctor/__tests__/coordinator-global.test.ts",
+        "src/commands/doctor/doctor-command.ts",
+        "test/integration/doctor-global.test.ts",
+        "test/integration/doctor-global-golden.test.ts",
+        "test/integration/fixtures/doctor-project-golden.json",
+        "test/scripts/global-clean-slate-e2e.sh"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cli.local-instances.parallel-worktrees",
+      "actor": {
+        "type": "person",
+        "role": "developer"
+      },
+      "scope": "component",
+      "steps": [
+        {
+          "id": "first-checkout",
+          "description": "Start the first checkout of a project; it registers and keeps the plain project name",
+          "use_case_ids": [
+            "LocalInstanceIsolation"
+          ]
+        },
+        {
+          "id": "second-checkout",
+          "description": "Start a second checkout of the same project; it gets its own hashed instance name",
+          "use_case_ids": [
+            "LocalInstanceIsolation"
+          ]
+        },
+        {
+          "id": "stop-and-restart",
+          "description": "Stop and restart either checkout; each keeps its instance name",
+          "use_case_ids": [
+            "LocalInstanceIsolation"
+          ]
+        }
+      ],
+      "use_case_ids": [
+        "LocalInstanceIsolation"
+      ],
+      "owned_paths": [
+        "src/lib/local-instances/**",
+        "src/lib/thonnas-script-env.ts",
+        "src/lib/__tests__/thonnas-script-env.test.ts",
+        "src/lib/__tests__/lock-manager-machine.test.ts",
+        "src/lib/__tests__/package-validator-local-instance.test.ts",
+        "src/lib/__tests__/instance-mode-call-sites.test.ts",
+        "src/lib/__tests__/build-orchestrator.test.ts",
+        "src/lib/build-orchestrator.ts",
+        "src/lib/types.ts",
+        "src/lib/ai-sync/ai-sync-script-runner.ts",
+        "src/config/resolution/infra-derivation-runner.ts",
+        "src/config/schemas/thonnas-port-manifest.schema.json",
+        "src/config/schemas/thonnas-package.schema.json",
+        "src/commands/start.ts",
+        "src/commands/stop.ts",
+        "src/commands/run.ts",
+        "src/commands/infra/base.ts",
+        "src/commands/db-migrate/db-migrate-command.ts",
+        "src/commands/db-migrate/__tests__/instance-mode.test.ts",
+        "src/commands/__tests__/start-stop-instance.test.ts",
+        "src/commands/__tests__/run.test.ts",
+        "docker-compose.registry.yml",
+        "docs/local-instances.md",
+        "test/e2e/journeys/cli.local-instances.parallel-worktrees.e2e.sh",
+        "test/live/two-roots-allocated-ports.sh"
+      ],
+      "status": "active"
+    }
+  ],
+  "use_cases": {
+    "JourneyDeclaration": {
+      "domain": "developer-tooling"
+    },
+    "JourneyStepLinkage": {
+      "domain": "developer-tooling"
+    },
+    "JourneyDomain": {
+      "domain": "developer-tooling"
+    },
+    "JourneyValidation": {
+      "domain": "developer-tooling"
+    },
+    "JourneyCoverage": {
+      "domain": "developer-tooling"
+    },
+    "GlobalLibInstall": {
+      "domain": "developer-tooling"
+    },
+    "GlobalLibRemove": {
+      "domain": "developer-tooling"
+    },
+    "GlobalLibSync": {
+      "domain": "developer-tooling"
+    },
+    "LocalInstanceIsolation": {
+      "domain": "developer-tooling"
+    }
+  }
+}
+

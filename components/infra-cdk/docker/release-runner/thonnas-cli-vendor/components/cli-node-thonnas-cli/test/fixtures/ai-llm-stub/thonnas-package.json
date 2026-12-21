@@ -1,0 +1,10 @@
+{
+  "name": "@thonnas/ai-llm-stub",
+  "version": "0.0.1",
+  "thonnas": {
+    "package_type": "component",
+    "key": "ai-llm-stub",
+    "component_type": "ai-llm"
+  }
+}
+

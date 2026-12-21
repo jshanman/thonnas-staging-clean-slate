@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "thonnas-marketplace": {
+      "url": "https://beta.marketplace.thonnas-mvp.parfiamlabs.com/mcp",
+      "headersHelper": "thonnas mcp-headers"
+    },
     "awslabs.aws-api-mcp-server": {
       "command": "bash",
       "args": [

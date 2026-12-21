@@ -1,0 +1,6 @@
+{
+  "name": "@thonnas/fx-dep",
+  "version": "1.0.0",
+  "thonnas": { "package_type": "lib", "key": "fx-dep", "lib_type": "sdk" }
+}
+
