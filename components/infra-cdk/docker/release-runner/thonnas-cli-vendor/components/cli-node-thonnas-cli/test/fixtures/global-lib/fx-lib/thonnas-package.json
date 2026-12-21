@@ -1,7 +1,0 @@
-{
-  "name": "@thonnas/fx-lib",
-  "version": "1.0.0",
-  "dependencies": { "@thonnas/fx-dep": "^1.0.0" },
-  "thonnas": { "package_type": "lib", "key": "fx-lib", "lib_type": "sdk" }
-}
-

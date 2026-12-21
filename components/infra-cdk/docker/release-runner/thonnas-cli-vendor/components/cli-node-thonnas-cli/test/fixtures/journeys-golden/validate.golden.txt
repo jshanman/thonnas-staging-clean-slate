@@ -1,3 +1,0 @@
-{"ok":false,"journeys_checked":2,"findings":[{"category":"dead-journey","journeyId":"fixture.checkout","message":"[@thonnas/fixture-component] Journey \"fixture.checkout\" declares use_case_id \"GhostUseCase\" but has zero @usecase code references for it.","file":"<ROOT>/components/fixture-component/thonnas-journeys.json"},{"category":"missing-e2e","journeyId":"fixture.checkout","message":"[@thonnas/fixture-component] Journey \"fixture.checkout\" is status:active but has no e2e spec at <ROOT>/components/fixture-component/test/e2e/journeys/fixture.checkout.e2e.sh.","file":"<ROOT>/components/fixture-component/test/e2e/journeys/fixture.checkout.e2e.sh"}]}
-exit=1
-

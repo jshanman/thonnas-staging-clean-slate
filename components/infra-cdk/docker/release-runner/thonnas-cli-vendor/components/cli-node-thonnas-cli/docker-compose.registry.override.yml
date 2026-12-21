@@ -1,9 +1,0 @@
-# Override for registry stack: ensure env and env_file (optional overrides).
-
-services:
-  api-nest-thonnas-marketplace:
-    env_file:
-      - ../api-nest-thonnas-marketplace/.env.development
-    environment:
-      NODE_ENV: development
-
