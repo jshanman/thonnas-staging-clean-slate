@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://thonnas.dev/schemas/infra-graph.schema.json",
+  "title": "Thonnas Infra Graph",
+  "description": "Generated output of `thonnas infra graph` (project/generated/infra-graph.json). The CLI is this file's sole writer; any infra provider, in any language, reads it directly instead of re-implementing strategy-dependency discovery. Not hand-edited.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "env", "nodes", "edges", "unresolved", "portConflicts"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "env": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["instanceKey", "componentKey", "implementsStrategies", "serviceName", "endpoints"],
+        "additionalProperties": false,
+        "properties": {
+          "instanceKey": { "type": "string" },
+          "componentKey": { "type": "string" },
+          "alias": { "type": "string" },
+          "implementsStrategies": { "type": "array", "items": { "type": "string" } },
+          "serviceName": {
+            "type": "string",
+            "description": "Docker-compose-safe service/DNS name: alias if the instance has one, else the bare component key."
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "host"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "host": { "type": "string" },
+                "containerPort": { "type": "integer" },
+                "hostPort": {
+                  "type": "integer",
+                  "description": "Only present when this endpoint declared `publish`; resolved conflict-free across the whole graph."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "strategy", "purpose", "resolvedVia", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "strategy": { "type": "string" },
+          "purpose": { "type": "string" },
+          "resolvedVia": { "type": "string", "enum": ["unambiguous", "mapping"] },
+          "source": {
+            "type": "string",
+            "enum": ["requires-strategies", "config-import-key", "config-import-strategy", "secret-import-key", "secret-import-strategy"],
+            "description": "Which mechanism produced this edge: the existing requires_strategies/implements_strategies match, or a thonnas-config.json/thonnas-secrets.json import's provider descriptor (direct key reference, or strategy-resolved via the same committed strategy-mapping.json)."
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["need", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "need": {
+            "type": "object",
+            "required": ["consumer", "strategy", "purpose"],
+            "additionalProperties": false,
+            "properties": {
+              "consumer": { "type": "string" },
+              "strategy": { "type": "string" },
+              "purpose": { "type": "string" }
+            }
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["gap", "ambiguous-not-resolved", "ambiguous-resolution-dangling"]
+          },
+          "candidates": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "portConflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["instanceKey", "endpointName", "defaultHostPort", "hostPortRange"],
+        "additionalProperties": false,
+        "properties": {
+          "instanceKey": { "type": "string" },
+          "endpointName": { "type": "string" },
+          "defaultHostPort": { "type": "integer" },
+          "hostPortRange": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    }
+  }
+}
+

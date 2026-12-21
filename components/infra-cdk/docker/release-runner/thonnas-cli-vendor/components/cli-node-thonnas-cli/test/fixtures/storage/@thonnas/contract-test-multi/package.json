@@ -1,0 +1,30 @@
+{
+  "_id": "@thonnas/contract-test-multi",
+  "name": "@thonnas/contract-test-multi",
+  "description": "Package with multiple versions - v2",
+  "dist-tags": {
+    "latest": "2.0.0"
+  },
+  "versions": {
+    "2.0.0": {
+      "name": "@thonnas/contract-test-multi",
+      "version": "2.0.0",
+      "description": "Package with multiple versions - v2",
+      "main": "index.js",
+      "dist": {
+        "tarball": "http://localhost:4873/@thonnas/contract-test-multi/-/contract-test-multi-2.0.0.tgz",
+        "shasum": "abc123",
+        "size": 1024
+      },
+      "thonnas": {
+        "package_type": "component"
+      }
+    }
+  },
+  "time": {
+    "created": "2025-11-17T00:49:04.044Z",
+    "modified": "2025-11-17T00:49:04.044Z",
+    "2.0.0": "2025-11-17T00:49:04.044Z"
+  }
+}
+

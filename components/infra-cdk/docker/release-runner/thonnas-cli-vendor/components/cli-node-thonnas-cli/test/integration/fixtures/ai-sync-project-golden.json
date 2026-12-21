@@ -1,0 +1,81 @@
+{
+  "json": {
+    "ok": true,
+    "projectRoot": "<ROOT>",
+    "targets": [
+      "agentsmd",
+      "cursor",
+      "claudecode"
+    ],
+    "sources": [
+      {
+        "kind": "lib",
+        "name": "sdk",
+        "path": "<ROOT>/.thonnas/libs/sdk"
+      },
+      {
+        "kind": "component",
+        "name": "@thonnas/api",
+        "path": "<ROOT>/components/api"
+      },
+      {
+        "kind": "project",
+        "name": "project-root",
+        "path": "<ROOT>"
+      }
+    ],
+    "warnings": [],
+    "counts": {
+      "rules": 18,
+      "commands": 6,
+      "subagents": 3,
+      "skills": 3
+    }
+  },
+  "text": [
+    "AI rules synced for agentsmd, cursor, claudecode (3 source roots).",
+    "✓ AI workflow files synced",
+    "{ targets: 'agentsmd,cursor,claudecode', sources: 3, warnings: 0 }"
+  ],
+  "files": {
+    ".agents/agents/planner.md": "ebe822a453fcdeb13ae5909413f5c993ef0274e260a88f0b60d51ea0058d174f",
+    ".agents/commands/plan.md": "dcfa8061859b423001f91e1cd513e2deda2e85ff76647acb5aca00abaffbea37",
+    ".agents/commands/project-cmd.md": "60cf24a925f672c62f793c6fbb9f03893b055dfdca71a345be72f85f0d766c64",
+    ".agents/memories/api--api-rule.md": "63a674688ceda5cbabda20abeaaa8eaa4b4f329f3897a88420a8fabf002e047d",
+    ".agents/memories/sdk--style.md": "3717c3c8027c526d5bc5af9adf27c8ecde05ce3cb7de2ad9058fcd54ca3212db",
+    ".agents/memories/thonnas-component-registry.md": "07ed759b45adc743d7226229c88d0f06d91f2c1ee2b28963073397092e055abb",
+    ".agents/memories/thonnas-lib-registry.md": "cbc01e791d0f4b09ca4f7848bb5cf85d9263d540c1afc6d6db082cc1b1592306",
+    ".agents/memories/thonnas-module-registry.md": "e3d33d4d531f6a2b34d4e5bc2a82831372a5f6d3f1311c3f83768987cef4f76f",
+    ".agents/memories/thonnas-strategy-registry.md": "5f075e7359e64724559b54e6ebe2027c3ef81f74a9a2e4b542a5f504cc20248e",
+    ".agents/skills/helper/SKILL.md": "4ca782d2d14934433c350c96148a719e457b1d1286f82142e696e3f5defec3f7",
+    ".claude/agents/planner.md": "ebe822a453fcdeb13ae5909413f5c993ef0274e260a88f0b60d51ea0058d174f",
+    ".claude/commands/plan.md": "dcfa8061859b423001f91e1cd513e2deda2e85ff76647acb5aca00abaffbea37",
+    ".claude/commands/project-cmd.md": "60cf24a925f672c62f793c6fbb9f03893b055dfdca71a345be72f85f0d766c64",
+    ".claude/rules/api--api-rule.md": "63a674688ceda5cbabda20abeaaa8eaa4b4f329f3897a88420a8fabf002e047d",
+    ".claude/rules/sdk--style.md": "3717c3c8027c526d5bc5af9adf27c8ecde05ce3cb7de2ad9058fcd54ca3212db",
+    ".claude/rules/thonnas-component-registry.md": "07ed759b45adc743d7226229c88d0f06d91f2c1ee2b28963073397092e055abb",
+    ".claude/rules/thonnas-lib-registry.md": "cbc01e791d0f4b09ca4f7848bb5cf85d9263d540c1afc6d6db082cc1b1592306",
+    ".claude/rules/thonnas-module-registry.md": "e3d33d4d531f6a2b34d4e5bc2a82831372a5f6d3f1311c3f83768987cef4f76f",
+    ".claude/rules/thonnas-strategy-registry.md": "5f075e7359e64724559b54e6ebe2027c3ef81f74a9a2e4b542a5f504cc20248e",
+    ".claude/settings.json": "5445769b6d08a7d37a6b3bc3240bab0f236e849515799bfd90888f8d85a417c9",
+    ".claude/skills/helper/SKILL.md": "4ca782d2d14934433c350c96148a719e457b1d1286f82142e696e3f5defec3f7",
+    ".cursor/agents/planner.md": "cac15f8c1460b73f291f164eca13c330282bc86b558593bd59c71476ff34dc68",
+    ".cursor/cli.json": "ee6d1034985be06dde6005c06f88905313a86b286452e8756a977a6cdf55fcbb",
+    ".cursor/commands/plan.md": "eacb69232d14cd2e6a8013213cf5bf9d302f2bc9cdb4c4e487b7b464205a42f2",
+    ".cursor/commands/project-cmd.md": "b14b2bc6c9b88513a3847f871e7e9c282f677e4d65e8130527aac1961d68b315",
+    ".cursor/hooks.json": "887820009578e8dc55e174da5873b4025cde40c5b0c33e750b69238b3c158079",
+    ".cursor/mcp.json": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+    ".cursor/rules/api--api-rule.mdc": "170ccf025b9ea131af71e59544dfb491c83dbe2947891167477591418e6c108b",
+    ".cursor/rules/sdk--style.mdc": "c6d230ac853a66cca5b34480578c6b9d2071f41bc321a549ce430c705569b039",
+    ".cursor/rules/thonnas-component-registry.mdc": "27ae65b91eee69aa95b0d0fce1b1ed3104f198109bfbbdc970d75a6aea9c9e49",
+    ".cursor/rules/thonnas-lib-registry.mdc": "d37c1f1735756556c9ffac6114617ccc19839a983953d81e0500510fc9c0d819",
+    ".cursor/rules/thonnas-module-registry.mdc": "47cecfc096e3f6145b316b0b8c50ddc45b61441cdcb6833d703ff192659c4efc",
+    ".cursor/rules/thonnas-strategy-registry.mdc": "fa5610add7b2e020e4837f9d3a04d3a6cd0818448fc3fd1d04aee251f56cf51b",
+    ".cursor/skills/helper/SKILL.md": "64ba677964f006b7a61cc75bf69bdb119c243318e9ecc3ef7a2765d9aa65c3d5",
+    ".cursorignore": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    ".mcp.json": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+    "AGENTS.md": "8201e439e6927c8e408f7eec1ba7153931e4a94c4ed8b4b90391f3fa5afabf81",
+    "CLAUDE.md": "fc23750c428ab6e9e387edc004b113660a0cad770d2ecd692beb5317d276bf78"
+  }
+}
+

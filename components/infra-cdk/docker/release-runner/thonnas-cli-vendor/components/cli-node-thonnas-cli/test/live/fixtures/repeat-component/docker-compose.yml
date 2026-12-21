@@ -1,0 +1,19 @@
+# @intent FEAT-016 phase 6 live fixture: a small web component that is installed several times into one project.
+# The body it serves is its own service name, so the live step can tell the installs apart; __WEB_DEFAULT__ is
+# replaced by a free port when the scratch project is written.
+services:
+  {serviceName}:
+    image: busybox:1.36
+    command: ["sh", "-c", "mkdir -p /www && echo {serviceName} > /www/index.html && (httpd -p 9229 -h /www &) && httpd -f -p 80 -h /www"]
+    ports:
+      - "${REPEAT_WEB_PORT:-__WEB_DEFAULT__}:80"
+    volumes:
+      - {serviceName}-data:/data
+    networks:
+      - thonnas-network
+volumes:
+  {serviceName}-data:
+networks:
+  thonnas-network:
+    external: true
+

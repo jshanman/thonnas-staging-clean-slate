@@ -1,0 +1,17 @@
+{
+  "_note": "Shared with the marketplace API (api-nest namespace-ownership scope-name.ts). Both repositories assert the same table; change it in both.",
+  "shape": [
+    { "input": "acme", "ok": true, "scope": "acme" },
+    { "input": "@acme", "ok": true, "scope": "acme" },
+    { "input": "  @Acme ", "ok": true, "scope": "acme" },
+    { "input": "a.b_c-d", "ok": true, "scope": "a.b_c-d" },
+    { "input": "", "ok": false, "code": "namespace_invalid" },
+    { "input": "@", "ok": false, "code": "namespace_invalid" },
+    { "input": "a b", "ok": false, "code": "namespace_invalid" },
+    { "input": "a/b", "ok": false, "code": "namespace_invalid" },
+    { "input": "@@a", "ok": false, "code": "namespace_invalid" },
+    { "input": "-a", "ok": false, "code": "namespace_invalid" },
+    { "input": "a!", "ok": false, "code": "namespace_invalid" }
+  ]
+}
+

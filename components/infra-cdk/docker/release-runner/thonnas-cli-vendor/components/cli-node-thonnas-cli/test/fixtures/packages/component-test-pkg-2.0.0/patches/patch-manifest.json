@@ -1,0 +1,65 @@
+{
+  "package": "@thonnas/component-test-pkg",
+  "version": "2.0.0",
+  "package_type": "component",
+  "patches": [
+    {
+      "id": "initial",
+      "type": "initial",
+      "description": "Initial installation patch for v2.0.0",
+      "intent_file": "patches/initial-intent.md",
+      "files": [
+        {
+          "patch_file": "patches/001-initial-create-index.patch",
+          "target_path": "src/index.ts",
+          "operation": "create",
+          "ai_hints": ["new file", "v2.0.0 features included"]
+        },
+        {
+          "patch_file": "patches/002-initial-create-config.patch",
+          "target_path": "src/config.ts",
+          "operation": "create",
+          "ai_hints": ["configuration file", "v2.0.0 settings"]
+        },
+        {
+          "patch_file": "patches/003-initial-create-utils.patch",
+          "target_path": "src/utils.ts",
+          "operation": "create",
+          "ai_hints": ["new utility file", "v2.0.0 feature"]
+        }
+      ],
+      "external_files": []
+    },
+    {
+      "id": "1.0.0-to-2.0.0",
+      "type": "incremental",
+      "from_version": "1.0.0",
+      "to_version": "2.0.0",
+      "description": "Upgrade from v1.0.0 to v2.0.0",
+      "intent_file": "patches/upgrade-intent.md",
+      "files": [
+        {
+          "patch_file": "patches/101-upgrade-modify-index.patch",
+          "target_path": "src/index.ts",
+          "operation": "modify",
+          "ai_hints": ["update exports", "add new version", "preserve existing code"]
+        },
+        {
+          "patch_file": "patches/102-upgrade-modify-config.patch",
+          "target_path": "src/config.ts",
+          "operation": "modify",
+          "ai_hints": ["add new config option", "preserve user customizations"]
+        },
+        {
+          "patch_file": "patches/103-upgrade-create-utils.patch",
+          "target_path": "src/utils.ts",
+          "operation": "create",
+          "ai_hints": ["new file in upgrade", "safe to create"]
+        }
+      ],
+      "external_files": []
+    }
+  ]
+}
+
+

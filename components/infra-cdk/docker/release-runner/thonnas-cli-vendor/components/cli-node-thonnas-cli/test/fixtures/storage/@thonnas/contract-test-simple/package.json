@@ -1,0 +1,43 @@
+{
+  "_id": "@thonnas/contract-test-simple",
+  "name": "@thonnas/contract-test-simple",
+  "description": "Simple test package for contract testing",
+  "dist-tags": {
+    "latest": "1.0.0"
+  },
+  "versions": {
+    "1.0.0": {
+      "name": "@thonnas/contract-test-simple",
+      "version": "1.0.0",
+      "description": "Simple test package for contract testing",
+      "main": "index.js",
+      "dist": {
+        "tarball": "http://localhost:4873/@thonnas/contract-test-simple/-/contract-test-simple-1.0.0.tgz",
+        "shasum": "abc123",
+        "size": 1024
+      },
+      "thonnas": {
+        "package_type": "module",
+        "use_cases": [
+          {
+            "name": "TestUseCase",
+            "version": "1.0.0",
+            "uuid": "uc-12345678-1234-1234-1234-123456789abc",
+            "actions": [
+              "test"
+            ]
+          }
+        ],
+        "implements_strategies": [
+          "test.strategy"
+        ]
+      }
+    }
+  },
+  "time": {
+    "created": "2025-11-17T00:49:04.018Z",
+    "modified": "2025-11-17T00:49:04.018Z",
+    "1.0.0": "2025-11-17T00:49:04.018Z"
+  }
+}
+

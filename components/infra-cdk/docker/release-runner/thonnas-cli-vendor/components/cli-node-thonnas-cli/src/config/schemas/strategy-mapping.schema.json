@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://thonnas.dev/schemas/strategy-mapping.schema.json",
+  "title": "Thonnas Strategy Mapping",
+  "description": "Internal contract for .thonnas/strategy-mapping.json. The CLI is this file's sole writer; this schema exists to test the CLI's own write/read paths against a stable shape, not for hand-editing.",
+  "type": "object",
+  "required": ["schemaVersion", "resolutions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "resolutions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/resolution" }
+    }
+  },
+  "definitions": {
+    "resolution": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "consumer",
+        "purpose",
+        "resolvedTo",
+        "candidates",
+        "resolvedBy",
+        "reasoning",
+        "decidedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "description": "The strategy key being resolved, e.g. database.transactional.document."
+        },
+        "consumer": {
+          "type": "string",
+          "description": "Instance key of the component/module requiring the strategy (componentKey::alias, or bare componentKey when unaliased)."
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Disambiguates multiple needs for the same strategy on the same consumer. Defaults to the strategy string when a consumer needs it only once."
+        },
+        "resolvedTo": {
+          "type": "string",
+          "description": "Instance key of the installed component chosen to satisfy this need."
+        },
+        "candidates": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2,
+          "description": "All installed candidate instance keys considered at decision time; used for drift detection. A resolution entry only exists when a strategy is ambiguous, i.e. always >= 2 candidates by definition."
+        },
+        "resolvedBy": {
+          "type": "string",
+          "enum": ["user", "ai"]
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable justification, always populated in both tech and vibe modes."
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
+

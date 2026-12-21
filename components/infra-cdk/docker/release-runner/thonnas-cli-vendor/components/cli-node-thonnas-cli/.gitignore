@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+yarn.lock
+pnpm-lock.yaml
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+# SEA binaries and source tarballs (also gitignored at repo root)
+artifacts/
+
+# Testing
+coverage/
+.nyc_output/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Runtime scratch (never commit)
+.thonnas/transactions/
+.thonnas/backups/
+
+/test/test-workspace/*
+/test-workspace/*
+.rollback-test-repos/
+.patch-applier-test-workspace/
+
+# Generated at build/test time by scripts/generate-default-preferences.js (npm run generate:defaults)
+src/generated/
+

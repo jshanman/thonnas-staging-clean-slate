@@ -1,0 +1,6 @@
+{
+  "name": "@thonnas/fx-rules",
+  "version": "1.0.0",
+  "thonnas": { "package_type": "lib", "key": "fx-rules", "lib_type": "sdk" }
+}
+

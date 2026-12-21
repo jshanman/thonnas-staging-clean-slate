@@ -1,0 +1,34 @@
+{
+  "imports": [
+    {
+      "name": "DBT_POSTGRES_DSN",
+      "provider": {
+        "type": "dbt",
+        "key": "dbt-postgres"
+      },
+      "required": true,
+      "description": "Postgres DSN"
+    },
+    {
+      "name": "CACHE_CHANNEL",
+      "provider": "cache",
+      "required": false
+    },
+    {
+      "name": "METRICS_OTEL_PATTERN",
+      "provider": {
+        "keyPattern": "^metrics-otel(-|$)"
+      },
+      "required": false,
+      "description": "Schema accepts keyPattern without key"
+    }
+  ],
+  "exports": [
+    {
+      "name": "EXAMPLE_COMPONENT_API_HOST",
+      "description": "Public host"
+    }
+  ]
+}
+
+

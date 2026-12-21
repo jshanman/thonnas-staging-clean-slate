@@ -1,0 +1,9 @@
+{
+  "name": "@thonnas/tm-user-count-mock",
+  "version": "0.1.0",
+  "thonnas": {
+    "package_type": "module",
+    "ai_patch_merge_verify": "node scripts/module-lint.js {file}"
+  }
+}
+
