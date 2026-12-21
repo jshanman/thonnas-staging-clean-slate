@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# @intent Fail the push if generated GitHub workflows are stale; do not rewrite commits
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+
+if [ "${SKIP:-}" = "1" ]; then
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+if command -v cygpath >/dev/null 2>&1; then
+  ROOT="$(cygpath -m "$ROOT")"
+fi
+ADAPTER="$ROOT/.thonnas/libs/cicd-github-actions"
+GENERATE="$ADAPTER/scripts/generate.js"
+
+if [ ! -f "$GENERATE" ]; then
+  echo "[cicd-github-actions] pre-push: missing $GENERATE" >&2
+  exit 1
+fi
+
+# @intent Install generate.js runtime deps when the packed lib has no node_modules
+if [ ! -d "$ADAPTER/node_modules/ajv" ]; then
+  echo "[cicd-github-actions] pre-push: npm ci"
+  (cd "$ADAPTER" && npm ci)
+fi
+
+if ! node "$GENERATE" --check --root "$ROOT"; then
+  echo "[cicd-github-actions] Generated workflows are stale." >&2
+  echo "  Run: node $GENERATE --root $ROOT" >&2
+  echo "  Commit the YAML under .github/workflows/ and push again." >&2
+  echo "  This hook does not rewrite commits." >&2
+  exit 1
+fi

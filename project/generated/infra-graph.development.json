@@ -1,0 +1,798 @@
+{
+  "schemaVersion": "1",
+  "generatedAt": "2026-12-21T02:32:48.797Z",
+  "env": "development",
+  "nodes": [
+    {
+      "instanceKey": "api-go",
+      "componentKey": "api-go",
+      "implementsStrategies": [
+        "architecture.contracts.portable",
+        "auth.jwt",
+        "comms.duplex.websocket",
+        "comms.http.rest",
+        "config.env",
+        "observe.logging.structured",
+        "observe.metrics.portable",
+        "observe.metrics.prometheus",
+        "scheduled-job"
+      ],
+      "serviceName": "api-go",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "api-go",
+          "containerPort": 3001
+        }
+      ]
+    },
+    {
+      "instanceKey": "api-medusa",
+      "componentKey": "api-medusa",
+      "implementsStrategies": [
+        "comms.http.rest",
+        "auth.jwt",
+        "config.env",
+        "config.secrets.backend",
+        "infra.container.compose-host",
+        "observe.metrics.portable",
+        "observe.logging.structured"
+      ],
+      "serviceName": "api-medusa",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "api-medusa",
+          "containerPort": 9000
+        }
+      ]
+    },
+    {
+      "instanceKey": "api-nest",
+      "componentKey": "api-nest",
+      "implementsStrategies": [
+        "comms.http.rest",
+        "config.env"
+      ],
+      "serviceName": "api-nest",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "api-nest",
+          "containerPort": 3000
+        },
+        {
+          "name": "debug",
+          "host": "api-nest",
+          "containerPort": 9229
+        }
+      ]
+    },
+    {
+      "instanceKey": "cache-redis",
+      "componentKey": "cache-redis",
+      "implementsStrategies": [
+        "storage.key-value",
+        "cache.redis",
+        "cache.distributed",
+        "storage.key-value"
+      ],
+      "serviceName": "cache-redis",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "cache-redis",
+          "containerPort": 6379
+        },
+        {
+          "name": "events",
+          "host": "cache-redis",
+          "containerPort": 6380
+        }
+      ]
+    },
+    {
+      "instanceKey": "dashboard-temporal",
+      "componentKey": "dashboard-temporal",
+      "implementsStrategies": [
+        "observe.dashboard",
+        "ui.dashboard",
+        "observe.monitoring",
+        "workflow.visualization"
+      ],
+      "serviceName": "dashboard-temporal",
+      "endpoints": []
+    },
+    {
+      "instanceKey": "dba-clickhouse",
+      "componentKey": "dba-clickhouse",
+      "implementsStrategies": [
+        "infra.compute.fleet.dba"
+      ],
+      "serviceName": "dba-clickhouse",
+      "endpoints": [
+        {
+          "name": "native",
+          "host": "dba-clickhouse",
+          "containerPort": 9000
+        },
+        {
+          "name": "http",
+          "host": "dba-clickhouse",
+          "containerPort": 8123
+        }
+      ]
+    },
+    {
+      "instanceKey": "dbt-mongo",
+      "componentKey": "dbt-mongo",
+      "implementsStrategies": [
+        "storage.document",
+        "storage.mongodb",
+        "storage.nosql.document",
+        "data.etl.dbt",
+        "storage.migrations"
+      ],
+      "serviceName": "dbt-mongo",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "dbt-mongo",
+          "containerPort": 27017
+        },
+        {
+          "name": "replica",
+          "host": "dbt-mongo-secondary",
+          "containerPort": 27017
+        },
+        {
+          "name": "arbiter",
+          "host": "dbt-mongo-arbiter",
+          "containerPort": 27017
+        }
+      ]
+    },
+    {
+      "instanceKey": "dbt-postgres",
+      "componentKey": "dbt-postgres",
+      "implementsStrategies": [
+        "data-store.sql",
+        "storage.postgres",
+        "storage.relational",
+        "data.etl.dbt",
+        "storage.migrations"
+      ],
+      "serviceName": "dbt-postgres",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "dbt-postgres",
+          "containerPort": 5432
+        }
+      ]
+    },
+    {
+      "instanceKey": "infra-cdk",
+      "componentKey": "infra-cdk",
+      "implementsStrategies": [
+        "infra.cdk",
+        "infra.container.simple-vm",
+        "infra.container.compose-host",
+        "infra.container.managed-host",
+        "infra.website.static",
+        "infra.artifact.deploy",
+        "infra.artifact.website-bucket",
+        "infra.storage",
+        "infra.api.storage-temp-url",
+        "infra.scheduled-job",
+        "infra.db.relational",
+        "infra.compute.fleet.dba",
+        "infra.db.document",
+        "infra.cache.keyvalue",
+        "infra.search.fulltext",
+        "infra.worker.temporal",
+        "infra.observe.metrics",
+        "infra.observe.dashboard",
+        "comms.events.pub-sub.sns",
+        "infra.thonnas-beacon"
+      ],
+      "serviceName": "infra-cdk",
+      "endpoints": []
+    },
+    {
+      "instanceKey": "infra-docker",
+      "componentKey": "infra-docker",
+      "implementsStrategies": [
+        "infra.container.compose-host",
+        "infra.containers.docker-compose",
+        "infra.containers.docker",
+        "config.container-images",
+        "config.deployment"
+      ],
+      "serviceName": "infra-docker",
+      "endpoints": []
+    },
+    {
+      "instanceKey": "infra-localstack",
+      "componentKey": "infra-localstack",
+      "implementsStrategies": [
+        "infra.container.compose-host",
+        "infra.aws.localstack",
+        "infra.aws.emulator"
+      ],
+      "serviceName": "infra-localstack",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "infra-localstack",
+          "containerPort": 4566
+        }
+      ]
+    },
+    {
+      "instanceKey": "metrics-otel-signoz",
+      "componentKey": "metrics-otel-signoz",
+      "implementsStrategies": [
+        "observe.metrics.portable",
+        "observe.metrics.otel",
+        "observe.tracing.otel",
+        "observe.errors",
+        "observe.apm.signoz"
+      ],
+      "serviceName": "otel-collector",
+      "endpoints": [
+        {
+          "name": "default",
+          "host": "metrics-otel-signoz-collector",
+          "containerPort": 4317
+        },
+        {
+          "name": "http",
+          "host": "metrics-otel-signoz-collector",
+          "containerPort": 4318
+        }
+      ]
+    },
+    {
+      "instanceKey": "queue-mqtt",
+      "componentKey": "queue-mqtt",
+      "implementsStrategies": [
+        "client-message-push",
+        "client-message-two-way",
+        "comms.queue.pub-sub.mqtt",
+        "comms.duplex.bidirectional"
+      ],
+      "serviceName": "queue-mqtt",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "queue-mqtt",
+          "containerPort": 1883
+        },
+        {
+          "name": "websocket",
+          "host": "queue-mqtt",
+          "containerPort": 9001
+        }
+      ]
+    },
+    {
+      "instanceKey": "queue-sns",
+      "componentKey": "queue-sns",
+      "implementsStrategies": [
+        "comms.events.pub-sub",
+        "comms.events.pub-sub.sns"
+      ],
+      "serviceName": "queue-sns",
+      "endpoints": []
+    },
+    {
+      "instanceKey": "web-angular",
+      "componentKey": "web-angular",
+      "implementsStrategies": [
+        "client-message-push",
+        "client-message-two-way",
+        "ui.angular",
+        "ui.notifications",
+        "ui.reactive",
+        "ui.components",
+        "ui.state-management.rxjs",
+        "comms.http.rest",
+        "observe.error-reporting.client"
+      ],
+      "serviceName": "web-angular",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "web-angular",
+          "containerPort": 4200
+        }
+      ]
+    },
+    {
+      "instanceKey": "worker-manager-temporal",
+      "componentKey": "worker-manager-temporal",
+      "implementsStrategies": [
+        "workflow-orchestration",
+        "scheduled-job",
+        "worker.temporal",
+        "workflow.orchestration",
+        "workflow.state-management",
+        "observe.metrics.portable",
+        "observe.metrics.otel"
+      ],
+      "serviceName": "worker-manager-temporal",
+      "endpoints": [
+        {
+          "name": "primary",
+          "host": "worker-manager-temporal",
+          "containerPort": 7233
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "api-go",
+      "to": "metrics-otel-signoz",
+      "strategy": "observe.tracing.otel",
+      "purpose": "observe.tracing.otel",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-medusa",
+      "to": "dbt-postgres",
+      "strategy": "storage.relational",
+      "purpose": "storage.relational",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-medusa",
+      "to": "lib:cicd-github-actions",
+      "strategy": "cicd.workflow",
+      "purpose": "cicd.workflow",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-nest",
+      "to": "queue-sns",
+      "strategy": "comms.events.pub-sub",
+      "purpose": "comms.events.pub-sub",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-nest",
+      "to": "dbt-mongo",
+      "strategy": "storage.document",
+      "purpose": "storage.document",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-nest",
+      "to": "metrics-otel-signoz",
+      "strategy": "observe.tracing.otel",
+      "purpose": "observe.tracing.otel",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-nest",
+      "to": "queue-sns",
+      "strategy": "comms.events.pub-sub",
+      "purpose": "comms.events.pub-sub",
+      "resolvedVia": "unambiguous",
+      "source": "requires-strategies"
+    },
+    {
+      "from": "api-go",
+      "to": "cache-redis",
+      "strategy": "direct-reference",
+      "purpose": "CACHE_REDIS_INTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-go",
+      "to": "queue-mqtt",
+      "strategy": "direct-reference",
+      "purpose": "QUEUE_MQTT_INTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-go",
+      "to": "worker-manager-temporal",
+      "strategy": "direct-reference",
+      "purpose": "WORKER_MANAGER_TEMPORAL_ENDPOINT",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-go",
+      "to": "metrics-otel-signoz",
+      "strategy": "direct-reference",
+      "purpose": "METRICS_OTEL_GRPC_ENDPOINT",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-medusa",
+      "to": "dbt-postgres",
+      "strategy": "direct-reference",
+      "purpose": "DBT_POSTGRES_INTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-medusa",
+      "to": "cache-redis",
+      "strategy": "direct-reference",
+      "purpose": "CACHE_REDIS_INTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-nest",
+      "to": "queue-mqtt",
+      "strategy": "direct-reference",
+      "purpose": "QUEUE_MQTT_INTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-nest",
+      "to": "dbt-mongo",
+      "strategy": "direct-reference",
+      "purpose": "DBT_MONGO_INTERNAL_DSN",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "dashboard-temporal",
+      "to": "worker-manager-temporal",
+      "strategy": "direct-reference",
+      "purpose": "WORKER_MANAGER_TEMPORAL_ENDPOINT",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "metrics-otel-signoz",
+      "to": "dba-clickhouse",
+      "strategy": "direct-reference",
+      "purpose": "THONNAS_DBA_FLEET_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "web-angular",
+      "to": "queue-mqtt",
+      "strategy": "direct-reference",
+      "purpose": "QUEUE_MQTT_EXTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "web-angular",
+      "to": "api-nest",
+      "strategy": "direct-reference",
+      "purpose": "TM_USER_API_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "worker-manager-temporal",
+      "to": "dbt-postgres",
+      "strategy": "direct-reference",
+      "purpose": "DBT_POSTGRES_INTERNAL_HOST",
+      "resolvedVia": "unambiguous",
+      "source": "config-import-key"
+    },
+    {
+      "from": "api-go",
+      "to": "cache-redis",
+      "strategy": "direct-reference",
+      "purpose": "CACHE_REDIS_PASSWORD",
+      "resolvedVia": "unambiguous",
+      "source": "secret-import-key"
+    },
+    {
+      "from": "api-medusa",
+      "to": "dbt-postgres",
+      "strategy": "direct-reference",
+      "purpose": "DBT_POSTGRES_USERNAME",
+      "resolvedVia": "unambiguous",
+      "source": "secret-import-key"
+    },
+    {
+      "from": "api-medusa",
+      "to": "cache-redis",
+      "strategy": "direct-reference",
+      "purpose": "CACHE_REDIS_PASSWORD",
+      "resolvedVia": "unambiguous",
+      "source": "secret-import-key"
+    },
+    {
+      "from": "api-nest",
+      "to": "dbt-mongo",
+      "strategy": "direct-reference",
+      "purpose": "DBT_MONGO_USERNAME",
+      "resolvedVia": "unambiguous",
+      "source": "secret-import-key"
+    },
+    {
+      "from": "metrics-otel-signoz",
+      "to": "dba-clickhouse",
+      "strategy": "direct-reference",
+      "purpose": "DBA_CLICKHOUSE_PASSWORD",
+      "resolvedVia": "unambiguous",
+      "source": "secret-import-key"
+    },
+    {
+      "from": "worker-manager-temporal",
+      "to": "dbt-postgres",
+      "strategy": "direct-reference",
+      "purpose": "DBT_POSTGRES_USERNAME",
+      "resolvedVia": "unambiguous",
+      "source": "secret-import-key"
+    }
+  ],
+  "unresolved": [
+    {
+      "need": {
+        "consumer": "api-go",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-go",
+        "strategy": "observe.metrics.otel",
+        "purpose": "observe.metrics.otel"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "metrics-otel-signoz",
+        "worker-manager-temporal"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-medusa",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-medusa",
+        "strategy": "cache.distributed",
+        "purpose": "cache.distributed"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "cache-redis",
+        "api-go::module:tm-cache-redis"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest",
+        "strategy": "observe.metrics.portable",
+        "purpose": "observe.metrics.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa",
+        "metrics-otel-signoz",
+        "worker-manager-temporal"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest",
+        "strategy": "observe.metrics.otel",
+        "purpose": "observe.metrics.otel"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "metrics-otel-signoz",
+        "worker-manager-temporal"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest",
+        "strategy": "observe.logging.structured",
+        "purpose": "observe.logging.structured"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-go::module:tm-mqtt",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-go::module:tm-mqtt",
+        "strategy": "observe.metrics.portable",
+        "purpose": "observe.metrics.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa",
+        "metrics-otel-signoz",
+        "worker-manager-temporal"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-go::module:tm-user-count",
+        "strategy": "cache.distributed",
+        "purpose": "cache.distributed"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "cache-redis",
+        "api-go::module:tm-cache-redis"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-go::module:tm-user-count",
+        "strategy": "scheduled-job",
+        "purpose": "scheduled-job"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "worker-manager-temporal"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-medusa::module:tm-ecommerce",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-medusa::module:tm-ecommerce",
+        "strategy": "comms.http.rest",
+        "purpose": "comms.http.rest"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa",
+        "api-nest",
+        "web-angular",
+        "web-angular::module:tm-user"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest::module:tm-ecommerce",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest::module:tm-mqtt",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest::module:tm-mqtt",
+        "strategy": "observe.metrics.portable",
+        "purpose": "observe.metrics.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa",
+        "metrics-otel-signoz",
+        "worker-manager-temporal"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest::module:tm-user",
+        "strategy": "architecture.contracts.portable",
+        "purpose": "architecture.contracts.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "lib:arch-thonnas"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest::module:tm-user",
+        "strategy": "observe.logging.structured",
+        "purpose": "observe.logging.structured"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa"
+      ]
+    },
+    {
+      "need": {
+        "consumer": "api-nest::module:tm-user",
+        "strategy": "observe.metrics.portable",
+        "purpose": "observe.metrics.portable"
+      },
+      "reason": "ambiguous-not-resolved",
+      "candidates": [
+        "api-go",
+        "api-medusa",
+        "metrics-otel-signoz",
+        "worker-manager-temporal"
+      ]
+    }
+  ],
+  "portConflicts": []
+}

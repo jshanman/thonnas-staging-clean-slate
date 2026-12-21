@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# @intent Regenerate managed GitHub workflows and stage them on commit
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+
+if [ "${SKIP:-}" = "1" ]; then
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+if command -v cygpath >/dev/null 2>&1; then
+  ROOT="$(cygpath -m "$ROOT")"
+fi
+ADAPTER="$ROOT/.thonnas/libs/cicd-github-actions"
+GENERATE="$ADAPTER/scripts/generate.js"
+
+if [ ! -f "$GENERATE" ]; then
+  echo "[cicd-github-actions] pre-commit: missing $GENERATE" >&2
+  exit 1
+fi
+
+# @intent Install generate.js runtime deps when the packed lib has no node_modules
+if [ ! -d "$ADAPTER/node_modules/ajv" ]; then
+  echo "[cicd-github-actions] pre-commit: npm ci"
+  (cd "$ADAPTER" && npm ci)
+fi
+
+node "$GENERATE" --root "$ROOT"
+
+if [ -d "$ROOT/.github/workflows" ]; then
+  (
+    cd "$ROOT"
+    shopt -s nullglob
+    files=(.github/workflows/thonnas.yml .github/workflows/thonnas-*.yml)
+    if [ "${#files[@]}" -gt 0 ]; then
+      git add -- "${files[@]}"
+    fi
+  )
+fi

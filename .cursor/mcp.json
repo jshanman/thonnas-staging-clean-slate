@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "awslabs.aws-api-mcp-server": {
+      "command": "bash",
+      "args": [
+        "components/infra-cdk/scripts/run-aws-mcp.sh"
+      ],
+      "env": {}
+    }
+  }
+}
