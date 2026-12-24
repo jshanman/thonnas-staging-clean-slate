@@ -1,0 +1,10 @@
+# Force LF line endings for shell scripts regardless of core.autocrlf on the checkout machine.
+# Without this, a Windows checkout (core.autocrlf=true) converts LF -> CRLF on disk; a script
+# that only ever runs via `bash script.sh` tolerates that, but one copied into a Linux container
+# image and exec'd directly via its own shebang (reverse-proxy/entrypoint.sh's `CMD
+# ["/entrypoint.sh"]`) does not -- the shebang becomes "/bin/sh\r", which the kernel reports as
+# "not found" even though the file genuinely exists (confirmed live: this exact symptom crash-
+# looped infra-docker-reverse-proxy).
+*.sh text eol=lf
+entrypoint.sh text eol=lf
+

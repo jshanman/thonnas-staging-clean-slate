@@ -1,0 +1,41 @@
+{
+  "name": "@thonnas/api-medusa",
+  "version": "0.1.34",
+  "description": "Medusa v2 ecommerce API component for Thonnas projects.",
+  "license": "MIT",
+  "dependencies": {
+    "@thonnas/infra-docker": "latest",
+    "@thonnas/dbt-postgres": "latest",
+    "@thonnas/cache-redis": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "api-medusa",
+    "component_type": "api",
+    "classification": "open-source",
+    "engine": "nodejs",
+    "language": "typescript",
+    "framework": "medusa",
+    "lock_files": [
+      "package-lock.json"
+    ],
+    "module_path": "src/modules/",
+    "wiring_file": "medusa-config.ts",
+    "implements_strategies": [
+      "comms.http.rest",
+      "auth.jwt",
+      "config.env",
+      "config.secrets.backend",
+      "infra.container.compose-host",
+      "observe.metrics.portable",
+      "observe.logging.structured"
+    ],
+    "requires_strategies": [
+      "architecture.contracts.portable",
+      "storage.relational",
+      "cache.distributed",
+      "cicd.workflow"
+    ]
+  }
+}
+

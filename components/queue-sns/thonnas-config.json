@@ -1,0 +1,31 @@
+{
+  "imports": [],
+  "exports": [
+    {
+      "name": "QUEUE_SNS_TOPIC_ARN",
+      "description": "SNS topic ARN for the one domain-event topic per project environment.",
+      "defaultByEnv": {
+        "development": "arn:aws:sns:us-east-1:000000000000:dv-thonnas-events",
+        "local": "arn:aws:sns:us-east-1:000000000000:dv-thonnas-events"
+      },
+      "selfImportPath": "events.topicArn",
+      "provider": "infra"
+    },
+    {
+      "name": "QUEUE_SNS_REGION",
+      "description": "AWS region for SNS and SQS.",
+      "default": "us-east-1",
+      "selfImportPath": "events.region",
+      "provider": "infra"
+    },
+    {
+      "name": "QUEUE_SNS_QUEUE_URL_MAP",
+      "description": "JSON map of consumerId to SQS queue URL. Adapters use this map; names are {project}-{envCode}-thonnas-{consumerId}.",
+      "default": {},
+      "format": "json",
+      "selfImportPath": "events.queueUrlMap",
+      "provider": "infra"
+    }
+  ]
+}
+

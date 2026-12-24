@@ -1,0 +1,11 @@
+{
+  "providers": {
+    "models": {
+      "mock-fast": { "cost": "low", "quality": "med", "source": "edge" }
+    },
+    "strategies": {
+      "fast-coding": [{ "model": "mock-fast" }]
+    }
+  }
+}
+

@@ -1,0 +1,202 @@
+{
+  "config": {
+    "default": {
+      "app": {
+        "name": "api-nest",
+        "version": "1.0.0",
+        "serviceNamespace": null,
+        "serviceInstanceId": null
+      },
+      "runtime": {
+        "host": "localhost",
+        "port": 3000,
+        "environment": "development",
+        "internalUrl": "http://localhost:3000",
+        "externalHost": null
+      },
+      "cloud": {
+        "provider": null,
+        "region": null,
+        "availabilityZone": null,
+        "accountId": null
+      },
+      "database": {
+        "dsn": "mongodb://localhost:27017",
+        "database": "thonnas",
+        "poolSize": 10,
+        "authSource": "admin",
+        "document": {
+          "host": null,
+          "port": null,
+          "username": null,
+          "password": null,
+          "tls": false,
+          "secretArn": null,
+          "tlsCAFile": "/etc/ssl/certs/rds-global-bundle.pem"
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": null,
+        "ttl": 3600
+      },
+      "cors": {
+        "allowedOrigins": "http://localhost:4200",
+        "origin": ["http://localhost:4200"],
+        "methods": "GET,POST,PUT,DELETE,PATCH,OPTIONS,HEAD",
+        "allowedHeaders": "Content-Type,Authorization,Accept",
+        "credentials": true
+      },
+      "logging": {
+        "level": "info",
+        "format": "json",
+        "transports": {
+          "console": {
+            "enabled": true
+          },
+          "file": {
+            "enabled": true,
+            "directory": "logs",
+            "maxSize": 10485760,
+            "maxFiles": 10
+          }
+        }
+      },
+      "health": {
+        "timeoutMs": 5000
+      },
+      "thonnas": {
+        "componentKey": "api-nest"
+      }
+    }
+  },
+  "imports": [
+    {
+      "name": "DBT_MONGO_INTERNAL_DSN",
+      "provider": { "type": "dbt", "key": "dbt-mongo" },
+      "path": "database.dsn",
+      "description": "MongoDB host provided by dbt-mongo."
+    },
+    {
+      "name": "DBT_MONGO_INTERNAL_HOST",
+      "provider": { "type": "dbt", "key": "dbt-mongo" },
+      "path": "database.host",
+      "description": "MongoDB host provided by dbt-mongo."
+    },
+    {
+      "name": "DBT_MONGO_INTERNAL_PORT",
+      "provider": { "type": "dbt", "key": "dbt-mongo" },
+      "path": "database.port",
+      "description": "MongoDB port provided by dbt-mongo."
+    },
+    {
+      "name": "DBT_MONGO_DATABASE",
+      "provider": { "type": "dbt", "key": "dbt-mongo" },
+      "path": "database.database",
+      "description": "MongoDB database name provided by dbt-mongo."
+    },
+    {
+      "name": "DBT_MONGO_AUTH_SOURCE",
+      "provider": { "type": "dbt", "key": "dbt-mongo" },
+      "path": "database.authSource",
+      "description": "MongoDB authentication source provided by dbt-mongo."
+    },
+    {
+      "name": "API_NEST_CORS_ALLOWED_ORIGINS",
+      "cloneTo": "CORS_ALLOWED_ORIGINS",
+      "provider": { "type": "infra" },
+      "path": "cors.allowedOrigins",
+      "description": "Comma-separated list of allowed CORS origins (derived from infra)."
+    }
+  ],
+  "exports": [
+    {
+      "name": "THONNAS_COMPONENT_KEY",
+      "description": "Canonical component key (folder / Docker service name); OTEL service.name uses when OTEL_SERVICE_NAME is unset.",
+      "default": "api-nest",
+      "selfImportPath": "thonnas.componentKey"
+    },
+    {
+      "name": "API_NEST_INTERNAL_HOST",
+      "description": "Internal HTTP host reachable by other components.",
+      "default": "api-nest",
+      "selfImportPath": "runtime.host",
+      "provider": "infra"
+    },
+    {
+      "name": "API_NEST_INTERNAL_PORT",
+      "description": "Port exposed by api-nest containers.",
+      "default": 3000,
+      "selfImportPath": "runtime.port",
+      "provider": "infra"
+    },
+    {
+      "name": "API_NEST_INTERNAL_URL",
+      "description": "Internal API base URL for service-to-service calls.",
+      "default": "http://api-nest:3000",
+      "selfImportPath": "runtime.internalUrl"
+    },
+    {
+      "name": "API_NEST_EXTERNAL_HOST",
+      "description": "External hostname for api-nest (derived from infra).",
+      "selfImportPath": "runtime.externalHost",
+      "provider": "infra"
+    },
+    {
+      "name": "API_NEST_HEALTH_CHECK_TIMEOUT",
+      "description": "Timeout threshold (ms) for health checks.",
+      "default": 5000,
+      "selfImportPath": "health.timeoutMs"
+    }
+  ],
+  "internal": [
+    {
+      "name": "NODE_ENV",
+      "cloneFrom": "THONNAS_ENV",
+      "description": "Node.js environment (expected by NestJS).",
+      "path": "runtime.environment"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "description": "Log verbosity level.",
+      "path": "logging.level"
+    },
+    {
+      "name": "PORT",
+      "description": "HTTP listen port (expected by NestJS).",
+      "path": "runtime.port"
+    },
+    {
+      "name": "THONNAS_DOCUMENT_HOST",
+      "path": "database.document.host",
+      "description": "Managed document-store host from DocumentToEcs (preferred over DBT_MONGO_INTERNAL_HOST on Fargate)."
+    },
+    {
+      "name": "THONNAS_DOCUMENT_PORT",
+      "path": "database.document.port",
+      "description": "Managed document-store port from DocumentToEcs."
+    },
+    {
+      "name": "THONNAS_DOCUMENT_USERNAME",
+      "path": "database.document.username",
+      "description": "Managed document-store username from DocumentToEcs / Secrets Manager."
+    },
+    {
+      "name": "THONNAS_DOCUMENT_PASSWORD",
+      "path": "database.document.password",
+      "description": "Managed document-store password from DocumentToEcs / Secrets Manager."
+    },
+    {
+      "name": "THONNAS_DOCUMENT_TLS",
+      "path": "database.document.tls",
+      "description": "When true, enable TLS to the managed document store using the RDS CA bundle."
+    },
+    {
+      "name": "THONNAS_DOCUMENT_SECRET_ARN",
+      "path": "database.document.secretArn",
+      "description": "Secrets Manager ARN for the managed document-store credentials (portable contract)."
+    }
+  ]
+}
+

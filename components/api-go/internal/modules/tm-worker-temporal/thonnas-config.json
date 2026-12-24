@@ -1,0 +1,42 @@
+{
+  "config": {
+    "default": {
+      "endpoint": "localhost:7233",
+      "namespace": "default",
+      "taskQueue": "api-go-tasks",
+      "maxConcurrentActivityExecutionSize": 100,
+      "maxConcurrentWorkflowTaskExecutionSize": 50,
+      "workflowExecutionTimeout": "24h",
+      "workflowRunTimeout": "24h",
+      "workflowTaskTimeout": "10s",
+      "activityStartToCloseTimeout": "5m",
+      "activityScheduleToCloseTimeout": "10m",
+      "initialInterval": "1s",
+      "backoffCoefficient": 2,
+      "maximumInterval": "60s",
+      "maximumAttempts": 3
+    }
+  },
+  "imports": [
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_ENDPOINT",
+      "provider": { "key": "worker-manager-temporal" },
+      "path": "endpoint",
+      "description": "Temporal service endpoint provided by worker-manager-temporal."
+    },
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_NAMESPACE",
+      "provider": { "key": "worker-manager-temporal" },
+      "path": "namespace",
+      "description": "Temporal namespace provided by worker-manager-temporal."
+    },
+    {
+      "name": "WORKER_MANAGER_TEMPORAL_TASK_QUEUE",
+      "provider": { "key": "worker-manager-temporal" },
+      "path": "taskQueue",
+      "description": "Temporal task queue provided by worker-manager-temporal."
+    }
+  ],
+  "exports": []
+}
+

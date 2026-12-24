@@ -1,0 +1,16 @@
+{
+  "name": "@thonnas/tm-ecommerce",
+  "version": "0.1.0",
+  "description": "MongoDB migration of the legacy commerce attribute bag into per-source keys (entitlement projection).",
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/dbt-mongo": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "storage.mongodb"
+    ]
+  }
+}
+

@@ -1,0 +1,22 @@
+{
+  "name": "@thonnas/tm-mqtt",
+  "version": "0.1.0",
+  "description": "MQTT client module for NestJS. Publishes and subscribes to a Mosquitto broker with auto-connect and topic-based APIs.",
+  "optionalDependencies": {
+    "@thonnas/api-nest": "latest"
+  },
+  "dependencies": {
+    "@thonnas/queue-mqtt": "latest"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "comms.queue.pub-sub.mqtt"
+    ],
+    "requires_strategies": [
+      "architecture.contracts.portable",
+      "observe.metrics.portable"
+    ]
+  }
+}
+

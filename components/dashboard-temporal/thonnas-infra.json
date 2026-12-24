@@ -1,0 +1,36 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "domain": "{env}-{component}.{rootDomain}",
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.managed-host",
+        "ports": [8080],
+        "exposed": true,
+        "extras": { "image": "temporalio/ui:2.51.0" }
+      }
+    }
+  },
+  "production": {
+    "domain": "{env}-{component}.{rootDomain}",
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.managed-host",
+        "ports": [8080],
+        "exposed": true,
+        "extras": { "image": "temporalio/ui:2.51.0" }
+      }
+    }
+  },
+  "default": {
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.compose-host",
+        "ports": [8080],
+        "extras": { "services": [] }
+      }
+    }
+  }
+}
+
+

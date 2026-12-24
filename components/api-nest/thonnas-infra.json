@@ -1,0 +1,105 @@
+{
+  "thonnasInfraVersion": 1,
+  "staging": {
+    "domain": "{env}-{component}.{rootDomain}",
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.managed-host",
+        "ports": [3000],
+        "exposed": true,
+        "extras": {
+          "health.path": "/api/v1/health",
+          "health.graceSeconds": 180,
+          "release.env": "apply",
+          "docker.buildContext.contracts-lib": ".thonnas/libs/arch-thonnas"
+        }
+      }
+    }
+  },
+  "production": {
+    "domain": "{env}-{component}.{rootDomain}",
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.managed-host",
+        "ports": [3000],
+        "exposed": true,
+        "extras": {
+          "health.path": "/api/v1/health",
+          "health.graceSeconds": 180,
+          "release.env": "apply",
+          "docker.buildContext.contracts-lib": ".thonnas/libs/arch-thonnas"
+        }
+      }
+    }
+  },
+  "environments": {
+    "development": {
+      "endpoints": {
+        "external": {
+          "primary": {
+            "host": "localhost",
+            "port": 3000,
+            "protocol": "http"
+          }
+        }
+      }
+    }
+  },
+  "default": {
+    "strategies": {
+      "runtime": {
+        "key": "infra.container.compose-host",
+        "ports": [3000],
+        "exposed": true,
+        "extras": { "debugPort": 9229, "services": [] }
+      }
+    },
+    "endpoints": {
+      "internal": {
+        "primary": {
+          "host": "api-nest",
+          "port": 3000,
+          "protocol": "http"
+        },
+        "debug": {
+          "host": "api-nest",
+          "port": 9229,
+          "protocol": "tcp"
+        }
+      },
+      "external": {
+        "primary": {
+          "host": "{env}.api.{rootDomain}",
+          "port": 443,
+          "protocol": "https"
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "API_NEST_ENDPOINTS",
+        "type": "config",
+        "path": "infra.endpoints.api-nest",
+        "templateType": "json",
+        "sourcePath": "endpoints"
+      },
+      {
+        "name": "API_NEST_EXTERNAL_HOST",
+        "type": "config",
+        "path": "runtime.externalHost",
+        "description": "External hostname for api-nest derived from infra endpoints.",
+        "source": "{{endpoints.external.primary.host}}"
+      },
+      {
+        "name": "API_NEST_CORS_ALLOWED_ORIGINS",
+        "type": "config",
+        "path": "cors.allowedOrigins",
+        "description": "Comma-separated list of trusted origins derived from infra endpoints tagged for CORS.",
+        "resolverModule": "./scripts/derive-cors.ts",
+        "options": { "tags": ["cors"] }
+      }
+    ]
+  }
+}
+
+

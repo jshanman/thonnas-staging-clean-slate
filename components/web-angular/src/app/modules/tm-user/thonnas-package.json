@@ -1,0 +1,39 @@
+{
+  "name": "@thonnas/tm-user",
+  "version": "0.1.0",
+  "description": "User management module for Angular. Profile, auth UI, admin user management, and password reset flows.",
+  "dependencies": {},
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/component-web-angular": "0.1.0",
+    "@thonnas/tm-feature-flags": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "ui.angular",
+      "ui.reactive",
+      "ui.components",
+      "comms.http.rest",
+      "auth.client"
+    ],
+    "ui": {
+      "framework": "angular",
+      "routes": "tm-user.routes.ts"
+    },
+    "example_ui": {
+      "id": "tm-user",
+      "label": "Users & Auth",
+      "description": "User profile, login, registration, and password reset.",
+      "landingPath": "/tm-user",
+      "priority": 50,
+      "removable": true
+    },
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

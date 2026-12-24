@@ -1,0 +1,193 @@
+.user-count-container {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+}
+
+.user-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  // Loading skeleton styles
+  &.loading {
+    .icon, .text {
+      opacity: 0.5;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+// Connection status indicator (colored dot)
+.status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  // Connected (green)
+  &.status-connected .status-dot {
+    background-color: #4caf50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+  }
+
+  // Reconnecting (yellow/amber)
+  &.status-reconnecting .status-dot {
+    background-color: #ff9800;
+    box-shadow: 0 0 8px rgba(255, 152, 0, 0.5);
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  // Disconnected/Error (red/gray)
+  &.status-disconnected .status-dot {
+    background-color: #9e9e9e;
+    box-shadow: none;
+  }
+
+  // Skeleton loading state
+  &.skeleton .status-dot {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+// User icon
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-primary);
+  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &.skeleton {
+    opacity: 0.5;
+  }
+}
+
+// Text display (responsive)
+.text {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  
+  // Hide all text variants by default
+  .mobile-text,
+  .tablet-text,
+  .desktop-text {
+    display: none;
+  }
+
+  // Mobile: Icon + count only (< 576px)
+  @media (max-width: 575px) {
+    .mobile-text {
+      display: inline;
+    }
+  }
+
+  // Tablet: Icon + "X online" (576px - 991px)
+  @media (min-width: 576px) and (max-width: 991px) {
+    .tablet-text {
+      display: inline;
+    }
+  }
+
+  // Desktop: Icon + "X users online" (>= 992px)
+  @media (min-width: 992px) {
+    .desktop-text {
+      display: inline;
+    }
+  }
+
+  // Skeleton loading state
+  &.skeleton-text {
+    width: 80px;
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+}
+
+// Pulse animation for loading and reconnecting states
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+}
+
+// Theme adjustments - background colors only (text/icon colors now use CSS custom properties)
+:host-context(.dark-theme) {
+  .user-count {
+    background-color: rgba(0, 0, 0, 0.2);
+    
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+:host-context(.light-theme) {
+  .user-count {
+    background-color: rgba(0, 0, 0, 0.05);
+    
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+// Accessibility: High contrast mode
+@media (prefers-contrast: high) {
+  .status-indicator .status-dot {
+    border: 2px solid currentColor;
+  }
+
+  .user-count {
+    border: 1px solid currentColor;
+  }
+}
+
+// Accessibility: Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .status-indicator .status-dot,
+  .icon,
+  .text {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+// Print styles
+@media print {
+  .user-count-container {
+    display: none;
+  }
+}
+
+

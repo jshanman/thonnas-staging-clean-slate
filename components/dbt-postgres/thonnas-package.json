@@ -1,0 +1,31 @@
+{
+  "name": "@thonnas/dbt-postgres",
+  "version": "0.3.0-beta.21",
+  "description": "PostgreSQL relational database for transactional and analytical data with ACID guarantees.",
+  "dependencies": {
+    "@thonnas/dbmigrate-thonnas": "latest",
+    "@thonnas/infra-docker": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "dbt-postgres",
+    "component_type": "dbt",
+    "classification": "open-source",
+    "framework": "postgresql",
+    "language": "sql",
+    "implements_strategies": [
+      "data-store.sql",
+      "storage.postgres",
+      "storage.relational",
+      "data.etl.dbt",
+      "storage.migrations"
+    ],
+    "compatible_modules": [],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

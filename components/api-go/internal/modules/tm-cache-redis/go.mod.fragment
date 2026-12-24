@@ -1,0 +1,7 @@
+{
+  "description": "Go module dependency slice for tm-cache-redis (merged into api-go root go.mod by scripts/aggregate-go-deps.go)",
+  "require": {
+    "github.com/go-redis/redis/v8": "v8.11.5"
+  }
+}
+

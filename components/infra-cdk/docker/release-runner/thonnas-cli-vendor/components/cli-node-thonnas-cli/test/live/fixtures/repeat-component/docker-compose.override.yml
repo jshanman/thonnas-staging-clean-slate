@@ -1,0 +1,7 @@
+# @intent FEAT-016 phase 6 live fixture: the debug port of the repeated component, published on loopback only by
+# the development override; __DEBUG_DEFAULT__ is replaced by a free port when the scratch project is written.
+services:
+  {serviceName}:
+    ports:
+      - "127.0.0.1:${REPEAT_DEBUG_PORT:-__DEBUG_DEFAULT__}:9229"
+

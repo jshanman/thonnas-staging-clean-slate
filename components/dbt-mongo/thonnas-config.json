@@ -1,0 +1,65 @@
+{
+  "config": {
+    "default": {
+      "replicaSet": {
+        "name": "rs0"
+      }
+    }
+  },
+  "imports": [
+    {
+      "name": "THONNAS_INSTALL_URL",
+      "provider": { "key": "config-thonnas" },
+      "description": "Install URL for Thonnas CLI (curl | sh). Init always appends agree-to-terms=yes and v=latest when missing so the container gets the current CLI."
+    }
+  ],
+  "exports": [
+    {
+      "name": "DBT_MONGO_INTERNAL_DSN",
+      "description": "Internal MongoDB connection string.",
+      "selfImportPath": "connection.internal.dsn",
+      "provider": "infra",
+      "default": "mongodb://dbt-mongo:27017/"
+    },
+    {
+      "name": "DBT_MONGO_INTERNAL_HOST",
+      "description": "Internal MongoDB primary host exposed by dbt-mongo.",
+      "selfImportPath": "connection.internal.host",
+      "provider": "infra",
+      "default": "dbt-mongo"
+    },
+    {
+      "name": "DBT_MONGO_INTERNAL_PORT",
+      "description": "Internal MongoDB port exposed by dbt-mongo.",
+      "selfImportPath": "connection.internal.port",
+      "provider": "infra",
+      "default": 27017
+    },
+    {
+      "name": "DBT_MONGO_DATABASE",
+      "description": "Default MongoDB database name.",
+      "default": "thonnas",
+      "selfImportPath": "connection.database"
+    },
+    {
+      "name": "DBT_MONGO_AUTH_SOURCE",
+      "description": "MongoDB authentication source database.",
+      "default": "admin",
+      "selfImportPath": "connection.authSource"
+    },
+    {
+      "name": "DBT_MONGO_TLS_ARGS",
+      "description": "mongosh connection-TLS flags. Empty for local/compose (no TLS configured); staging/production override to the real DocumentDB TLS flags (it enforces TLS by default).",
+      "selfImportPath": "connection.tlsArgs",
+      "provider": "infra",
+      "default": ""
+    },
+    {
+      "name": "DBT_MONGO_REPLICA_SET",
+      "description": "Internal replica-set name. 'rs0' for both local/compose (this component's own single-node replica set) and DocumentDB, whose internal replica set is always named 'rs0' per AWS's own connection examples -- no per-environment override needed. mongosh has no --replicaSet CLI flag, so this is passed via a small host/port/replicaSet-only connection-string URI (no credentials embedded) rather than a flag.",
+      "default": "rs0",
+      "selfImportPath": "connection.replicaSet"
+    }
+  ]
+}
+

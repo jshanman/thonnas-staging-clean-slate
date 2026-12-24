@@ -1,0 +1,61 @@
+{
+  "imports": [
+    {
+      "name": "QUEUE_SNS_TOPIC_ARN",
+      "provider": { "key": "queue-sns" },
+      "required": false,
+      "default": "",
+      "description": "Shared SNS topic ARN when queue-sns is installed; empty otherwise."
+    },
+    {
+      "name": "QUEUE_SNS_REGION",
+      "provider": { "key": "queue-sns" },
+      "required": false,
+      "default": "us-east-1",
+      "description": "AWS region for SNS/SQS."
+    },
+    {
+      "name": "QUEUE_SNS_QUEUE_URL_MAP",
+      "provider": { "key": "queue-sns" },
+      "required": false,
+      "default": "{}",
+      "description": "JSON map of consumerId to SQS queue URL."
+    },
+    {
+      "name": "INFRA_LOCALSTACK_ENDPOINT",
+      "provider": { "key": "infra-localstack" },
+      "required": false,
+      "default": "",
+      "cloneTo": "TM_EVENTS_SNS_ENDPOINT",
+      "description": "LocalStack gateway URL in development; empty in AWS environments."
+    }
+  ],
+  "exports": [
+    {
+      "name": "TM_EVENTS_SNS_REGION",
+      "description": "AWS region for SNS/SQS clients.",
+      "default": "us-east-1"
+    },
+    {
+      "name": "TM_EVENTS_SNS_TOPIC_ARN",
+      "description": "SNS topic ARN. Prefer QUEUE_SNS_TOPIC_ARN when queue-sns is installed.",
+      "default": ""
+    },
+    {
+      "name": "TM_EVENTS_SNS_QUEUE_URL",
+      "description": "SQS queue URL for this process. Empty: derive from consumerId and env.",
+      "default": ""
+    },
+    {
+      "name": "TM_EVENTS_SNS_CONSUMER_ID",
+      "description": "Entitlements consumer on api-nest.",
+      "default": "tm-ecommerce-entitlements"
+    },
+    {
+      "name": "TM_EVENTS_SNS_ENDPOINT",
+      "description": "Optional custom AWS endpoint (LocalStack http://infra-localstack:4566).",
+      "default": ""
+    }
+  ]
+}
+

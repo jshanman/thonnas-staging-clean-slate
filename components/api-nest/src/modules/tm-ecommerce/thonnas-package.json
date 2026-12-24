@@ -1,0 +1,14 @@
+{
+  "name": "@thonnas/tm-ecommerce",
+  "version": "0.1.0",
+  "description": "Entitlement-to-user-attributes projection for api-nest. Engine-free: it reads the commerce entitlement events and writes the commerce namespace through UserAttributesPort.",
+  "dependencies": {},
+  "dependencies-one-of": {},
+  "thonnas": {
+    "package_type": "module",
+    "requires_strategies": [
+      "architecture.contracts.portable"
+    ]
+  }
+}
+

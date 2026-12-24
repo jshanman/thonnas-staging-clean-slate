@@ -1,0 +1,34 @@
+{
+  "name": "@thonnas/tm-user-count",
+  "version": "0.1.0",
+  "description": "Real-time user count module. Tracks active users via MQTT last-will-testament pattern.",
+  "dependencies": {
+    "@thonnas/api-go": "latest",
+    "@thonnas/queue-mqtt": "latest",
+    "@thonnas/cache-redis": "latest",
+    "@thonnas/worker-manager-temporal": "latest",
+    "@thonnas/tm-worker-temporal": "latest",
+    "@thonnas/tm-mqtt": "latest",
+    "@thonnas/tm-cache-redis": "latest",
+    "@thonnas/dashboard-temporal": "latest"
+  },
+  "optionalDependencies": {
+    "@thonnas/web-angular": "latest",
+    "@thonnas/mobile-flutter": "latest"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "comms.mqtt",
+      "observe.realtime"
+    ],
+    "requires_strategies": [
+      "cache.distributed",
+      "scheduled-job"
+    ],
+    "supported_components": [
+      "api-go"
+    ]
+  }
+}
+

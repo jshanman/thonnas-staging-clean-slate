@@ -1,0 +1,14 @@
+{
+  "name": "@thonnas/tm-ecommerce",
+  "version": "0.1.0",
+  "description": "Ecommerce ledger schema stub (Phase 5).",
+  "dependencies": {},
+  "optionalDependencies": {
+    "@thonnas/dbt-postgres": "0.3.0-beta.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": ["data.entity"]
+  }
+}
+

@@ -1,0 +1,32 @@
+{
+  "name": "@thonnas/lib-ai-provider-mock",
+  "version": "0.1.0",
+  "thonnas": {
+    "package_type": "lib",
+    "lib_type": "ai-provider",
+    "ai_provider": {
+      "display_name": "Mock Provider",
+      "default_model": "mock-default",
+      "rules_format": "agentsmd",
+      "runtime_entry": "dist/runtime.js",
+      "init_hook": "dist/init.js",
+      "availability": { "entry": "dist/available.js" },
+      "inputs": [
+        {
+          "name": "api_key",
+          "env_alias": "MOCK_API_KEY",
+          "secret": true,
+          "prompt": "Enter your Mock API key",
+          "validation": "^sk-[a-zA-Z0-9]+$"
+        },
+        {
+          "name": "region",
+          "secret": false,
+          "prompt": "Default region",
+          "default": "us-east-1"
+        }
+      ]
+    }
+  }
+}
+

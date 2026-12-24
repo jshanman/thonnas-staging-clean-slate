@@ -1,0 +1,20 @@
+{
+  "imports": [],
+  "exports": [
+    {
+      "name": "CACHE_REDIS_INTERNAL_HOST",
+      "description": "Internal Redis hostname exposed by cache-redis.",
+      "default": "cache-redis",
+      "selfImportPath": "connection.internal.host",
+      "provider": "infra"
+    },
+    {
+      "name": "CACHE_REDIS_INTERNAL_PORT",
+      "description": "Internal Redis port exposed by cache-redis.",
+      "default": 6379,
+      "selfImportPath": "connection.internal.port",
+      "provider": "infra"
+    }
+  ]
+}
+

@@ -1,0 +1,19 @@
+{
+  "publishes": [],
+  "subscribes": [
+    {
+      "consumerId": "tm-ecommerce-entitlements",
+      "events": [
+        "commerce.entitlement.granted",
+        "commerce.entitlement.revoked"
+      ],
+      "filter": {
+        "eventType": [
+          "commerce.entitlement.granted",
+          "commerce.entitlement.revoked"
+        ]
+      }
+    }
+  ]
+}
+

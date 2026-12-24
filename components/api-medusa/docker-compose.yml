@@ -1,0 +1,43 @@
+services:
+  api-medusa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        contracts-lib: ../../.thonnas/libs/arch-thonnas
+    restart: unless-stopped
+    stop_grace_period: 60s
+    ports:
+      - "${API_MEDUSA_HOST_PORT:-9000}:9000"
+    working_dir: /server
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    environment:
+      NODE_ENV: ${THONNAS_ENV:-development}
+    networks:
+      - thonnas-network
+    depends_on:
+      dbt-postgres:
+        condition: service_healthy
+    labels:
+      - "com.thonnas.component=api-medusa"
+      - "com.thonnas.component-type=api"
+      - "com.thonnas.classification=open-source"
+      - "com.thonnas.version=0.1.0"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:9000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+
+networks:
+  thonnas-network:
+    external: true
+

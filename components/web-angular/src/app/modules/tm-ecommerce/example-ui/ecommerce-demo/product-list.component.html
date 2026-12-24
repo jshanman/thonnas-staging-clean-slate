@@ -1,0 +1,59 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+
+  <header>
+    <p class="eyebrow">Digital storefront</p>
+    <h1>Ecommerce</h1>
+    <p>Channel <strong>{{ channel() }}</strong>. Catalog from Medusa via thonnas-config. No publishable key.</p>
+  </header>
+
+  <nav class="nav-row">
+    <a routerLink="/tm-ecommerce/cart">Cart</a>
+    <a routerLink="/tm-ecommerce/checkout">Checkout</a>
+  </nav>
+
+  <form class="demo-card" (submit)="search($event)">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" [value]="query()" (input)="onQuery($event)" />
+    <button type="submit">Search</button>
+    <button type="button" class="secondary" (click)="clearSearch()">Clear</button>
+  </form>
+
+  <div class="status-card" aria-live="polite" role="status">
+    @if (loading()) {
+      <p>Loading catalog…</p>
+    } @else if (error()) {
+      <p class="error">{{ error() }}</p>
+      <button type="button" data-testid="catalog-retry" (click)="load()">Retry</button>
+    } @else if (isSearch() && empty()) {
+      <p>No matches for “{{ query() }}”.</p>
+    } @else if (empty()) {
+      <p>Catalog is empty.</p>
+    } @else {
+      <p>Showing {{ items().length }} of {{ page()?.total ?? 0 }} products.</p>
+    }
+  </div>
+
+  @if (!loading() && !error() && !empty()) {
+    <div class="product-grid">
+      @for (item of items(); track item.id) {
+        <article class="product-card">
+          @if (item.imageUrl) {
+            <img [src]="item.imageUrl" [alt]="item.name" />
+          }
+          <h2>{{ item.name }}</h2>
+          <p>{{ formatMinor(item.startingPriceMinor, item.currency) }}</p>
+          <a [routerLink]="['/tm-ecommerce/products', item.id]">
+            <button type="button">View</button>
+          </a>
+        </article>
+      }
+    </div>
+    <div class="pager">
+      <button type="button" class="secondary" [disabled]="pageNumber() <= 1" (click)="prevPage()">Previous</button>
+      <span>Page {{ pageNumber() }}</span>
+      <button type="button" class="secondary" [disabled]="!hasNext()" (click)="nextPage()">Next</button>
+    </div>
+  }
+</section>
+

@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+dist
+coverage
+*.log
+logs
+test-results
+.git
+.env
+.env.local
+
+

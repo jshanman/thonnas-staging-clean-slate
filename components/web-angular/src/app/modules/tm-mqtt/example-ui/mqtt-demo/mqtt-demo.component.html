@@ -1,0 +1,49 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+
+  <header>
+    <p class="eyebrow">Realtime messaging</p>
+    <h1>MQTT Realtime</h1>
+    <p>Connect, subscribe to topics, and publish JSON payloads over MQTT.</p>
+  </header>
+
+  <div class="status-card">
+    <span class="status-dot" [class.connected]="connectionState === ConnectionState.CONNECTED"></span>
+    <strong data-testid="connection-state">{{ connectionState }}</strong>
+    <button type="button" (click)="connect()" data-testid="connect">Connect</button>
+    <button type="button" (click)="disconnect()" data-testid="disconnect">Disconnect</button>
+  </div>
+
+  <form class="demo-card" (ngSubmit)="subscribe()">
+    <label for="subscribeTopic">Subscribe topic</label>
+    <input id="subscribeTopic" name="subscribeTopic" [(ngModel)]="subscribeTopic" />
+    <button type="submit" data-testid="subscribe">Subscribe</button>
+  </form>
+
+  <form class="demo-card" (ngSubmit)="publish()">
+    <label for="publishTopic">Publish topic</label>
+    <input id="publishTopic" name="publishTopic" [(ngModel)]="publishTopic" />
+
+    <label for="publishPayload">JSON payload</label>
+    <textarea id="publishPayload" name="publishPayload" rows="5" [(ngModel)]="publishPayload"></textarea>
+
+    <button type="submit" data-testid="publish">Publish</button>
+    <p class="error" *ngIf="parseError">{{ parseError }}</p>
+  </form>
+
+  <article class="demo-card">
+    <div class="log-header">
+      <h2>Last 10 messages</h2>
+      <button type="button" (click)="unsubscribeAll()" data-testid="unsubscribe-all">Unsubscribe all</button>
+    </div>
+
+    <p *ngIf="eventLog.length === 0">No messages received yet.</p>
+    <ol>
+      <li *ngFor="let entry of eventLog" data-testid="log-entry">
+        <strong>{{ entry.topic }}</strong>
+        <code>{{ entry.payload | json }}</code>
+      </li>
+    </ol>
+  </article>
+</section>
+

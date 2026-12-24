@@ -1,0 +1,13 @@
+{
+  "dbt-mongo": [
+    {
+      "component_key": "dbt-mongo",
+      "module_path": "modules/tm-user",
+      "migration_root": "db-migrate",
+      "init_command": "mongosh \"mongodb://$DBT_MONGO_INTERNAL_HOST:$DBT_MONGO_INTERNAL_PORT/$DBT_MONGO_DATABASE?replicaSet=$DBT_MONGO_REPLICA_SET&authSource=$DBT_MONGO_AUTH_SOURCE$DBT_MONGO_TLS_ARGS\" -u \"$DBT_MONGO_USERNAME\" -p \"$DBT_MONGO_PASSWORD\" --quiet 0001_tm_user_init.js",
+      "migration_command": "mongosh \"mongodb://$DBT_MONGO_INTERNAL_HOST:$DBT_MONGO_INTERNAL_PORT/$DBT_MONGO_DATABASE?replicaSet=$DBT_MONGO_REPLICA_SET&authSource=$DBT_MONGO_AUTH_SOURCE$DBT_MONGO_TLS_ARGS\" -u \"$DBT_MONGO_USERNAME\" -p \"$DBT_MONGO_PASSWORD\" --quiet \"${MIGRATION_PATH}\"",
+      "required_env": ["DBT_MONGO_INTERNAL_HOST", "DBT_MONGO_INTERNAL_PORT", "DBT_MONGO_USERNAME", "DBT_MONGO_PASSWORD", "DBT_MONGO_DATABASE", "DBT_MONGO_AUTH_SOURCE", "DBT_MONGO_TLS_ARGS", "DBT_MONGO_REPLICA_SET"]
+    }
+  ]
+}
+

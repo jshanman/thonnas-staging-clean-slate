@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.module-list-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-primary, #2563eb);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.module-list-link:hover,
+.module-list-link:focus-visible {
+  text-decoration: underline;
+}
+

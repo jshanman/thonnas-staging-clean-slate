@@ -1,0 +1,38 @@
+{
+  "config": {
+    "default": {
+      "publishTopic": "users/count",
+      "cacheTTL": "24h",
+      "redisChannel": "user_count_events",
+      "publishEveryRun": false
+    }
+  },
+  "imports": [],
+  "exports": [
+    {
+      "name": "USERCOUNT_CACHE_TTL",
+      "description": "User count cache TTL.",
+      "default": "24h",
+      "selfImportPath": "cacheTTL"
+    },
+    {
+      "name": "USERCOUNT_PUBLISH_TOPIC",
+      "description": "MQTT topic for user count updates.",
+      "default": "users/count",
+      "selfImportPath": "publishTopic"
+    },
+    {
+      "name": "USERCOUNT_REDIS_CHANNEL",
+      "description": "Redis channel for user count events.",
+      "default": "user_count_events",
+      "selfImportPath": "redisChannel"
+    },
+    {
+      "name": "USERCOUNT_PUBLISH_EVERY_RUN",
+      "description": "Publish user count on every workflow run (useful for debugging).",
+      "default": false,
+      "selfImportPath": "publishEveryRun"
+    }
+  ]
+}
+

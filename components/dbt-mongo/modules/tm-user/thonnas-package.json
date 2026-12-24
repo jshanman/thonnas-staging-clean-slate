@@ -1,0 +1,17 @@
+{
+  "name": "@thonnas/tm-user",
+  "version": "0.1.0",
+  "description": "MongoDB collections and indexes for tm-user data (users, rate limits, events).",
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/dbt-mongo": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "storage.mongodb",
+      "storage.nosql.document"
+    ]
+  }
+}
+

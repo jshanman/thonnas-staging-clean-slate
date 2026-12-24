@@ -1,0 +1,20 @@
+{
+  "name": "@thonnas/lib-ai-provider-badinput",
+  "version": "0.1.0",
+  "thonnas": {
+    "package_type": "lib",
+    "lib_type": "ai-provider",
+    "ai_provider": {
+      "default_model": "mock-default",
+      "rules_format": "claudemd",
+      "runtime_entry": "dist/runtime.js",
+      "inputs": [
+        {
+          "name": "api_key",
+          "prompt": "Enter your API key"
+        }
+      ]
+    }
+  }
+}
+

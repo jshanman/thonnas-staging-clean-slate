@@ -1,0 +1,24 @@
+{
+  "cdkLibVersion": "2.270.0",
+  "hashes": {
+    "family:network/EmuNetwork": "675c011568e4a94e6189948d3eaa4ec3316a27eb845bbfbaa294045bea6160bd",
+    "family:ecs-alb/EmuEcsAlbNet": "b94c9285529ec6d93669253d74450daf3e4100bac74c115170ef9835c7adb9ea",
+    "family:ecs-alb/EmuEcsAlbShared": "dcaa48a2b97289613e8b65be1d66f04a96c61f054a6925361daa75a2d5bca901",
+    "family:ecs-alb/EmuEcsAlbService": "0e037c6d13df1e72cb9af75c7baf70f4cc8f18afe93fc216c5180d06a190533c",
+    "family:ecs-alb-dns/EmuEcsDnsNet": "b3d7984b8cc7b98d15f16767be1100dcc175f96a551d82151affd46eedf99f15",
+    "family:ecs-alb-dns/EmuEcsDnsShared": "b2232db20fa0435eec5ba06e974cfeda88e9c1812e19ab0f2b57c84af6d3b9af",
+    "family:ecs-alb-dns/EmuEcsDnsService": "2c44c41d6af0d0249e583b541298e1e99e0ff969554ac6d54ae25d94c11766f9",
+    "family:website/EmuStaticSite": "3202009806f71c352a7a6b87dd6f098e5d748a78cc982e4ef69d34886843638e",
+    "family:storage/EmuStorage": "0c5e6a8a5f5c26b0bc7aad4d2385223673bd91c7c1ef546e77314dce5203767c",
+    "family:events/EmuEvents": "fcb83d7d856ffb0d5abf1b06f11af923cd29293eefa335e86a4164504f56c438",
+    "family:docdb/EmuDocDbNet": "7ae29d7b5feda809f72127aa034c8a4609c290e86a0cbb61f27e15d3b7e70d40",
+    "family:docdb/EmuDocDb": "847515bf8fdb027d071222ad115d7747acaf19bc92772626cb93cb3abbc6ec34",
+    "family:redis/EmuRedisNet": "9bad0c843726dd801a4c0210e715251d7dfe5c81756554f0d834e7d79b1e0ef4",
+    "family:redis/EmuRedis": "2f8cec1232be6882c0bc65b8ff9ce10b19d510c22149e929115b1e5bc9617e77",
+    "family:rds/EmuRdsNet": "0485bcdf3e655d9bf872b1b59c46dee7637aff71eae1a6f8c7b144ccf4aa384a",
+    "family:rds/EmuRds": "56e7e615872ae7ec4984b50b3b633ccf5d6c13824c285b4af52543d189fdb173",
+    "deployed:staging/DeployedRdsNet": "ac6d6b537a656a87638b0e757442aaff938f8f3f0eeb71dd2281f12e4aba9d69",
+    "deployed:staging/DeployedRds": "85f23aad7347d536c42b8d72c39df27710c4d1c1b41f15f983a8fbfbfbfa59b0"
+  }
+}
+

@@ -1,0 +1,14 @@
+{
+  "name": "@thonnas/lib-ai-provider-badformat",
+  "version": "0.1.0",
+  "thonnas": {
+    "package_type": "lib",
+    "lib_type": "ai-provider",
+    "ai_provider": {
+      "default_model": "mock-default",
+      "rules_format": "windsurf",
+      "runtime_entry": "dist/runtime.js"
+    }
+  }
+}
+

@@ -1,0 +1,51 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+  <h2>{{ 'Sign In' | t }}</h2>
+  
+  <div class="form-group">
+    <label for="email">{{ 'Email' | t }}</label>
+    <input
+      type="email"
+      id="email"
+      formControlName="email"
+      [placeholder]="'Enter your email' | t"
+      [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+    />
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-message">
+      <span *ngIf="loginForm.get('email')?.errors?.['required']">{{ 'Email is required' | t }}</span>
+      <span *ngIf="loginForm.get('email')?.errors?.['email']">{{ 'Please enter a valid email' | t }}</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="password">{{ 'Password' | t }}</label>
+    <div class="password-input">
+      <input
+        [type]="hidePassword ? 'password' : 'text'"
+        id="password"
+        formControlName="password"
+        [placeholder]="'Enter your password' | t"
+        [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+      />
+      <button type="button" (click)="hidePassword = !hidePassword" class="password-toggle">
+        {{ (hidePassword ? 'Show' : 'Hide') | t }}
+      </button>
+    </div>
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-message">
+      <span *ngIf="loginForm.get('password')?.errors?.['required']">{{ 'Password is required' | t }}</span>
+      <span *ngIf="loginForm.get('password')?.errors?.['minlength']">{{ 'Password must be at least 6 characters' | t }}</span>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid || isLoading" class="submit-button">
+    {{ (isLoading ? 'Signing In...' : 'Sign In') | t }}
+  </button>
+
+  <div class="form-links">
+    <a routerLink="/auth/forgot-password">{{ 'Forgot your password?' | t }}</a>
+    <p>{{ "Don't have an account?" | t }} <a routerLink="/auth/register">{{ 'Sign up' | t }}</a></p>
+  </div>
+</form>
+
+
+
+

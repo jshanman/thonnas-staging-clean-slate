@@ -1,0 +1,15 @@
+{
+  "publishes": [
+    "commerce.entitlement.granted",
+    "commerce.entitlement.revoked",
+    "commerce.checkout.succeeded"
+  ],
+  "subscribes": [
+    {
+      "consumerId": "tm-ecommerce-guest-claim",
+      "events": ["user.registered"],
+      "filter": { "eventType": ["user.registered"] }
+    }
+  ]
+}
+

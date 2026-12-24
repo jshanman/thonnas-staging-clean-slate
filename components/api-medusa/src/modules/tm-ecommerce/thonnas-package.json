@@ -1,0 +1,26 @@
+{
+  "name": "@thonnas/tm-ecommerce",
+  "version": "0.1.0",
+  "description": "Catalog facade for api-medusa. Returns Thonnas commerce DTOs only.",
+  "dependencies": {},
+  "dependencies-one-of": {},
+  "optionalDependencies": {
+    "@thonnas/api-medusa": "0.1.29"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "commerce.catalog",
+      "commerce.cart",
+      "commerce.checkout",
+      "commerce.subscription",
+      "commerce.payment-provider",
+      "commerce.entitlements"
+    ],
+    "requires_strategies": [
+      "architecture.contracts.portable",
+      "comms.http.rest"
+    ]
+  }
+}
+

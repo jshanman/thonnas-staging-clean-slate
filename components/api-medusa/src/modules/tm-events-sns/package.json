@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "@thonnas/api-medusa-fragment-tm-events-sns",
+  "version": "0.0.0",
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.940.0",
+    "@aws-sdk/client-sqs": "^3.940.0"
+  }
+}
+

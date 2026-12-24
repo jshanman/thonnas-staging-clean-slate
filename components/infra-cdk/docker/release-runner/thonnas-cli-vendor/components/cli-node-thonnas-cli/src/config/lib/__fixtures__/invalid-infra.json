@@ -1,0 +1,12 @@
+{
+  "thonnasInfraVersion": 1,
+  "default": {
+    "derivations": [
+      {
+        "name": "",
+        "type": "config"
+      }
+    ]
+  }
+}
+

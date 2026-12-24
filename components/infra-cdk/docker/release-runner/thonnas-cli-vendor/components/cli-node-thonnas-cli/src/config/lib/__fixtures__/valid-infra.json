@@ -1,0 +1,22 @@
+{
+  "thonnasInfraVersion": 1,
+  "default": {
+    "endpoints": {
+      "internal": {
+        "primary": { "host": "api-nest", "port": 3000, "protocol": "http" }
+      },
+      "external": {
+        "primary": { "host": "{env}.api.{rootDomain}", "port": 80, "protocol": "http" }
+      }
+    },
+    "derivations": [
+      {
+        "name": "API_NEST_EXTERNAL_HOST",
+        "type": "config",
+        "path": "runtime.externalHost",
+        "source": "{{endpoints.external.default.host}}"
+      }
+    ]
+  }
+}
+

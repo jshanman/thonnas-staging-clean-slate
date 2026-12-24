@@ -1,0 +1,18 @@
+{
+  "name": "queue-sns",
+  "version": "0.1.3",
+  "description": "SNS+SQS broker for Thonnas domain events: one topic, one queue per subscriber.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test scripts/claims-to-queues.test.ts scripts/events-bus-plan.test.ts scripts/emulator.test.ts",
+    "provision": "tsx scripts/provision-bus.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.940.0",
+    "@aws-sdk/client-sqs": "^3.940.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

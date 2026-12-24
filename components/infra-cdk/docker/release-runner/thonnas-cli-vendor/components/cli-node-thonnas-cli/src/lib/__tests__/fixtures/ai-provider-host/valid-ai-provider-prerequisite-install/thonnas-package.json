@@ -1,0 +1,31 @@
+{
+  "name": "@thonnas/lib-ai-provider-prereq-install",
+  "version": "0.1.0",
+  "thonnas": {
+    "package_type": "lib",
+    "lib_type": "ai-provider",
+    "ai_provider": {
+      "display_name": "Prereq Install Provider",
+      "default_model": "mock-default",
+      "rules_format": "agentsmd",
+      "runtime_entry": "dist/runtime.js",
+      "init_hook": "dist/init.js",
+      "prerequisite": {
+        "kind": "path_command",
+        "command": "cursor-agent",
+        "auto_install": true,
+        "docs_url": "https://cursor.com/docs/cli/overview",
+        "setup_instructions": ["Install cursor-agent"],
+        "install": {
+          "darwin": { "shell": "bash", "script": "curl https://cursor.com/install -fsS | bash" },
+          "linux": { "shell": "bash", "script": "curl https://cursor.com/install -fsS | bash" },
+          "win32": {
+            "shell": "powershell",
+            "script": "irm 'https://cursor.com/install?win32=true' | iex"
+          }
+        }
+      }
+    }
+  }
+}
+

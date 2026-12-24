@@ -1,0 +1,11 @@
+{
+  "publishes": ["user.registered"],
+  "subscribes": [
+    {
+      "consumerId": "example-consumer",
+      "events": ["commerce.entitlement.granted"],
+      "filter": { "eventType": ["commerce.entitlement.granted"] }
+    }
+  ]
+}
+

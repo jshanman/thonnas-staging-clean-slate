@@ -1,0 +1,96 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+  <h2>{{ 'Create Account' | t }}</h2>
+  
+  <div class="form-group">
+    <label for="email">{{ 'Email' | t }}</label>
+    <input
+      type="email"
+      id="email"
+      formControlName="email"
+      [placeholder]="'Enter your email' | t"
+      [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+    />
+    <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-message">
+      <span *ngIf="registerForm.get('email')?.errors?.['required']">{{ 'Email is required' | t }}</span>
+      <span *ngIf="registerForm.get('email')?.errors?.['email']">{{ 'Please enter a valid email' | t }}</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="firstName">{{ 'First Name (Optional)' | t }}</label>
+    <input
+      type="text"
+      id="firstName"
+      formControlName="firstName"
+      [placeholder]="'Enter your first name' | t"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="password">{{ 'Password' | t }}</label>
+    <div class="password-input">
+      <input
+        [type]="hidePassword ? 'password' : 'text'"
+        id="password"
+        formControlName="password"
+        [placeholder]="'Enter your password' | t"
+        [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+      />
+      <button type="button" (click)="togglePasswordVisibility()" (mousedown)="$event.preventDefault()" class="password-toggle">
+        {{ (hidePassword ? 'Show' : 'Hide') | t }}
+      </button>
+    </div>
+    <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-message">
+      <span *ngIf="registerForm.get('password')?.errors?.['required']">{{ 'Password is required' | t }}</span>
+      <span *ngIf="registerForm.get('password')?.errors?.['minlength']">{{ 'Password must be at least 8 characters' | t }}</span>
+      <span *ngIf="registerForm.get('password')?.errors?.['passwordStrength']">{{ 'Password must contain uppercase, lowercase, number, and special character' | t }}</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="confirmPassword">{{ 'Confirm Password' | t }}</label>
+    <div class="password-input">
+      <input
+        [type]="hideConfirmPassword ? 'password' : 'text'"
+        id="confirmPassword"
+        formControlName="confirmPassword"
+        [placeholder]="'Confirm your password' | t"
+        [class.error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched"
+      />
+      <button type="button" (click)="toggleConfirmPasswordVisibility()" (mousedown)="$event.preventDefault()" class="password-toggle">
+        {{ (hideConfirmPassword ? 'Show' : 'Hide') | t }}
+      </button>
+    </div>
+    <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" class="error-message">
+      <span *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">{{ 'Please confirm your password' | t }}</span>
+    </div>
+    <div *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error-message">
+      {{ 'Passwords do not match' | t }}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="checkbox-label">
+      <input type="checkbox" formControlName="termsAccepted" />
+      <span class="checkmark"></span>
+      <span class="terms-text">
+        {{ 'I accept the' | t }} <a href="#" target="_blank">{{ 'Terms of Service' | t }}</a> {{ 'and' | t }} <a href="#" target="_blank">{{ 'Privacy Policy' | t }}</a>
+      </span>
+    </label>
+    <div *ngIf="registerForm.get('termsAccepted')?.invalid && registerForm.get('termsAccepted')?.touched" class="error-message">
+      {{ 'You must accept the terms and conditions' | t }}
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="registerForm.invalid || isLoading" class="submit-button">
+    {{ (isLoading ? 'Creating Account...' : 'Create Account') | t }}
+  </button>
+
+  <div class="form-links">
+    <p>{{ 'Already have an account?' | t }} <a routerLink="/auth/login">{{ 'Sign in' | t }}</a></p>
+  </div>
+</form>
+
+
+
+

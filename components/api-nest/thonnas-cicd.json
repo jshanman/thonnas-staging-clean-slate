@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1",
+  "kind": "package",
+  "contributes": {
+    "test": {
+      "unit": {
+        "run": "(cd ../.. && thonnas lib ci --yes) && npm ci && npm run i18n:generate && npm test"
+      }
+    }
+  }
+}
+

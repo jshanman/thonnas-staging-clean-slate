@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "@thonnas/api-nest-fragment-tm-events-sns",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test adapter.spec.ts consumer.spec.ts config.spec.ts"
+  },
+  "dependencies": {
+    "@thonnas/contracts": "file:../../../../../.thonnas/libs/arch-thonnas/modules/contracts",
+    "@aws-sdk/client-sns": "^3.940.0",
+    "@aws-sdk/client-sqs": "^3.940.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}
+

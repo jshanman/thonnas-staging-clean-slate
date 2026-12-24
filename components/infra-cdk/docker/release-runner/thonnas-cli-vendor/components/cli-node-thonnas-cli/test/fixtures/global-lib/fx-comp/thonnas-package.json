@@ -1,0 +1,6 @@
+{
+  "name": "@thonnas/fx-comp",
+  "version": "1.0.0",
+  "thonnas": { "package_type": "component", "key": "fx-comp", "component_type": "api" }
+}
+

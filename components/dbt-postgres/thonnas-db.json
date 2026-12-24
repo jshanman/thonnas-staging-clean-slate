@@ -1,0 +1,18 @@
+{
+  "dbt-postgres": [
+    {
+      "component_key": "dbt-postgres",
+      "migration_root": "db-migrate",
+      "init_command": "bash 00-users.sh",
+      "required_env": ["POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB", "PGUSER", "PGPASSWORD", "PGHOST", "PGDATABASE"],
+      "migration_command": "psql -v ON_ERROR_STOP=1 -f \"${MIGRATION_PATH}\"",
+      "state_get_command": "psql -v ON_ERROR_STOP=1 -q -Atc \"CREATE TABLE IF NOT EXISTS _thonnas_migrations (scope text NOT NULL, id text NOT NULL, name text NOT NULL, checksum text NOT NULL, type text NOT NULL, applied_at timestamptz NOT NULL, PRIMARY KEY (scope, id, type)); CREATE TABLE IF NOT EXISTS _thonnas_locks (scope text PRIMARY KEY, holder text NOT NULL, acquired_at timestamptz NOT NULL); SELECT coalesce(json_agg(row_to_json(t)), '[]') FROM (SELECT id, name, checksum, type, applied_at FROM _thonnas_migrations WHERE scope = '${STATE_SCOPE}' ORDER BY applied_at) t\"",
+      "state_put_command": "psql -v ON_ERROR_STOP=1 -q -c \"CREATE TABLE IF NOT EXISTS _thonnas_migrations (scope text NOT NULL, id text NOT NULL, name text NOT NULL, checksum text NOT NULL, type text NOT NULL, applied_at timestamptz NOT NULL, PRIMARY KEY (scope, id, type)); CREATE TABLE IF NOT EXISTS _thonnas_locks (scope text PRIMARY KEY, holder text NOT NULL, acquired_at timestamptz NOT NULL); INSERT INTO _thonnas_migrations (scope, id, name, checksum, type, applied_at) VALUES ('${STATE_SCOPE}', '${STATE_RECORD_ID}', '${STATE_RECORD_NAME}', '${STATE_RECORD_CHECKSUM}', '${STATE_RECORD_TYPE}', now()) ON CONFLICT (scope, id, type) DO UPDATE SET checksum = excluded.checksum, name = excluded.name, applied_at = excluded.applied_at\"",
+      "state_delete_command": "psql -v ON_ERROR_STOP=1 -q -c \"CREATE TABLE IF NOT EXISTS _thonnas_migrations (scope text NOT NULL, id text NOT NULL, name text NOT NULL, checksum text NOT NULL, type text NOT NULL, applied_at timestamptz NOT NULL, PRIMARY KEY (scope, id, type)); CREATE TABLE IF NOT EXISTS _thonnas_locks (scope text PRIMARY KEY, holder text NOT NULL, acquired_at timestamptz NOT NULL); DELETE FROM _thonnas_migrations WHERE scope = '${STATE_SCOPE}' AND id = '${STATE_RECORD_ID}' AND type = '${STATE_RECORD_TYPE}'\"",
+      "state_lock_command": "psql -v ON_ERROR_STOP=1 -q -Atc \"CREATE TABLE IF NOT EXISTS _thonnas_migrations (scope text NOT NULL, id text NOT NULL, name text NOT NULL, checksum text NOT NULL, type text NOT NULL, applied_at timestamptz NOT NULL, PRIMARY KEY (scope, id, type)); CREATE TABLE IF NOT EXISTS _thonnas_locks (scope text PRIMARY KEY, holder text NOT NULL, acquired_at timestamptz NOT NULL); INSERT INTO _thonnas_locks (scope, holder, acquired_at) VALUES ('${STATE_SCOPE}', '${STATE_LOCK_HOLDER}', now()) ON CONFLICT (scope) DO NOTHING RETURNING 1\" | grep -qx 1",
+      "state_unlock_command": "psql -v ON_ERROR_STOP=1 -q -c \"CREATE TABLE IF NOT EXISTS _thonnas_migrations (scope text NOT NULL, id text NOT NULL, name text NOT NULL, checksum text NOT NULL, type text NOT NULL, applied_at timestamptz NOT NULL, PRIMARY KEY (scope, id, type)); CREATE TABLE IF NOT EXISTS _thonnas_locks (scope text PRIMARY KEY, holder text NOT NULL, acquired_at timestamptz NOT NULL); DELETE FROM _thonnas_locks WHERE scope = '${STATE_SCOPE}' AND holder = '${STATE_LOCK_HOLDER}'\"",
+      "state_lock_status_command": "psql -v ON_ERROR_STOP=1 -q -Atc \"CREATE TABLE IF NOT EXISTS _thonnas_locks (scope text PRIMARY KEY, holder text NOT NULL, acquired_at timestamptz NOT NULL); SELECT coalesce(row_to_json(t)::text, '') FROM (SELECT holder, acquired_at FROM _thonnas_locks WHERE scope = '${STATE_SCOPE}') t\""
+    }
+  ]
+}
+

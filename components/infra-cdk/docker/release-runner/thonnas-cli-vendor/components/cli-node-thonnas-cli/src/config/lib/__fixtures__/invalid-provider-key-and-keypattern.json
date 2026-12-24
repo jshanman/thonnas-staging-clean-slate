@@ -1,0 +1,18 @@
+{
+  "imports": [
+    {
+      "name": "DEMO_IMPORT",
+      "provider": {
+        "key": "api-nest",
+        "keyPattern": "^api-"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "name": "DEMO_COMPONENT_EXPORT",
+      "description": "placeholder"
+    }
+  ]
+}
+

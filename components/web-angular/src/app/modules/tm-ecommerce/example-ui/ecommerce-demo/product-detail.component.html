@@ -1,0 +1,39 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+  <nav class="nav-row">
+    <a routerLink="/tm-ecommerce">Catalog</a>
+    <a routerLink="/tm-ecommerce/cart">Cart</a>
+  </nav>
+
+  <div class="status-card" aria-live="polite" role="status">
+    @if (loading()) {
+      <p>Loading product…</p>
+    } @else if (error()) {
+      <p class="error">{{ error() }}</p>
+      <button type="button" (click)="load()">Retry</button>
+    }
+  </div>
+
+  @if (detail(); as product) {
+    <article class="demo-card">
+      @if (product.imageUrl) {
+        <img [src]="product.imageUrl" [alt]="product.name" />
+      }
+      <h1>{{ product.name }}</h1>
+      <p>{{ product.description || 'No description' }}</p>
+      <p>Type: {{ product.productType }}</p>
+      <p class="muted" aria-live="polite">{{ addMessage() }}</p>
+      @if (product.productType === 'physical' || visibleSkus().length === 0) {
+        <p>No digital SKUs on the web channel.</p>
+      } @else {
+        @for (sku of visibleSkus(); track sku.sku) {
+          <div class="sku-row">
+            <span>{{ sku.sku }} · {{ sku.paymentKind }} · {{ formatMinor(sku.priceMinor, sku.currency) }}</span>
+            <button type="button" (click)="add(sku)" [disabled]="busy()">Add to cart</button>
+          </div>
+        }
+      }
+    </article>
+  }
+</section>
+

@@ -1,0 +1,32 @@
+{
+  "name": "@thonnas/dbt-mongo",
+  "version": "0.3.0-beta.28",
+  "description": "MongoDB document database for flexible schema application data storage.",
+  "dependencies": {
+    "@thonnas/dbmigrate-thonnas": "latest",
+    "@thonnas/infra-docker": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "dbt-mongo",
+    "component_type": "dbt",
+    "classification": "open-source",
+    "framework": "mongodb",
+    "language": "javascript",
+    "module_path": "modules/",
+    "implements_strategies": [
+      "storage.document",
+      "storage.mongodb",
+      "storage.nosql.document",
+      "data.etl.dbt",
+      "storage.migrations"
+    ],
+    "compatible_modules": [],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

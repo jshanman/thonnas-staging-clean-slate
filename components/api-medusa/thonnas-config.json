@@ -1,0 +1,204 @@
+{
+  "config": {
+    "default": {
+      "app": {
+        "name": "api-medusa",
+        "version": "0.1.0"
+      },
+      "runtime": {
+        "host": "api-medusa",
+        "port": 9000,
+        "environment": "development",
+        "internalUrl": "http://api-medusa:9000",
+        "externalHost": "localhost",
+        "externalPort": 9000,
+        "externalUrl": "http://localhost:9000"
+      },
+      "http": {
+        "storeCors": "http://localhost:8000,http://localhost:4200",
+        "adminCors": "http://localhost:9000",
+        "authCors": "http://localhost:9000"
+      },
+      "database": {
+        "name": "thonnas_ecommerce",
+        "host": "dbt-postgres",
+        "port": 5432,
+        "url": "postgres://postgres:postgres@dbt-postgres:5432/thonnas_ecommerce"
+      },
+      "health": {
+        "path": "/health",
+        "timeoutMs": 5000
+      },
+      "thonnas": {
+        "componentKey": "api-medusa"
+      }
+    }
+  },
+  "imports": [
+    {
+      "name": "DBT_POSTGRES_INTERNAL_HOST",
+      "provider": { "type": "dbt", "key": "dbt-postgres" },
+      "path": "database.host",
+      "description": "Postgres host from dbt-postgres (same cluster; ecommerce uses a dedicated database name)."
+    },
+    {
+      "name": "DBT_POSTGRES_INTERNAL_PORT",
+      "provider": { "type": "dbt", "key": "dbt-postgres" },
+      "path": "database.port",
+      "description": "Postgres port from dbt-postgres."
+    },
+    {
+      "name": "CACHE_REDIS_INTERNAL_HOST",
+      "provider": { "key": "cache-redis" },
+      "path": "connection.internal.host",
+      "description": "Redis host from cache-redis. AWS apply injects THONNAS_CACHE_HOST instead."
+    },
+    {
+      "name": "CACHE_REDIS_INTERNAL_PORT",
+      "provider": { "key": "cache-redis" },
+      "path": "connection.internal.port",
+      "description": "Redis port from cache-redis."
+    },
+    {
+      "name": "QUEUE_SNS_TOPIC_ARN",
+      "provider": { "key": "queue-sns" },
+      "required": false,
+      "default": "",
+      "description": "Shared SNS topic ARN when queue-sns is installed."
+    },
+    {
+      "name": "QUEUE_SNS_REGION",
+      "provider": { "key": "queue-sns" },
+      "required": false,
+      "default": "us-east-1",
+      "description": "AWS region for SNS/SQS."
+    },
+    {
+      "name": "QUEUE_SNS_QUEUE_URL_MAP",
+      "provider": { "key": "queue-sns" },
+      "required": false,
+      "default": "{}",
+      "description": "JSON map of consumerId to SQS queue URL."
+    },
+    {
+      "name": "INFRA_LOCALSTACK_ENDPOINT",
+      "provider": { "key": "infra-localstack" },
+      "required": false,
+      "default": "",
+      "cloneTo": "TM_EVENTS_SNS_ENDPOINT",
+      "description": "LocalStack gateway URL in development; empty in AWS environments."
+    }
+  ],
+  "exports": [
+    {
+      "name": "THONNAS_COMPONENT_KEY",
+      "description": "Canonical component key (folder / Docker service name).",
+      "default": "api-medusa",
+      "selfImportPath": "thonnas.componentKey"
+    },
+    {
+      "name": "API_MEDUSA_INTERNAL_HOST",
+      "description": "Internal HTTP host reachable by other components.",
+      "default": "api-medusa",
+      "selfImportPath": "runtime.host",
+      "provider": "infra"
+    },
+    {
+      "name": "API_MEDUSA_INTERNAL_PORT",
+      "description": "Port exposed by api-medusa containers.",
+      "default": 9000,
+      "selfImportPath": "runtime.port",
+      "provider": "infra"
+    },
+    {
+      "name": "API_MEDUSA_INTERNAL_URL",
+      "description": "Internal API base URL for service-to-service calls.",
+      "default": "http://api-medusa:9000",
+      "selfImportPath": "runtime.internalUrl"
+    },
+    {
+      "name": "API_MEDUSA_EXTERNAL_HOST",
+      "description": "Browser-reachable Medusa host (never the Docker DNS name api-medusa).",
+      "default": "localhost",
+      "selfImportPath": "runtime.externalHost"
+    },
+    {
+      "name": "API_MEDUSA_EXTERNAL_PORT",
+      "description": "Browser-reachable Medusa port.",
+      "default": 9000,
+      "selfImportPath": "runtime.externalPort"
+    },
+    {
+      "name": "API_MEDUSA_EXTERNAL_URL",
+      "description": "Browser-reachable Medusa origin for Angular /store/ecommerce.",
+      "default": "http://localhost:9000",
+      "selfImportPath": "runtime.externalUrl"
+    },
+    {
+      "name": "API_MEDUSA_DATABASE_NAME",
+      "description": "Dedicated Medusa database name (not the dbt-postgres default analytics DB).",
+      "default": "thonnas_ecommerce",
+      "selfImportPath": "database.name"
+    },
+    {
+      "name": "API_MEDUSA_DATABASE_URL",
+      "description": "Full Postgres DSN for Medusa. Prefer composing from dbt-postgres host/user/pass + API_MEDUSA_DATABASE_NAME. Runtime entrypoint rebuilds this from THONNAS_RELATIONAL_* (RelationalToEcs) or SECRET__DBT_POSTGRES_* when present.",
+      "selfImportPath": "database.url",
+      "default": "postgres://postgres:postgres@dbt-postgres:5432/thonnas_ecommerce"
+    },
+    {
+      "name": "API_MEDUSA_STORE_CORS",
+      "description": "Store CORS origins.",
+      "selfImportPath": "http.storeCors"
+    },
+    {
+      "name": "API_MEDUSA_ADMIN_CORS",
+      "description": "Admin CORS origins.",
+      "selfImportPath": "http.adminCors"
+    },
+    {
+      "name": "API_MEDUSA_AUTH_CORS",
+      "description": "Auth CORS origins.",
+      "selfImportPath": "http.authCors"
+    }
+  ],
+  "internal": [
+    {
+      "name": "NODE_ENV",
+      "cloneFrom": "THONNAS_ENV",
+      "description": "Node environment expected by Medusa / Node.",
+      "path": "runtime.environment"
+    },
+    {
+      "name": "DATABASE_URL",
+      "cloneFrom": "API_MEDUSA_DATABASE_URL",
+      "description": "Medusa projectConfig.databaseUrl.",
+      "path": "database.url"
+    },
+    {
+      "name": "DB_NAME",
+      "cloneFrom": "API_MEDUSA_DATABASE_NAME",
+      "description": "Medusa optional database name (dedicated thonnas_ecommerce).",
+      "path": "database.name"
+    },
+    {
+      "name": "STORE_CORS",
+      "cloneFrom": "API_MEDUSA_STORE_CORS",
+      "description": "Medusa http.storeCors.",
+      "path": "http.storeCors"
+    },
+    {
+      "name": "ADMIN_CORS",
+      "cloneFrom": "API_MEDUSA_ADMIN_CORS",
+      "description": "Medusa http.adminCors.",
+      "path": "http.adminCors"
+    },
+    {
+      "name": "AUTH_CORS",
+      "cloneFrom": "API_MEDUSA_AUTH_CORS",
+      "description": "Medusa http.authCors.",
+      "path": "http.authCors"
+    }
+  ]
+}
+

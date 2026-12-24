@@ -1,0 +1,42 @@
+{
+  "thonnasInfraVersion": 1,
+  "default": {
+    "strategies": {
+      "events": {
+        "key": "comms.events.pub-sub.sns",
+        "extras": {}
+      },
+      "localstack": {
+        "key": "infra.aws.localstack",
+        "extras": {
+          "infra.aws.localstack.services": ["sns", "sqs"]
+        }
+      }
+    },
+    "derivations": [
+      {
+        "name": "QUEUE_SNS_TOPIC_ARN",
+        "path": "events.topicArn",
+        "description": "SNS topic ARN for the one domain-event topic per environment.",
+        "resolverModule": "scripts/derive-events-exports.ts",
+        "options": { "field": "topicArn" }
+      },
+      {
+        "name": "QUEUE_SNS_REGION",
+        "path": "events.region",
+        "description": "AWS region for SNS and SQS.",
+        "resolverModule": "scripts/derive-events-exports.ts",
+        "options": { "field": "region" }
+      },
+      {
+        "name": "QUEUE_SNS_QUEUE_URL_MAP",
+        "path": "events.queueUrlMap",
+        "templateType": "json",
+        "description": "JSON map of consumerId to SQS queue URL.",
+        "resolverModule": "scripts/derive-events-exports.ts",
+        "options": { "field": "queueUrlMap" }
+      }
+    ]
+  }
+}
+

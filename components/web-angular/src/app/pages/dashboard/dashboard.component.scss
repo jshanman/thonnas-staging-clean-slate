@@ -1,0 +1,106 @@
+@import 'theme/colors';
+@import 'theme/variables';
+
+.dashboard {
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+
+    h1 {
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+    }
+
+    .welcome-link {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      padding: $spacing-sm $spacing-md;
+      background: transparent;
+      border: 2px solid $gray-300;
+      border-radius: $border-radius-md;
+      color: var(--color-text-secondary);
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      text-decoration: none;
+      transition: var(--transition-base);
+
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        background: rgba(33, 150, 243, 0.05);
+      }
+
+      .icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  .welcome-message {
+    background: $gray-50;
+    padding: $spacing-md;
+    border-radius: $border-radius-sm;
+    margin-bottom: $spacing-lg;
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .dashboard-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: $spacing-lg;
+  }
+
+  .card {
+    background: var(--color-background-light);
+    border: 1px solid $gray-300;
+    border-radius: $border-radius-md;
+    padding: $spacing-lg;
+    box-shadow: var(--elevation-1);
+
+    h3 {
+      margin: 0 0 $spacing-sm 0;
+      color: var(--color-text-primary);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: $breakpoint-md) {
+  .dashboard {
+    .dashboard-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-md;
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .welcome-link {
+        align-self: flex-end;
+      }
+    }
+  }
+}
+

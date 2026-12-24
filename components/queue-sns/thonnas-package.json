@@ -1,0 +1,23 @@
+{
+  "name": "@thonnas/queue-sns",
+  "version": "0.2.0-beta.6",
+  "description": "SNS+SQS broker for Thonnas domain events: one topic, one queue per subscriber.",
+  "dependencies": {
+    "@thonnas/infra-docker": "latest",
+    "@thonnas/infra-localstack": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "queue-sns",
+    "component_type": "queue",
+    "classification": "open-source",
+    "framework": "aws-sns-sqs",
+    "language": "config",
+    "implements_strategies": [
+      "comms.events.pub-sub",
+      "comms.events.pub-sub.sns"
+    ],
+    "compatible_modules": []
+  }
+}
+

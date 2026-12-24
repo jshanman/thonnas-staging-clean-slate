@@ -1,0 +1,36 @@
+<div class="main-page">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo">
+        <a routerLink="/">Thonnas</a>
+      </div>
+
+      <nav class="main-nav">
+        <ul class="guest-nav">
+          <li><a routerLink="/welcome" class="nav-link">Welcome</a></li>
+          <li><a routerLink="/dashboard" class="cta-button">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to Thonnas</h1>
+      <p class="tagline">Your journey starts here</p>
+      <div class="cta-buttons">
+        <button type="button" (click)="navigateToWelcome()" class="primary-button">
+          Welcome
+        </button>
+        <button type="button" (click)="navigateToDashboard()" class="secondary-button">
+          Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <p>&copy; 2025 Parfiam Labs. All rights reserved.</p>
+  </footer>
+</div>
+

@@ -1,0 +1,140 @@
+services:
+  dbt-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "${DBT_POSTGRES_HOST_PORT:-5432}:5432"
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-thonnas_analytics}
+    # @intent Use entrypoint to read credentials from env_file and set POSTGRES_USER/PASSWORD
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        # @intent Map Thonnas SECRET__* into postgres image vars (default matches thonnas-secrets)
+        export POSTGRES_USER="$${SECRET__DBT_POSTGRES_USERNAME:-postgres}"
+        export POSTGRES_PASSWORD="$$SECRET__DBT_POSTGRES_PASSWORD"
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - thonnas-network
+      - default
+    labels:
+      - "com.thonnas.component=dbt-postgres"
+      - "com.thonnas.component-type=dbt"
+      - "com.thonnas.classification=open-source"
+      - "com.thonnas.version=16.0"
+    # @intent Prefer POSTGRES_USER (entrypoint-mapped); quote to avoid empty -U breaking args
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER:-$${SECRET__DBT_POSTGRES_USERNAME:-postgres}}\" -d \"$${POSTGRES_DB:-thonnas_analytics}\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # @intent One-shot init+migrate+seed. Always install latest CLI via THONNAS_INSTALL_URL
+  # (default install-beta) with ?agree-to-terms=yes&v=latest.
+    # If you see "password authentication failed": the postgres volume was likely initialized
+    # with different credentials. Reset the compose project's postgres_data volume.
+  dbt-postgres-init:
+    build:
+      context: ../..
+      dockerfile: components/dbt-postgres/Dockerfile.init
+    image: dbt-postgres-init:local
+    depends_on:
+      dbt-postgres:
+        condition: service_healthy
+    volumes:
+      - ../..:/workspace
+    working_dir: /workspace
+    env_file:
+      - ./.env.${THONNAS_ENV:-development}
+    environment:
+      THONNAS_ENV: ${THONNAS_ENV:-development}
+      # @intent Defaults to true for non-prod; set to "false" to disable seeding
+      SEED_ON_INIT: ${SEED_ON_INIT:-true}
+      THONNAS_SKIP_UPDATE_NOTIFIER: "true"
+      QUIET: "1"
+      POSTGRES_DB: ${POSTGRES_DB:-thonnas_analytics}
+      PGHOST: dbt-postgres
+      PGDATABASE: ${POSTGRES_DB:-thonnas_analytics}
+    entrypoint:
+      - /bin/bash
+      - -lc
+      - |
+        set -euxo pipefail
+        on_fail() {
+          ec=$$?; if [ "$$ec" -ne 0 ]; then
+          echo ""
+          echo "ERROR: dbt-postgres-init failed (exit code $$ec)."
+          echo "Common fixes:"
+          echo "  - 'password authentication failed': reset the compose project's postgres_data volume:"
+          echo "    docker compose down"
+          echo "    docker volume ls | grep postgres_data"
+          echo "    docker volume rm <compose-project>_postgres_data"
+          echo "  - 'EEXIST: file already exists ... .json.lock': remove stale lock:"
+          echo "    rm -f components/dbmigrate-thonnas/.state/*.json.lock"
+          echo "Then run thonnas start again."
+          fi
+        }
+        trap on_fail EXIT
+        # @intent Credentials from env_file (SECRET__ prefixed), set PGUSER/PGPASSWORD for psql
+        export POSTGRES_USER="$${SECRET__DBT_POSTGRES_USERNAME:-postgres}"
+        export POSTGRES_PASSWORD="$$SECRET__DBT_POSTGRES_PASSWORD"
+        export PGUSER="$$POSTGRES_USER"
+        export PGPASSWORD="$$POSTGRES_PASSWORD"
+        # @intent depends_on: service_healthy was not enough: a beta release failed here with "the database system is not yet accepting connections"
+        # (Postgres still recovering right after a restart). Wait for a real query to succeed, bounded, before the first psql below.
+        for attempt in $$(seq 1 30); do
+          if psql --dbname "$$PGDATABASE" -tAc "select 1" >/dev/null 2>&1; then break; fi
+          if [ "$$attempt" -eq 30 ]; then echo "ERROR: Postgres did not accept connections within 60s"; exit 1; fi
+          sleep 2
+        done
+        bash /workspace/components/dbt-postgres/db-migrate/init/00-users.sh
+        # Always install latest CLI. A leftover binary in this image (e.g. 0.3.0) would
+        # skip install and then fail db-migrate. install-beta returns 403 without agree-to-terms.
+        echo "Installing Thonnas CLI (latest)..."
+        THONNAS_INSTALL_URL="$${THONNAS_INSTALL_URL:-https://thonnas.parfiamlabs.com/install-beta}"
+        _INSTALL_SCRIPT_URL="$$THONNAS_INSTALL_URL"
+        if [[ "$$_INSTALL_SCRIPT_URL" != *"agree-to-terms=yes"* ]]; then
+          if [[ "$$_INSTALL_SCRIPT_URL" == *"?"* ]]; then
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}&agree-to-terms=yes"
+          else
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}?agree-to-terms=yes"
+          fi
+        fi
+        if [[ "$$_INSTALL_SCRIPT_URL" != *"v="* ]]; then
+          if [[ "$$_INSTALL_SCRIPT_URL" == *"?"* ]]; then
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}&v=latest"
+          else
+            _INSTALL_SCRIPT_URL="$${_INSTALL_SCRIPT_URL}?v=latest"
+          fi
+        fi
+        curl -fsSL "$$_INSTALL_SCRIPT_URL" | bash
+        export PATH="/usr/bin:/usr/local/bin:$${HOME}/.local/bin:$$PATH"
+        hash -r
+        command -v thonnas
+        thonnas --version || true
+        thonnas db-migrate init --db dbt-postgres
+        thonnas db-migrate up --db dbt-postgres
+        # @intent Run seeding in non-production environments (default); set SEED_ON_INIT=false to disable
+        if [ "$${THONNAS_ENV:-development}" != "production" ] && [ "$${SEED_ON_INIT:-true}" != "false" ]; then
+          thonnas db-migrate seed --db dbt-postgres
+        fi
+        exit 0
+    restart: "no"
+    networks:
+      - thonnas-network
+      - default
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  thonnas-network:
+    external: true
+

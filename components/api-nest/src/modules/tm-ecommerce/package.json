@@ -1,0 +1,11 @@
+{
+  "name": "@thonnas/tm-ecommerce",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "types": "index.ts",
+  "dependencies": {
+    "@thonnas/contracts": "file:../../../../../.thonnas/libs/arch-thonnas/modules/contracts"
+  }
+}
+

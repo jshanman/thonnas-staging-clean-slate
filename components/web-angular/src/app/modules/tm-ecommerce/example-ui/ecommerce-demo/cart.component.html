@@ -1,0 +1,45 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+  <nav class="nav-row">
+    <a routerLink="/tm-ecommerce">Catalog</a>
+    <a routerLink="/tm-ecommerce/checkout">Checkout</a>
+  </nav>
+
+  <h1>Cart</h1>
+  <div class="status-card" aria-live="polite" role="status">
+    @if (cart.loading()) {
+      <p>Updating cart…</p>
+    }
+    @if (cart.error()) {
+      <p class="error">{{ cart.error() }}</p>
+      <button type="button" (click)="reload()">Retry</button>
+    }
+  </div>
+
+  @if (!current() || current()!.lines.length === 0) {
+    <p>Cart is empty. Checkout is disabled.</p>
+    <button type="button" disabled>Checkout</button>
+  } @else {
+    <p>Cart {{ current()!.id }} · {{ current()!.paymentKind }} · {{ formatMinor(current()!.totalMinor, current()!.currency) }}</p>
+    @for (line of current()!.lines; track line.id) {
+      <div class="line-row demo-card">
+        <span>{{ line.sku }} · {{ formatMinor(line.unitPriceMinor, current()!.currency) }}</span>
+        <label [attr.for]="'qty-' + line.id">Qty</label>
+        <input
+          [id]="'qty-' + line.id"
+          type="number"
+          min="1"
+          [value]="line.quantity"
+          (change)="onQty(line.id, $event)"
+        />
+        <button type="button" (click)="inc(line.id)">+</button>
+        <button type="button" class="secondary" (click)="dec(line.id)">-</button>
+        <button type="button" class="danger" (click)="remove(line.id)">Remove</button>
+      </div>
+    }
+    <a routerLink="/tm-ecommerce/checkout">
+      <button type="button">Checkout</button>
+    </a>
+  }
+</section>
+

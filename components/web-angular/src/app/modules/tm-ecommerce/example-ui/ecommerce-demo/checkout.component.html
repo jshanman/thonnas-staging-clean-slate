@@ -1,0 +1,37 @@
+<section class="demo-page">
+  <app-module-list-link></app-module-list-link>
+  <nav class="nav-row">
+    <a routerLink="/tm-ecommerce">Catalog</a>
+    <a routerLink="/tm-ecommerce/cart">Cart</a>
+  </nav>
+
+  <h1>Checkout</h1>
+  <p>Stripe fixture only. Card numbers are never posted to Thonnas.</p>
+
+  <div class="status-card" aria-live="polite" role="status">
+    @if (loading()) {
+      <p>Starting checkout…</p>
+    }
+    @if (status()) {
+      <p [class.error]="isError()">{{ status() }}</p>
+    }
+  </div>
+
+  @if (!cart.cart() || cart.cart()!.lines.length === 0) {
+    <p>Cart is empty.</p>
+  } @else {
+    <p>Paying {{ cart.cart()!.paymentKind || 'one_time' }} · {{ formatMinor(cart.cart()!.totalMinor, cart.cart()!.currency) }}</p>
+    <form class="demo-card" [formGroup]="form" (submit)="pay($event, true)">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <p class="error">Enter a valid email before payment.</p>
+      }
+      <button type="submit" [disabled]="loading()">Pay (fixture success)</button>
+      <button type="button" class="danger" [disabled]="loading()" (click)="pay($event, false)">
+        Decline (fixture fail)
+      </button>
+    </form>
+  }
+</section>
+

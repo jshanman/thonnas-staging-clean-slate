@@ -1,0 +1,46 @@
+@import 'theme/colors';
+@import 'theme/variables';
+
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-900) 100%);
+  padding: $spacing-lg;
+}
+
+.auth-container {
+  background: var(--color-background-light);
+  border-radius: $border-radius-md;
+  box-shadow: var(--elevation-3);
+  padding: $spacing-xxl;
+  width: 100%;
+  max-width: 400px;
+  min-height: auto;
+}
+
+app-module-list-link {
+  margin-bottom: $spacing-lg;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    color: var(--color-text-primary);
+    margin-bottom: $spacing-sm;
+    font-size: $font-size-4xl;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+}
+
+.auth-content {
+  width: 100%;
+}
+

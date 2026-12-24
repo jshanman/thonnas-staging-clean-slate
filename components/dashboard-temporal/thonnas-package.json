@@ -1,0 +1,32 @@
+{
+  "name": "@thonnas/dashboard-temporal",
+  "version": "0.3.0-beta.6",
+  "description": "Temporal Web UI for monitoring and managing workflows.",
+  "dependencies": {
+    "@thonnas/infra-docker": "latest",
+    "@thonnas/worker-manager-temporal": "latest",
+    "@thonnas/api-go": "latest",
+    "@thonnas/dbt-postgres": "latest"
+  },
+  "thonnas": {
+    "package_type": "component",
+    "key": "dashboard-temporal",
+    "component_type": "dashboard",
+    "classification": "open-source",
+    "framework": "temporal-ui",
+    "language": "config",
+    "implements_strategies": [
+      "observe.dashboard",
+      "ui.dashboard",
+      "observe.monitoring",
+      "workflow.visualization"
+    ],
+    "compatible_modules": [],
+    "exported_assets": {
+      "sdlc": [
+        "sdlc"
+      ]
+    }
+  }
+}
+

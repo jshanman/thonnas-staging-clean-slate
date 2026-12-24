@@ -1,0 +1,20 @@
+{
+  "development": {
+    "api-nest": {
+      "API_NEST_JWT_SECRET": "dev-jwt-secret",
+      "API_NEST_INTERNAL_API_KEY": "dev-internal-key",
+      "AWS_ACCESS_KEY_ID": "local-aws-access-key",
+      "AWS_SECRET_ACCESS_KEY": "local-aws-secret",
+      "SMTP_USER": "dev-smtp-user",
+      "SMTP_PASS": "dev-smtp-pass",
+      "SENDGRID_API_KEY": "dev-sendgrid-key",
+      "GROWTHBOOK_SERVER_KEY": "sdk-dev-growthbook"
+    },
+    "cache-redis": {
+      "CACHE_REDIS_PASSWORD": "redis",
+      "CACHE_REDIS_EVENT_PASSWORD": "redis"
+    }
+  }
+}
+
+

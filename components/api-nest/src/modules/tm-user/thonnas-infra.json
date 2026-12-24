@@ -1,0 +1,16 @@
+{
+  "thonnasInfraVersion": 1,
+  "default": {
+    "derivations": [
+      {
+        "name": "TM_USER_API_HOST",
+        "type": "config",
+        "path": "users.baseUrl",
+        "description": "Public base URL for tm-user API routes.",
+        "source": "{{url endpoints.external.default}}/api/v1"
+      }
+    ]
+  }
+}
+
+

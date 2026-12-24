@@ -1,0 +1,20 @@
+{
+  "name": "@thonnas/tm-worker-temporal",
+  "version": "0.1.0",
+  "description": "Temporal-backed ThonnasWorker adapter for scheduled Thonnas jobs.",
+  "optionalDependencies": {
+    "@thonnas/api-go": "0.1.0",
+    "@thonnas/worker-manager-temporal": "0.1.0"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": [
+      "worker.temporal",
+      "workflow.orchestration"
+    ],
+    "supported_components": [
+      "api-go"
+    ]
+  }
+}
+

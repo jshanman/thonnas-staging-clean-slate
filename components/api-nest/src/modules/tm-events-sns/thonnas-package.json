@@ -1,0 +1,15 @@
+{
+  "name": "@thonnas/tm-events-sns",
+  "version": "0.1.1",
+  "description": "Nest slice: SNS+SQS ThonnasEvents adapter.",
+  "dependencies": {},
+  "optionalDependencies": {
+    "@thonnas/api-nest": "0.3.0-beta.2"
+  },
+  "thonnas": {
+    "package_type": "module",
+    "implements_strategies": ["comms.events.pub-sub", "comms.events.pub-sub.sns"],
+    "requires_strategies": ["architecture.contracts.portable", "comms.events.pub-sub"]
+  }
+}
+

@@ -1,0 +1,9 @@
+# Thonnas libs
+.thonnas/libs/
+.thonnas/cache/
+.thonnas/tmp/
+
+# Thonnas CLI
+.thonnas/.thonnasrc
+.env.*
+dist/*
